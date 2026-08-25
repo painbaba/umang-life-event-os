@@ -5,6 +5,7 @@ import { useApp } from "@/store/useApp";
 import { useT } from "@/lib/i18n";
 import { JOURNEY_BY_ID } from "@/data/journeys";
 import { TimelineItem } from "@/data/types";
+import ExplainStatus from "@/components/journey/ExplainStatus";
 
 type Filter = "all" | "pending" | "done";
 
@@ -102,6 +103,17 @@ export default function StatusPage() {
                     <span className="tnum mt-2 inline-block rounded-full border border-amber/30 bg-amber/10 px-2.5 py-0.5 text-[10px] font-bold text-amber">
                       📅 {t.t("reminderChip")}
                     </span>
+                  )}
+                  {(e.kind === "pending" || (e.kind as string) === "submitted") && (
+                    <div className="mt-2">
+                      <ExplainStatus
+                        status={e.kind === "pending" ? "external_pending" : "submitted"}
+                        deptShort="the department"
+                        slaDays={7}
+                        serviceEn={e.title.en.slice(0, 60)}
+                        lang={lang}
+                      />
+                    </div>
                   )}
                 </article>
               </li>

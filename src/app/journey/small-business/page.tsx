@@ -1,7 +1,7 @@
 "use client";
 
-import JourneyMap from "@/components/journey/JourneyMap";
+import JourneyWorkspace from "@/components/journey/JourneyWorkspace";
 
 export default function MapPage() {
-  return <JourneyMap jid="small-business" />;
+  return <JourneyWorkspace jid="small-business" />;
 }

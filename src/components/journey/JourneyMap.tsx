@@ -11,7 +11,17 @@ import StatusPill from "@/components/ui/StatusPill";
 import DeptChip from "@/components/ui/DeptChip";
 import { HelpButton } from "@/components/journey/HelpSheet";
 
-export default function JourneyMap({ jid }: { jid: string }) {
+export default function JourneyMap({
+  jid,
+  onSelect,
+  activeOrder,
+  inlineMode,
+}: {
+  jid: string;
+  onSelect?: (order: number) => void;
+  activeOrder?: number;
+  inlineMode?: boolean;
+}) {
   const t = useT();
   const router = useRouter();
   const stepsState = useApp((s) => s.steps);
@@ -121,13 +131,15 @@ export default function JourneyMap({ jid }: { jid: string }) {
                         en: "Finish the previous step first",
                         hi: "पहले पिछला चरण पूरा करें",
                       })
+                    : inlineMode && onSelect
+                    ? onSelect(st.order)
                     : router.push(`/journey/${jid}/step/${st.order}`)
                 }
                 className={`group flex w-full items-center gap-4 rounded-2xl border p-3 text-left shadow-card transition-colors ${
                   entry.status === "locked"
                     ? "border-line bg-card/60"
                     : "border-line bg-card hover:border-indigo/40"
-                }`}
+                } ${activeOrder === st.order ? "ring-2 ring-indigo" : ""}`}
                 aria-label={`${svc.name[t.lang]} — ${entry.status}`}
               >
                 <span

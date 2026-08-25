@@ -1,0 +1,94 @@
+"use client";
+
+import { motion } from "framer-motion";
+import Link from "next/link";
+import { useApp } from "@/store/useApp";
+import { useT } from "@/lib/i18n";
+import AckLink from "@/components/journey/AckLink";
+
+export default function FarmerSupportComplete() {
+  const t = useT();
+  const reduceMotion = useApp((s) => s.a11y.reduceMotion);
+
+  return (
+    <div className="mx-auto w-full max-w-2xl px-4 pt-5 pb-8">
+      <motion.div
+        {...(reduceMotion
+          ? {}
+          : {
+              initial: { opacity: 0, y: 10 },
+              animate: { opacity: 1, y: 0 },
+              transition: { duration: 0.18, ease: "easeOut" },
+            })}
+      >
+        <p className="eyebrow text-leaf">✅ {t.tx({ en: "JOURNEY COMPLETE", hi: "यात्रा पूरी" })}</p>
+        <h1 className="mt-2 text-[24px] font-extrabold leading-tight tracking-tight">
+          {t.tx({ en: "Your land is covered", hi: "आपकी ज़मीन अब सुरक्षित है" })}
+        </h1>
+
+        <div className="mt-5 flex items-center justify-center gap-1.5 rounded-2xl border border-line bg-card p-4 shadow-card">
+          <span
+            role="img"
+            aria-label={t.tx({ en: "Step 1 complete", hi: "चरण 1 पूरा" })}
+            className="grid h-8 w-8 place-items-center rounded-full bg-leaf text-sm font-black text-white"
+          >
+            ✓
+          </span>
+          <span aria-hidden className="h-0.5 w-8 rounded bg-line" />
+          <span
+            role="img"
+            aria-label={t.tx({ en: "Step 2 pending", hi: "चरण 2 लंबित" })}
+            className="grid h-8 w-8 place-items-center rounded-full bg-amber text-sm font-black text-white"
+          >
+            ⏳
+          </span>
+        </div>
+
+        <section className="mt-6">
+          <p className="eyebrow text-muted">{t.t("whatChanged")}</p>
+          <ul className="mt-2 space-y-2">
+            <li className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 shadow-card">
+              <div className="min-w-0">
+                <p className="truncate text-[13.5px] font-extrabold">
+                  {t.tx({ en: "Solar pump · PM-KUSUM", hi: "सोलर पंप · पीएम-कुसुम" })}
+                </p>
+                <p className="mt-0.5 truncate text-xs font-semibold text-muted">
+                  {t.tx({ en: "Sanctioned · 60% subsidy (mock)", hi: "स्वीकृत · 60% सब्सिडी (मॉक)" })}
+                </p>
+                <p className="tnum mt-0.5 truncate text-xs font-semibold text-muted">MNRE/KUSUM/2026/**12</p>
+              </div>
+              <span aria-hidden className="shrink-0 text-lg text-leaf">✓</span>
+            </li>
+            <li className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 shadow-card">
+              <div className="min-w-0">
+                <p className="truncate text-[13.5px] font-extrabold">
+                  {t.tx({ en: "Crop insurance · PMFBY", hi: "फ़सल बीमा · पीएमएफबीवाई" })}
+                </p>
+                <p className="mt-0.5 truncate text-xs font-semibold text-muted">
+                  {t.tx({ en: "Enrolment pending · reminder in 7 days", hi: "नामांकन लंबित · 7 दिन में रिमाइंडर" })}
+                </p>
+                <p className="tnum mt-0.5 truncate text-xs font-semibold text-muted">PMFBY/2026/MP/**47</p>
+              </div>
+              <span aria-hidden className="shrink-0 text-lg text-amber">⏳</span>
+            </li>
+          </ul>
+        </section>
+
+        <div className="mt-5">
+          <AckLink jid="farmer-support" />
+        </div>
+        <Link
+          href="/journey/small-business"
+          className="mt-2 block w-full rounded-2xl bg-ink px-5 py-3.5 text-center text-[15px] font-extrabold text-white shadow-card"
+        >
+          {t.tx({ en: "Start ‘Small business’", hi: "‘छोटा कारोबार’ शुरू करें" })}
+        </Link>
+        <div className="mt-5 text-center">
+          <Link href="/" className="text-[13px] font-bold text-muted underline underline-offset-4 hover:text-ink">
+            ← {t.t("backHome")}
+          </Link>
+        </div>
+      </motion.div>
+    </div>
+  );
+}

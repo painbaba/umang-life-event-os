@@ -9,6 +9,7 @@ import DeptChip from "@/components/ui/DeptChip";
 import ProcessingButton from "@/components/ui/ProcessingButton";
 import ConsentDrawer from "@/components/journey/ConsentDrawer";
 import { HelpButton } from "@/components/journey/HelpSheet";
+import ExplainStatus from "@/components/journey/ExplainStatus";
 import { JOURNEY_BY_ID } from "@/data/journeys";
 import { SERVICE_BY_ID } from "@/data/services";
 
@@ -57,6 +58,7 @@ export default function Step3Swasthya({ jid, order }: { jid: string; order: numb
           </motion.span>
           <p className="mt-3 text-[15px] font-extrabold tracking-tight">{t.tx(PENDING_MSG)}</p>
           <p className="mt-1 text-xs font-semibold text-muted">{t.t("remindLine")}</p>
+          <div className="mt-2"><ExplainStatus status="external_pending" deptShort="MoHFW" slaDays={7} serviceEn="Swasthya Health Cover Enrolment" lang={t.lang} /></div>
         </motion.article>
 
         <div className="mt-4 rounded-2xl border border-line bg-card p-4 shadow-card">

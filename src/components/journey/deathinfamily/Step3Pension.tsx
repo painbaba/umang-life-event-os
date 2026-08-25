@@ -10,6 +10,7 @@ import { useT } from "@/lib/i18n";
 import ProcessingButton, { ReuseDocChip } from "@/components/ui/ProcessingButton";
 import DeptChip from "@/components/ui/DeptChip";
 import { HelpButton } from "@/components/journey/HelpSheet";
+import ExplainStatus from "@/components/journey/ExplainStatus";
 
 const RELATIONS = [
   { id: "spouse", en: "Spouse", hi: "जीवनसाथी" },
@@ -50,6 +51,7 @@ export default function Step3Pension({ jid, order }: { jid: string; order: numbe
           <p className="mt-1 text-xs font-semibold text-muted">
             {t.tx({ en: "We'll remind you in 30 days.", hi: "हम 30 दिन में आपको याद दिलाएँगे।" })}
           </p>
+          <div className="mt-2"><ExplainStatus status="external_pending" deptShort="EPFO" slaDays={30} serviceEn="Family Pension Claim Intimation" lang={t.lang} /></div>
           <p className="tnum mt-2 inline-block rounded-lg bg-paper px-3 py-1.5 text-[13px] font-bold text-muted">
             EPF/F20/2026/**95
           </p>

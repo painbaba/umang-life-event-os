@@ -7,6 +7,7 @@ import { MotionConfig } from "framer-motion";
 import { useApp } from "@/store/useApp";
 import { useT } from "@/lib/i18n";
 import TopBar from "./TopBar";
+import SavedChip from "./SavedChip";
 import DemoBanner from "./DemoBanner";
 import BottomNav from "./BottomNav";
 import Toasts from "./Toasts";
@@ -59,7 +60,8 @@ function Sidebar() {
           );
         })}
       </nav>
-      <div className="mt-auto flex items-center gap-2 px-5 pb-6 pt-4">
+      <div className="mt-auto flex flex-wrap items-center gap-2 px-5 pb-6 pt-4">
+        <SavedChip />
         <div
           role="group"
           aria-label="Language"

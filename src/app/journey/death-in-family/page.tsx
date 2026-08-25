@@ -1,7 +1,7 @@
-﻿"use client";
+"use client";
 
-import JourneyMap from "@/components/journey/JourneyMap";
+import JourneyWorkspace from "@/components/journey/JourneyWorkspace";
 
 export default function MapPage() {
-  return <JourneyMap jid="death-in-family" />;
+  return <JourneyWorkspace jid="death-in-family" />;
 }

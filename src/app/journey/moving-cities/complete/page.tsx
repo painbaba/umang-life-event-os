@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useApp } from "@/store/useApp";
 import { useT } from "@/lib/i18n";
+import AckLink from "@/components/journey/AckLink";
 
 const L = {
   eyebrow: { en: "JOURNEY COMPLETE", hi: "यात्रा पूरी" },
@@ -23,37 +24,6 @@ const L = {
 export default function MovingCitiesComplete() {
   const t = useT();
   const reduceMotion = useApp((s) => s.a11y.reduceMotion);
-  const toast = useApp((s) => s.toast);
-
-  const download = () => {
-    const lines = [
-      "Life Event OS — Journey summary (mock)",
-      "Journey: Moving cities / शहर बदलना",
-      `Generated: ${new Date().toLocaleString()}`,
-      "",
-      "1. UIDAI — Aadhaar Address Update Request",
-      "   Status: Requested · updates in ~30 days (mock)",
-      "   Reference: UIDAI/ADR/2026/**19",
-      "",
-      "2. MP Food & Civil Supplies — Ration Card City Transfer",
-      "   Status: Submitted",
-      "   Reference: RCTRF/2026/MP/**34",
-      "",
-      "3. MP Urban Administration — Civic Services Registry",
-      "   Status: External pending · verification typically 10 days",
-      "   Reference: URB/NEW/2026/**71",
-      "",
-      "Concept demo — not an official government product.",
-    ].join("\n");
-    const blob = new Blob([lines], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "life-event-os-moving-cities-summary.txt";
-    a.click();
-    URL.revokeObjectURL(url);
-    toast({ en: "Summary downloaded", hi: "सारांश डाउनलोड हुआ" });
-  };
 
   const dots = [
     { label: L.step1Done, glyph: "✓", cls: "bg-leaf", delay: 0 },
@@ -120,12 +90,9 @@ export default function MovingCitiesComplete() {
           </ul>
         </section>
 
-        <button
-          onClick={download}
-          className="mt-5 w-full rounded-2xl border border-line px-5 py-3 text-sm font-bold text-muted hover:bg-paper"
-        >
-          ⬇️ {t.t("downloadSummary")}
-        </button>
+        <div className="mt-5">
+          <AckLink jid="moving-cities" />
+        </div>
         <Link
           href="/journey/retiring"
           className="mt-2 block w-full rounded-2xl bg-ink px-5 py-3.5 text-center text-[15px] font-extrabold text-white shadow-card"

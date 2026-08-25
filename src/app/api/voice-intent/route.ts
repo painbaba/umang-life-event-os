@@ -79,7 +79,7 @@ export async function POST(req: Request): Promise<Response> {
   const audioB64 = typeof audio?.base64 === "string" ? audio.base64 : "";
 
   const audioOk =
-    audioB64.length > 0 && audioB64.length < 4_500_000 && /^audio\//(audioMime || "").length > 0;
+    audioB64.length > 0 && audioB64.length < 4_500_000 && /^audio\//.test(audioMime);
 
   if (!transcript && !audioOk) return respond({ ok: false, reason: "invalid_audio" });
   if (GEMINI_KEYS.length === 0) return respond({ ok: false, reason: "no_key" });

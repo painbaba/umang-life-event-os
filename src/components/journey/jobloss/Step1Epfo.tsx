@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { useApp } from "@/store/useApp";
@@ -29,6 +29,19 @@ export default function Step1Epfo({ jid, order }: { jid: string; order: number }
   const [declared, setDeclared] = useState(false);
   const [declErr, setDeclErr] = useState(false);
   const [shakeKey, setShakeKey] = useState(0);
+
+  const seed = useApp((s) => s.snapSeed);
+  const [snap] = useState(() =>
+    seed && seed.jid === jid
+      ? {
+          employer: seed.entities.employer_name,
+          relieved: seed.entities.relieving_date,
+        }
+      : null
+  );
+  useEffect(() => {
+    useApp.getState().clearSnapSeed();
+  }, []);
   const anim = reduceMotion ? {} : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.18, ease: "easeOut" as const } };
 
   if (done) {
@@ -148,12 +161,24 @@ export default function Step1Epfo({ jid, order }: { jid: string; order: number }
               <p className="tnum mt-0.5 truncate text-[13px] font-bold">
                 Priya Sharma · MP/SATNA/**4412
               </p>
+              {snap?.employer && (
+                <p className="mt-1 truncate text-[11px] font-semibold text-muted">
+                  {t.lang === "hi" ? `नियोक्ता: ${snap.employer}` : `Employer: ${snap.employer}`}
+                </p>
+              )}
             </div>
           </>
         )}
       </div>
       {manual && <p className="mt-2 text-[11px] font-semibold text-indigo">✍️ {t.t("manualHint")}</p>}
       {!manual && <PrefillNote />}
+
+      {snap?.relieved && (
+        <p className="mt-4 flex items-start gap-1.5 rounded-lg bg-indigo/5 px-3 py-2 text-[12px] font-semibold text-indigo">
+          <span aria-hidden>📄</span>
+          {t.lang === "hi" ? `नौकरी छूटी: ${snap.relieved}` : `Relieved: ${snap.relieved}`}
+        </p>
+      )}
 
       <fieldset className="mt-5">
         <legend className="eyebrow text-muted">{t.tx({ en: "Reason for settlement", hi: "निपटान का कारण" })}</legend>

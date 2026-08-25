@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { useApp } from "@/store/useApp";
 import { useT } from "@/lib/i18n";
+import AckLink from "@/components/journey/AckLink";
 
 const ROWS = [
   {
@@ -36,38 +37,7 @@ const ROWS = [
 export default function CompletePage() {
   const t = useT();
   const router = useRouter();
-  const lang = useApp((s) => s.lang);
   const reduceMotion = useApp((s) => s.a11y.reduceMotion);
-
-  const downloadSummary = () => {
-    const lines = [
-      "Life Event OS — Journey Summary",
-      lang === "hi" ? "यात्रा सारांश — लाइफ इवेंट OS" : "Journey Summary — Life Event OS",
-      "",
-      lang === "hi" ? "नागरिक: प्रिया शर्मा (डेमो)" : "Citizen: Priya Sharma (demo)",
-      lang === "hi" ? "घटना: बच्चा हुआ · सतना, मध्य प्रदेश" : "Event: Had a baby · Satna, Madhya Pradesh",
-      "",
-      ...ROWS.map(
-        (r, i) =>
-          `${i + 1}. ${r.dept[lang]} — ${r.what[lang].replace(" ⏳", "")} ${r.ok ? "[✓]" : "[⏳ pending]"}`
-      ),
-      "",
-      lang === "hi"
-        ? "लंबित: राशन परिवारीजन-जोड़ सत्यापन मप्र खाद्य एवं आपूर्ति में — आमतौर पर 7 दिन।"
-        : "Pending: Ration member-add verification at MP F&SC — typically 7 days.",
-      lang === "hi" ? "(कॉन्सेप्ट डेमो · मॉक डेटा)" : "(Concept demo · mock data)",
-    ];
-    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "life-event-summary.txt";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    useApp.getState().toast({ en: "Summary downloaded", hi: "सारांश डाउनलोड हुआ" });
-  };
 
   return (
     <div className="px-4 pt-6 pb-10">
@@ -133,12 +103,7 @@ export default function CompletePage() {
       </section>
 
       <div className="mt-5 space-y-2">
-        <button
-          onClick={downloadSummary}
-          className="w-full rounded-2xl border border-line bg-card px-5 py-3 text-[14px] font-bold text-ink shadow-card transition-colors hover:bg-paper"
-        >
-          ⬇️ {t.t("downloadSummary")}
-        </button>
+        <AckLink jid="new-parent" />
         <button
           onClick={() => router.push("/journey/job-loss")}
           className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { JOURNEY_BY_ID } from "@/data/journeys";
@@ -27,6 +27,21 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
   const status = useApp((s) => s.steps[`${jid}:${order}`]?.status);
   const babyName = useApp((s) => s.babyName);
   const reduceMotion = useApp((s) => s.a11y.reduceMotion);
+
+  const seed = useApp((s) => s.snapSeed);
+  const [snap] = useState(() =>
+    seed && seed.jid === jid
+      ? {
+          mother: seed.entities.mother_name,
+          father: seed.entities.father_name,
+          dob: seed.entities.baby_dob,
+          hosp: seed.entities.hospital_reg,
+        }
+      : null
+  );
+  useEffect(() => {
+    useApp.getState().clearSnapSeed();
+  }, []);
 
   const granted = consents.some((c) => c.docId === "d_aadhaar");
   const stepCfg = JOURNEY_BY_ID[jid]?.steps.find((s) => s.order === order);
@@ -147,9 +162,9 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
       </div>
 
       <div className="mt-4 space-y-3">
-        <PrefillField id="mother" formKey={formKey} label={{ en: "Mother's name", hi: "माता का नाम" }} initial={granted && !manual ? "Priya Sharma" : ""} />
+        <PrefillField id="mother" formKey={formKey} label={{ en: "Mother's name", hi: "माता का नाम" }} initial={snap?.mother ?? (granted && !manual ? "Priya Sharma" : "")} />
         {manual && <p className="-mt-2 text-[11px] font-semibold text-muted">{t.t("manualHint")}</p>}
-        <PrefillField id="father" formKey={formKey} label={{ en: "Father's name", hi: "पिता का नाम" }} initial={granted && !manual ? "Rohan Sharma" : ""} />
+        <PrefillField id="father" formKey={formKey} label={{ en: "Father's name", hi: "पिता का नाम" }} initial={snap?.father ?? (granted && !manual ? "Rohan Sharma" : "")} />
         {manual && <p className="-mt-2 text-[11px] font-semibold text-muted">{t.t("manualHint")}</p>}
         <PrefillField id="baby" formKey={formKey} label={{ en: "Baby's name", hi: "शिशु का नाम" }} initial={granted && !manual ? "Aarav" : ""} />
         {manual && <p className="-mt-2 text-[11px] font-semibold text-muted">{t.t("manualHint")}</p>}
@@ -158,11 +173,11 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
       <div className="mt-3 grid grid-cols-2 gap-3">
         <div className="rounded-xl border border-line bg-paper px-4 py-3">
           <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t.tx({ en: "Date of birth", hi: "जन्म तिथि" })}</p>
-          <p className="tnum mt-0.5 text-[15px] font-bold">12 Aug 2026</p>
+          <p className="tnum mt-0.5 text-[15px] font-bold">{snap?.dob ?? "12 Aug 2026"}</p>
         </div>
         <div className="rounded-xl border border-line bg-paper px-4 py-3">
           <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t.tx({ en: "Place of birth", hi: "जन्म स्थान" })}</p>
-          <p className="mt-0.5 text-[15px] font-bold">{t.tx({ en: "District Hospital Satna", hi: "ज़िला अस्पताल सतना" })}</p>
+          <p className="mt-0.5 text-[15px] font-bold">{snap?.hosp ?? t.tx({ en: "District Hospital Satna", hi: "ज़िला अस्पताल सतना" })}</p>
         </div>
       </div>
 

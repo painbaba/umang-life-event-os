@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" font-family="'Noto Sans Devanagari','Nirmala UI','Segoe UI',sans-serif">
+  <rect width="600" height="800" fill="#f6f5f1"/>
+  <rect x="16" y="16" width="568" height="768" fill="none" stroke="#e3ddcc" stroke-width="2"/>
+  <circle cx="66" cy="72" r="26" fill="none" stroke="#c8760a" stroke-width="4"/>
+  <path d="M58 82 L66 60 L74 74 L70 82 Z" fill="#c8760a"/>
+  <text x="106" y="62" font-size="18" font-weight="bold" fill="#1b2740">मध्य क्षेत्र विद्युत वितरण कंपनी</text>
+  <text x="106" y="84" font-size="13" font-weight="bold" fill="#1b2740">MP MADHYA KSHETRA VIDYUT VITARAN CO. LTD</text>
+  <text x="106" y="104" font-size="12" fill="#c8760a">बिजली बिल · MONTHLY ELECTRICITY BILL</text>
+  <line x1="40" y1="126" x2="560" y2="126" stroke="#c8760a" stroke-width="3"/>
+  <text x="40" y="158" font-size="13" fill="#1b2740">ग्राहक सं./Consumer No: 4412/889/BPL</text>
+  <text x="40" y="180" font-size="13" fill="#1b2740">बिल दिनांक/Bill date: 05 Aug 2026</text>
+  <rect x="40" y="204" width="520" height="42" fill="#c8760a" opacity="0.12"/>
+  <text x="52" y="231" font-size="15" font-weight="bold" fill="#1b2740">बिलिंग माह Aug 2026 — LT Domestic (भारतीय)</text>
+  <text x="40" y="288" font-size="14" fill="#1b2740">उपभोक्ता नाम/Consumer name:</text>
+  <text x="330" y="288" font-size="14" font-weight="bold" fill="#1b2740">Priya Sharma</text>
+  <line x1="40" y1="306" x2="560" y2="306" stroke="#d8d1bd" stroke-width="1"/>
+  <text x="40" y="334" font-size="14" fill="#1b2740">पता/Installation address:</text>
+  <text x="330" y="334" font-size="13.5" font-weight="bold" fill="#c8760a">HIG-24, Arera Colony,</text>
+  <text x="330" y="356" font-size="13.5" font-weight="bold" fill="#c8760a">Bhopal — 462016 (M.P.)</text>
+  <line x1="40" y1="374" x2="560" y2="374" stroke="#d8d1bd" stroke-width="1"/>
+  <text x="40" y="404" font-size="14" fill="#1b2740">ज़िला/District:</text>
+  <text x="330" y="404" font-size="14" font-weight="bold" fill="#1b2740">Bhopal (भोपाल)</text>
+  <line x1="40" y1="422" x2="560" y2="422" stroke="#d8d1bd" stroke-width="1"/>
+  <text x="40" y="452" font-size="14" fill="#1b2740">खपत/Units consumed:</text>
+  <text x="330" y="452" font-size="14" font-weight="bold" fill="#1b2740">214 kWh</text>
+  <line x1="40" y1="470" x2="560" y2="470" stroke="#d8d1bd" stroke-width="1"/>
+  <text x="40" y="500" font-size="14" fill="#1b2740">देय राशि/Amount payable:</text>
+  <text x="330" y="501" font-size="16" font-weight="bold" fill="#c8760a">₹1,184</text>
+  <text x="40" y="530" font-size="12.5" font-weight="bold" fill="#1b2740">जमा की अंतिम तिथि/Due date: 24 Aug 2026</text>
+  <line x1="40" y1="556" x2="560" y2="556" stroke="#d8d1bd" stroke-width="1"/>
+  <text x="40" y="586" font-size="12" fill="#1b2740">नये पते पर कनेक्शन स्थानान्तरण हेतु ऑनलाइन आवेदन करें।</text>
+  <g transform="translate(468,650)">
+    <circle r="52" fill="none" stroke="#1b2740" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle r="38" fill="none" stroke="#c8760a" stroke-width="1.5"/>
+    <text y="-4" text-anchor="middle" font-size="10" fill="#1b2740">क्षेत्र कार्यालय</text>
+    <text y="12" text-anchor="middle" font-size="10" fill="#1b2740">अरेरा कॉलोनी</text>
+    <text y="28" text-anchor="middle" font-size="9" fill="#c8760a">SEAL · MPPKVVCL</text>
+  </g>
+  <text x="40" y="756" font-size="11" fill="#8a8371">हेल्पलाइन 1912 · bill@mppkvvcl.co.in · Pay via UMANG</text>
+  <g transform="rotate(-24 300 400)" opacity="0.09">
+    <text x="300" y="386" text-anchor="middle" font-size="34" font-weight="bold" letter-spacing="2" fill="#1b2740">DEMO LETTER — CONCEPT MOCK</text>
+  </g>
+</svg>

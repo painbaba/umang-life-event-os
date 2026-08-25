@@ -1,7 +1,7 @@
 "use client";
 
-import JourneyMap from "@/components/journey/JourneyMap";
+import JourneyWorkspace from "@/components/journey/JourneyWorkspace";
 
 export default function NewParentMapPage() {
-  return <JourneyMap jid="new-parent" />;
+  return <JourneyWorkspace jid="new-parent" />;
 }

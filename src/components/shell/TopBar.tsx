@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useApp } from "@/store/useApp";
 import { useT } from "@/lib/i18n";
+import SavedChip from "./SavedChip";
 
 export default function TopBar() {
   const t = useT();
@@ -23,6 +24,7 @@ export default function TopBar() {
         </Link>
 
         <div className="flex items-center gap-2">
+          <SavedChip />
           <div
             role="group"
             aria-label="Language"

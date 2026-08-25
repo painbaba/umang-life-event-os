@@ -1,7 +1,7 @@
 "use client";
 
-import JourneyMap from "@/components/journey/JourneyMap";
+import JourneyWorkspace from "@/components/journey/JourneyWorkspace";
 
 export default function JobLossMapPage() {
-  return <JourneyMap jid="job-loss" />;
+  return <JourneyWorkspace jid="job-loss" />;
 }

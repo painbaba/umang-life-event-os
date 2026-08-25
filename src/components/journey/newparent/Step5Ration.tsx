@@ -14,6 +14,7 @@ import DeptChip from "@/components/ui/DeptChip";
 import Sheet from "@/components/ui/Sheet";
 import ConsentDrawer from "@/components/journey/ConsentDrawer";
 import { HelpButton } from "@/components/journey/HelpSheet";
+import ExplainStatus from "@/components/journey/ExplainStatus";
 
 const PICKER_IDS = ["d_birth_cert", "d_aadhaar", "d_address", "d_hospital_rec"];
 
@@ -58,6 +59,7 @@ export default function Step5Ration({ jid, order }: { jid: string; order: number
           </span>
           <h2 className="mt-2 text-[16px] font-extrabold leading-snug tracking-tight text-amber">{t.t("externalPendingNote")}</h2>
           <p className="mt-1 text-[13px] font-bold text-muted">{t.t("remindLine")}</p>
+          <div className="mt-2"><ExplainStatus status="external_pending" deptShort="MP F&CS" slaDays={7} serviceEn="Ration Card — Add Family Member" lang={t.lang} /></div>
         </motion.div>
 
         <div className="mt-3 rounded-2xl border border-line bg-card p-4 shadow-card">

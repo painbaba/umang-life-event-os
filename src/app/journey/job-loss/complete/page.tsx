@@ -4,42 +4,12 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useApp } from "@/store/useApp";
 import { useT } from "@/lib/i18n";
+import AckLink from "@/components/journey/AckLink";
 
 export default function JobLossComplete() {
   const t = useT();
   const reduceMotion = useApp((s) => s.a11y.reduceMotion);
   const course = useApp((s) => s.selectedCourse);
-  const toast = useApp((s) => s.toast);
-
-  const download = () => {
-    const lines = [
-      "Life Event OS — Journey summary (mock)",
-      "Journey: Lost a job / नौकरी गई",
-      `Generated: ${new Date().toLocaleString()}`,
-      "",
-      "1. EPFO — Final PF Settlement (Form-19)",
-      "   Status: Approved · ₹4,68,250 credited (mock)",
-      "   Reference: EPF/F19/2026/88214",
-      "",
-      "2. e-Shram — Skills Enrolment",
-      `   Status: Approved · ${course || "Course"} (free, 3 months)`,
-      "   Reference: ESH/SK/2026/**63",
-      "",
-      "3. MP Food & Civil Supplies — Ration Income Update",
-      "   Status: External pending · verification typically 7 days",
-      "   Reminder set for 7 days",
-      "",
-      "Concept demo — not an official government product.",
-    ].join("\n");
-    const blob = new Blob([lines], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "life-event-os-job-loss-summary.txt";
-    a.click();
-    URL.revokeObjectURL(url);
-    toast({ en: "Summary downloaded", hi: "सारांश डाउनलोड हुआ" });
-  };
 
   return (
     <div className="px-4 pt-5 pb-8">
@@ -119,12 +89,9 @@ export default function JobLossComplete() {
           </ul>
         </section>
 
-        <button
-          onClick={download}
-          className="mt-5 w-full rounded-2xl border border-line px-5 py-3 text-sm font-bold text-muted hover:bg-paper"
-        >
-          ⬇️ {t.t("downloadSummary")}
-        </button>
+        <div className="mt-5">
+          <AckLink jid="job-loss" />
+        </div>
         <Link
           href="/journey/new-parent"
           className="mt-2 block w-full rounded-2xl bg-ink px-5 py-3.5 text-center text-[15px] font-extrabold text-white shadow-card"

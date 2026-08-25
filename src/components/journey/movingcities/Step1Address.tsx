@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { JOURNEY_BY_ID } from "@/data/journeys";
@@ -36,6 +36,20 @@ export default function Step1Address({ jid, order }: { jid: string; order: numbe
   const manual = useApp((s) => s.manualEntry[formKey]);
   const status = useApp((s) => s.steps[`${jid}:${order}`]?.status);
   const reduceMotion = useApp((s) => s.a11y.reduceMotion);
+
+  const seed = useApp((s) => s.snapSeed);
+  const [snap] = useState(() =>
+    seed && seed.jid === jid
+      ? {
+          address: seed.entities.new_address,
+          city: seed.entities.district,
+          pin: seed.entities.pincode,
+        }
+      : null
+  );
+  useEffect(() => {
+    useApp.getState().clearSnapSeed();
+  }, []);
 
   const granted = consents.some((c) => c.docId === "d_aadhaar");
   const stepCfg = JOURNEY_BY_ID[jid]?.steps.find((s) => s.order === order);
@@ -122,11 +136,11 @@ export default function Step1Address({ jid, order }: { jid: string; order: numbe
 
       <p className="mt-4 mb-2 text-[11px] font-bold uppercase tracking-wider text-muted">{t.tx(L.newSection)}</p>
       <div className="space-y-3">
-        <PrefillField id="newCity" formKey={formKey} label={L.newCity} initial={granted && !manual ? "Bhopal" : ""} />
+        <PrefillField id="newCity" formKey={formKey} label={L.newCity} initial={snap?.city ?? (granted && !manual ? "Bhopal" : "")} />
         {manual && <p className="-mt-2 text-[11px] font-semibold text-muted">{t.t("manualHint")}</p>}
-        <PrefillField id="newLine1" formKey={formKey} label={L.newLine1} initial={granted && !manual ? "HIG-24, Arera Colony" : ""} />
+        <PrefillField id="newLine1" formKey={formKey} label={L.newLine1} initial={snap?.address ?? (granted && !manual ? "HIG-24, Arera Colony" : "")} />
         {manual && <p className="-mt-2 text-[11px] font-semibold text-muted">{t.t("manualHint")}</p>}
-        <PrefillField id="newPincode" formKey={formKey} label={L.newPincode} initial={granted && !manual ? "462016" : ""} />
+        <PrefillField id="newPincode" formKey={formKey} label={L.newPincode} initial={snap?.pin ?? (granted && !manual ? "462016" : "")} />
         {manual && <p className="-mt-2 text-[11px] font-semibold text-muted">{t.t("manualHint")}</p>}
       </div>
 

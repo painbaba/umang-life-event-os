@@ -4,6 +4,7 @@ import { ChangeEvent, useEffect, useRef, useState } from "react";
 import Sheet from "@/components/ui/Sheet";
 import { useApp } from "@/store/useApp";
 import { useT } from "@/lib/i18n";
+import { JOURNEY_BY_ID } from "@/data/journeys";
 import { Bi } from "@/data/types";
 
 export interface SnapSuggestion {
@@ -21,16 +22,21 @@ type EventType =
   | "retiring"
   | "death_in_family";
 
-type DemoId = "pmmvy_letter" | "epfo_letter" | "blurry";
+type DemoId = "birth_letter" | "electricity_letter" | "termination_letter" | "blurry";
 
-type FailReason = "no_key" | "low_confidence" | "invalid_image" | "upstream_error";
+type FailReason =
+  | "no_key"
+  | "low_confidence"
+  | "unknown"
+  | "invalid_image"
+  | "upstream_error";
 
 interface OkResp {
   ok: true;
   mock: boolean;
   event_type: EventType;
   confidence: number;
-  docs_needed_hint: string[];
+  entities: Record<string, string>;
 }
 
 interface ErrResp {
@@ -47,12 +53,26 @@ const CARD_KEY: Record<EventType, string> = {
   death_in_family: "death-in-family",
 };
 
-const LABEL: Record<EventType, Bi> = {
-  had_baby: { en: "Had a baby", hi: "बच्चा हुआ" },
-  lost_job: { en: "Lost a job", hi: "नौकरी गई" },
-  moving_cities: { en: "Moving cities", hi: "शहर बदलना" },
-  retiring: { en: "Retiring", hi: "सेवानिवृत्ति" },
-  death_in_family: { en: "Death in family", hi: "परिवार में मृत्यु" },
+const FIELD_ORDER: Record<EventType, string[]> = {
+  had_baby: ["baby_dob", "baby_gender", "mother_name", "father_name", "hospital_reg"],
+  lost_job: ["employer_name", "relieving_date", "uan"],
+  moving_cities: ["new_address", "pincode", "district"],
+  retiring: [],
+  death_in_family: [],
+};
+
+const FIELD_LABEL: Record<string, Bi> = {
+  baby_dob: { en: "Baby's date of birth", hi: "शिशु की जन्म तिथि" },
+  baby_gender: { en: "Baby's gender", hi: "शिशु का लिंग" },
+  mother_name: { en: "Mother's name", hi: "माता का नाम" },
+  father_name: { en: "Father's name", hi: "पिता का नाम" },
+  hospital_reg: { en: "Hospital registration no.", hi: "अस्पताल पंजीयन संख्या" },
+  employer_name: { en: "Employer's name", hi: "नियोक्ता का नाम" },
+  relieving_date: { en: "Relieving date", hi: "नौकरी छूटने की तिथि" },
+  uan: { en: "UAN (PF account)", hi: "यूएएन (पीएफ खाता)" },
+  new_address: { en: "New address", hi: "नया पता" },
+  pincode: { en: "Pincode", hi: "पिनकोड" },
+  district: { en: "District", hi: "ज़िला" },
 };
 
 const OPEN_LABEL: Bi = {
@@ -95,6 +115,17 @@ const OR_DEMO: Bi = { en: "or try a demo letter", hi: "या डेमो प�
 
 const READING: Bi = { en: "Reading your letter…", hi: "आपका पत्र पढ़ा जा रहा है…" };
 
+const AI_BADGE: Bi = { en: "AI-assisted · verify details", hi: "एआई-सहायता · जानकारी जाँचें" };
+
+const REVIEW_TITLE: Bi = { en: "Check what we read", hi: "जो पढ़ा वह जाँचें" };
+
+const DECLINE_REVIEW: Bi = { en: "No — pick from cards", hi: "नहीं — कार्ड से चुनें" };
+
+const CONFIRMED_TOAST: Bi = {
+  en: "Confirmed · your journey is pre-filled",
+  hi: "पुष्टि हुई · आपकी यात्रा भरी हुई है",
+};
+
 const FB_TITLE: Bi = {
   en: "Couldn't read it — pick your situation",
   hi: "पढ़ नहीं पाए — अपनी स्थिति चुनें",
@@ -102,21 +133,27 @@ const FB_TITLE: Bi = {
 
 const DEMOS: { demo: DemoId; img: string; label: Bi; testid: string }[] = [
   {
-    demo: "pmmvy_letter",
-    img: "/demo/letter-pmmvy.svg",
-    label: { en: "PMMVY sanction letter", hi: "PMMVY स्वीकृति पत्र" },
-    testid: "snap-demo-pmmvy",
+    demo: "birth_letter",
+    img: "/demo/letter-birth.svg",
+    label: { en: "Birth slip", hi: "जन्म पर्ची" },
+    testid: "snap-demo-birth",
   },
   {
-    demo: "epfo_letter",
-    img: "/demo/letter-epfo.svg",
-    label: { en: "EPFO settlement letter", hi: "EPFO निपटान पत्र" },
-    testid: "snap-demo-epfo",
+    demo: "electricity_letter",
+    img: "/demo/letter-electricity.svg",
+    label: { en: "Electricity bill", hi: "बिजली बिल" },
+    testid: "snap-demo-electricity",
+  },
+  {
+    demo: "termination_letter",
+    img: "/demo/letter-termination.svg",
+    label: { en: "Termination letter", hi: "नौकरी छूटने का पत्र" },
+    testid: "snap-demo-termination",
   },
   {
     demo: "blurry",
     img: "/demo/letter-blurry.svg",
-    label: { en: "Blurry letter (fallback demo)", hi: "धुंधला पत्र (फ़ॉलबैक डेमो)" },
+    label: { en: "Blurry letter", hi: "धुंधला पत्र" },
     testid: "snap-demo-blurry",
   },
 ];
@@ -139,23 +176,35 @@ async function fileToBase64(file: File): Promise<{ base64: string; mime: string 
   return { base64: idx >= 0 ? dataUrl.slice(idx + 1) : "", mime: "image/jpeg" };
 }
 
+interface ReviewState {
+  eventType: EventType;
+  cardKey: string;
+  confidence: number;
+  mock: boolean;
+}
+
 export default function SnapClassify({
   onSuggest,
 }: {
   onSuggest: (s: SnapSuggestion) => void;
 }) {
-  const { tx } = useT();
-  const [phase, setPhase] = useState<"idle" | "consent" | "capture" | "processing">("idle");
+  const { lang, tx } = useT();
+  const [phase, setPhase] = useState<"idle" | "consent" | "capture" | "processing" | "review">("idle");
   const [fallback, setFallback] = useState<{ reason: FailReason; pct: number } | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [review, setReview] = useState<ReviewState | null>(null);
+  const [draft, setDraft] = useState<Record<string, string>>({});
+  const [confirmedRows, setConfirmedRows] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const previewObjRef = useRef<string | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     return () => {
       abortRef.current?.abort();
       if (previewObjRef.current) URL.revokeObjectURL(previewObjRef.current);
+      if (closeTimerRef.current != null) window.clearTimeout(closeTimerRef.current);
     };
   }, []);
 
@@ -186,24 +235,19 @@ export default function SnapClassify({
       });
       const data = (await res.json()) as OkResp | ErrResp;
       if (data.ok && data.confidence >= 0.7) {
-        setPhase("idle");
-        setFallback(null);
-        onSuggest({
+        const cardKey = CARD_KEY[data.event_type];
+        const fields = FIELD_ORDER[data.event_type];
+        const next: Record<string, string> = {};
+        for (const k of fields) next[k] = data.entities[k] ?? "";
+        setDraft(next);
+        setConfirmedRows(false);
+        setReview({
           eventType: data.event_type,
-          cardKey: CARD_KEY[data.event_type],
+          cardKey,
           confidence: data.confidence,
-          hints: data.docs_needed_hint,
           mock: data.mock,
         });
-        const pct = Math.round(data.confidence * 100);
-        useApp.getState().toast({
-          en: `We think this letter is about: ${LABEL[data.event_type].en} · ${pct}%${
-            data.mock ? " · demo classifier (no API key)" : ""
-          }`,
-          hi: `हमें लगता है यह पत्र है: ${LABEL[data.event_type].hi} · ${pct}%${
-            data.mock ? " · डेमो वर्गीकारक (कोई API कुंजी नहीं)" : ""
-          }`,
-        });
+        setPhase("review");
       } else if (data.ok) {
         fail("low_confidence", data.confidence);
       } else {
@@ -241,6 +285,38 @@ export default function SnapClassify({
     if (phase !== "processing") void submit({ demo });
   };
 
+  const confirmReview = () => {
+    if (!review || confirmedRows) return;
+    const entities: Record<string, string> = {};
+    for (const [k, v] of Object.entries(draft)) {
+      const val = v.trim();
+      if (val) entities[k] = val.slice(0, 120);
+    }
+    useApp.getState().setSnapSeed(review.cardKey, entities);
+    setConfirmedRows(true);
+    closeTimerRef.current = window.setTimeout(() => {
+      onSuggest({
+        eventType: review.eventType,
+        cardKey: review.cardKey,
+        confidence: review.confidence,
+        hints: [],
+        mock: review.mock,
+      });
+      useApp.getState().toast(CONFIRMED_TOAST);
+      closeTimerRef.current = null;
+      setReview(null);
+      setConfirmedRows(false);
+      setPhase("idle");
+    }, 700);
+  };
+
+  const cancelReview = () => {
+    if (closeTimerRef.current != null) return;
+    setReview(null);
+    setConfirmedRows(false);
+    setPhase("idle");
+  };
+
   const fbSub = fallback
     ? fallback.reason === "low_confidence"
       ? ({
@@ -257,6 +333,18 @@ export default function SnapClassify({
             hi: "इसे पढ़ने में कुछ गड़बड़ हुई। नीचे के कार्ड हमेशा काम करते हैं.",
           } as Bi)
     : null;
+
+  const reviewJourney = review ? JOURNEY_BY_ID[review.cardKey] : null;
+  const suggestedLine = review
+    ? `${lang === "hi" ? "सुझाव" : "Suggested"}: ${tx(
+        JOURNEY_BY_ID[review.cardKey]?.cardTitle ?? { en: "", hi: "" }
+      )} · ${Math.round(review.confidence * 100)}%${review.mock ? (lang === "hi" ? " · मॉक" : " · mock") : ""}`
+    : "";
+  const confirmLabel = reviewJourney
+    ? lang === "hi"
+      ? `पुष्टि करें और ${tx(reviewJourney.planTitle)} शुरू करें`
+      : `Confirm & start ${tx(reviewJourney.planTitle)}`
+    : "";
 
   return (
     <>
@@ -340,6 +428,11 @@ export default function SnapClassify({
             >
               📷 {tx(TAKE_PHOTO)}
             </button>
+            <p className="mt-2 flex justify-center">
+              <span className="rounded-full border border-amber/60 bg-amber/10 px-2.5 py-1 text-[9px] font-black uppercase tracking-wide text-muted">
+                ✨ {tx(AI_BADGE)}
+              </span>
+            </p>
             <div className="my-4 flex items-center gap-3">
               <span aria-hidden className="h-px flex-1 bg-line" />
               <span className="text-[10px] font-bold uppercase tracking-widest text-muted">
@@ -347,7 +440,7 @@ export default function SnapClassify({
               </span>
               <span aria-hidden className="h-px flex-1 bg-line" />
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-4 gap-2">
               {DEMOS.map((d) => (
                 <button
                   key={d.demo}
@@ -356,8 +449,8 @@ export default function SnapClassify({
                   data-testid={d.testid}
                   className="flex flex-col items-center gap-1.5 rounded-xl border border-line bg-card p-2 transition-colors hover:border-indigo/40"
                 >
-                  <img src={d.img} alt="" aria-hidden width={44} height={58} className="rounded-sm" />
-                  <span className="text-center text-[9.5px] font-bold leading-tight text-muted">
+                  <img src={d.img} alt="" aria-hidden width={40} height={52} className="rounded-sm" />
+                  <span className="text-center text-[9px] font-bold leading-tight text-muted">
                     {tx(d.label)}
                   </span>
                 </button>
@@ -383,6 +476,66 @@ export default function SnapClassify({
             </div>
           </div>
         )}
+      </Sheet>
+
+      <Sheet
+        open={phase === "review"}
+        onClose={cancelReview}
+        label={review ? `${tx(REVIEW_TITLE)} · ${suggestedLine}` : tx(REVIEW_TITLE)}
+      >
+        <div data-testid="entity-review">
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="text-base font-extrabold leading-snug text-ink">{tx(REVIEW_TITLE)}</h2>
+            <span className="shrink-0 rounded-full border border-amber/60 bg-amber/15 px-2.5 py-1 text-[9px] font-black uppercase tracking-wide text-ink">
+              ✨ {tx(AI_BADGE)}
+            </span>
+          </div>
+          {review && (
+            <p className="tnum mt-2 text-xs font-bold text-marigold">{suggestedLine}</p>
+          )}
+          {review && FIELD_ORDER[review.eventType].length > 0 && (
+            <div className="mt-3 space-y-2.5">
+              {FIELD_ORDER[review.eventType].map((k) => (
+                <label
+                  key={k}
+                  className={`block rounded-xl border px-3.5 py-2.5 transition-colors ${
+                    confirmedRows ? "border-leaf bg-leaf/10" : "border-marigold bg-marigold/10"
+                  }`}
+                >
+                  <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-muted">
+                    {confirmedRows ? "✓ " : ""}
+                    {tx(FIELD_LABEL[k])}
+                  </span>
+                  <input
+                    data-testid={`entity-field-${k}`}
+                    value={draft[k] ?? ""}
+                    onChange={(e) => setDraft((d) => ({ ...d, [k]: e.target.value }))}
+                    aria-label={tx(FIELD_LABEL[k])}
+                    autoComplete="off"
+                    dir={lang === "hi" ? "auto" : undefined}
+                    className="w-full bg-transparent text-[15px] font-semibold text-ink outline-none"
+                  />
+                </label>
+              ))}
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={confirmReview}
+            disabled={!review || confirmedRows}
+            data-testid="entity-confirm"
+            className="mt-4 w-full rounded-xl bg-ink py-3 text-sm font-bold text-white transition-opacity duration-150 hover:opacity-90 disabled:cursor-default disabled:opacity-70"
+          >
+            ✓ {confirmLabel}
+          </button>
+          <button
+            type="button"
+            onClick={cancelReview}
+            className="mt-2 w-full rounded-xl border border-line py-2.5 text-xs font-bold text-muted transition-colors hover:bg-paper"
+          >
+            {tx(DECLINE_REVIEW)}
+          </button>
+        </div>
       </Sheet>
     </>
   );

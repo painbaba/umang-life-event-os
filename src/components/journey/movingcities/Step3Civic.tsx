@@ -11,6 +11,7 @@ import ProcessingButton from "@/components/ui/ProcessingButton";
 import DeptChip from "@/components/ui/DeptChip";
 import ConsentDrawer from "@/components/journey/ConsentDrawer";
 import { HelpButton } from "@/components/journey/HelpSheet";
+import ExplainStatus from "@/components/journey/ExplainStatus";
 
 const L = {
   applicant: { en: "Applicant", hi: "आवेदक" },
@@ -63,6 +64,7 @@ export default function Step3Civic({ jid, order }: { jid: string; order: number 
           </span>
           <h2 className="mt-2 text-[16px] font-extrabold leading-snug tracking-tight text-amber">{t.tx(L.pendingCard)}</h2>
           <p className="mt-1 text-[13px] font-bold text-muted">{t.tx(L.remindLine)}</p>
+          <div className="mt-2"><ExplainStatus status="external_pending" deptShort="MP Urban Admin" slaDays={10} serviceEn="New City — Civic Services Registry" lang={t.lang} /></div>
         </motion.div>
 
         <div className="mt-3 rounded-2xl border border-line bg-card p-4 shadow-card">
