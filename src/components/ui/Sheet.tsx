@@ -18,7 +18,7 @@ export default function Sheet({
 
   useEffect(() => {
     if (!open) return;
-    panelRef.current?.focus();
+        panelRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

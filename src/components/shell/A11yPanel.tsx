@@ -15,7 +15,7 @@ export default function A11yPanel() {
 
   useEffect(() => {
     if (!open) return;
-    panelRef.current?.focus();
+        panelRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
