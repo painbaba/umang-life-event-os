@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" font-family="'Noto Sans Devanagari','Nirmala UI','Segoe UI',sans-serif">
+  <defs>
+    <filter id="oof" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  <rect width="600" height="800" fill="#f6f5f1"/>
+  <g transform="rotate(-3.5 300 400)">
+    <rect x="34" y="30" width="532" height="740" fill="#f1efe8"/>
+    <rect x="34" y="30" width="532" height="740" fill="none" stroke="#e3ddcc" stroke-width="2" filter="url(#oof)"/>
+    <g filter="url(#oof)">
+      <circle cx="80" cy="92" r="26" fill="#c8760a" opacity="0.85"/>
+      <text x="122" y="86" font-size="20" font-weight="bold" fill="#1b2740">कार्यालय अधिसूचना</text>
+      <text x="122" y="112" font-size="13" fill="#c8760a">Office of the District Office · Ref 20??/MP/44?</text>
+      <line x1="56" y1="136" x2="544" y2="136" stroke="#c8760a" stroke-width="3"/>
+      <rect x="56" y="168" width="300" height="16" rx="8" fill="#1b2740" opacity="0.55"/>
+      <rect x="56" y="212" width="220" height="14" rx="7" fill="#1b2740" opacity="0.45"/>
+      <text x="56" y="264" font-size="15" font-weight="bold" fill="#1b2740">प्रिय? शर्मा — आवेदन क्रमांक ??471</text>
+      <text x="56" y="296" font-size="13" fill="#1b2740">आपके दस्तावेज़ (documen?s) प्राप्त हुए हैं और</text>
+      <text x="56" y="322" font-size="13" fill="#1b2740">राशि ₹?,??? स्वीकृत की गई है। DBT खाते ****43?? में।</text>
+      <rect x="56" y="352" width="420" height="15" rx="7" fill="#1b2740" opacity="0.5"/>
+      <rect x="56" y="380" width="360" height="15" rx="7" fill="#1b2740" opacity="0.42"/>
+      <text x="56" y="430" font-size="13" fill="#1b2740">कृपया निकटतम केंद्र (nearest cen?re) से संपर्क करें,</text>
+      <text x="56" y="456" font-size="13" fill="#1b2740">अथवा ??-?????? पर सूचना दें। तिथि: ?4 Aug 2026</text>
+      <rect x="56" y="486" width="480" height="15" rx="7" fill="#1b2740" opacity="0.38"/>
+      <rect x="56" y="514" width="330" height="15" rx="7" fill="#1b2740" opacity="0.35"/>
+      <ellipse cx="468" cy="612" rx="58" ry="54" fill="none" stroke="#1b2740" stroke-width="2" opacity="0.6"/>
+      <ellipse cx="468" cy="612" rx="40" ry="37" fill="none" stroke="#c8760a" stroke-width="1.5" opacity="0.7"/>
+      <text x="468" y="608" text-anchor="middle" font-size="11" fill="#1b2740" opacity="0.7">??लीला?</text>
+      <text x="468" y="628" text-anchor="middle" font-size="9" fill="#c8760a" opacity="0.8">S?AL</text>
+    </g>
+  </g>
+  <g transform="rotate(-24 300 400)" opacity="0.09">
+    <text x="300" y="386" text-anchor="middle" font-size="34" font-weight="bold" letter-spacing="2" fill="#1b2740">DEMO LETTER — CONCEPT MOCK</text>
+  </g>
+</svg>

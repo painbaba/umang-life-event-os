@@ -9,8 +9,38 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        card: "rgb(var(--card) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        indigo: "rgb(var(--indigo) / <alpha-value>)",
+        leaf: "rgb(var(--leaf) / <alpha-value>)",
+        marigold: "rgb(var(--marigold) / <alpha-value>)",
+        amber: "rgb(var(--amber) / <alpha-value>)",
+        berry: "rgb(var(--berry) / <alpha-value>)",
+      },
+      boxShadow: {
+        card: "0 1px 2px rgb(27 39 64 / 0.05), 0 4px 14px rgb(27 39 64 / 0.06)",
+        pop: "0 8px 30px rgb(27 39 64 / 0.16)",
+      },
+      maxWidth: {
+        phone: "28rem",
+      },
+      keyframes: {
+        riseIn: {
+          from: { opacity: "0", transform: "translateY(10px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        shake: {
+          "0%, 100%": { transform: "translateX(0)" },
+          "20%, 60%": { transform: "translateX(-5px)" },
+          "40%, 80%": { transform: "translateX(5px)" },
+        },
+      },
+      animation: {
+        riseIn: "riseIn .32s ease-out both",
+        shake: "shake .4s ease-in-out both",
       },
     },
   },

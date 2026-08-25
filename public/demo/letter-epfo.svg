@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" font-family="'Noto Sans Devanagari','Nirmala UI','Segoe UI',sans-serif">
+  <rect width="600" height="800" fill="#f6f5f1"/>
+  <rect x="16" y="16" width="568" height="768" fill="none" stroke="#e3ddcc" stroke-width="2"/>
+  <circle cx="66" cy="72" r="26" fill="none" stroke="#c8760a" stroke-width="4"/>
+  <text x="66" y="80" text-anchor="middle" font-size="22" font-weight="bold" fill="#c8760a">पF</text>
+  <text x="106" y="60" font-size="17" font-weight="bold" fill="#1b2740">कर्मचारी भविष्य निधि संगठन</text>
+  <text x="106" y="82" font-size="15" font-weight="bold" fill="#1b2740">EMPLOYEES' PROVIDENT FUND ORGANISATION</text>
+  <text x="106" y="102" font-size="12" fill="#c8760a">Ministry of Labour &amp; Employment · Govt. of India</text>
+  <line x1="40" y1="126" x2="560" y2="126" stroke="#c8760a" stroke-width="3"/>
+  <text x="40" y="158" font-size="13" fill="#1b2740">Ref No: EPF/F19/2026/88214</text>
+  <text x="40" y="180" font-size="13" fill="#1b2740">Date: 02 Aug 2026</text>
+  <rect x="40" y="204" width="520" height="42" fill="#c8760a" opacity="0.12"/>
+  <text x="52" y="231" font-size="16" font-weight="bold" fill="#1b2740">Form-19 Final Settlement — Claim Settled (दावा निपटान)</text>
+  <text x="40" y="282" font-size="14" fill="#1b2740">Member/सदस्य:</text>
+  <text x="170" y="282" font-size="14" font-weight="bold" fill="#1b2740">Priya Sharma (प्रिया शर्मा)</text>
+  <text x="40" y="310" font-size="14" fill="#1b2740">UAN:</text>
+  <text x="170" y="310" font-size="14" font-weight="bold" fill="#1b2740">XXXX-XXXX-72</text>
+  <line x1="40" y1="334" x2="560" y2="334" stroke="#d8d1bd" stroke-width="1"/>
+  <text x="40" y="366" font-size="13" fill="#1b2740">Claim Form: Form-19 (Final PF Withdrawal)</text>
+  <text x="40" y="396" font-size="13" fill="#1b2740">Settlement Amount / निपटान राशि:</text>
+  <text x="270" y="397" font-size="16" font-weight="bold" fill="#c8760a">₹4,68,250</text>
+  <text x="40" y="426" font-size="13" fill="#1b2740">Credited via NEFT to Bank A/c ****4321</text>
+  <text x="40" y="456" font-size="13" font-weight="bold" fill="#1b2740">Status: SETTLED (निपटान पूर्ण) — 02 Aug 2026</text>
+  <line x1="40" y1="486" x2="560" y2="486" stroke="#d8d1bd" stroke-width="1"/>
+  <text x="40" y="514" font-size="12" fill="#1b2740">यह राशि आपके UAN से जुड़े KYC विवरण के अनुसार भेजी गई है।</text>
+  <text x="40" y="536" font-size="12" fill="#1b2740">Pension (Form-10C) अलग से आवेदन करने पर मिलेगी।</text>
+  <g transform="translate(468,610)">
+    <circle r="58" fill="none" stroke="#1b2740" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle r="44" fill="none" stroke="#c8760a" stroke-width="1.5"/>
+    <text y="-6" text-anchor="middle" font-size="11" fill="#1b2740">RPFC</text>
+    <text y="12" text-anchor="middle" font-size="11" fill="#1b2740">भोपाल क्षेत्र</text>
+    <text y="30" text-anchor="middle" font-size="9" fill="#c8760a">SEAL · EPFO</text>
+  </g>
+  <text x="40" y="756" font-size="11" fill="#8a8371">Grievance: epfigms.gov.in · Missed call 9966446655</text>
+  <g transform="rotate(-24 300 400)" opacity="0.09">
+    <text x="300" y="386" text-anchor="middle" font-size="34" font-weight="bold" letter-spacing="2" fill="#1b2740">DEMO LETTER — CONCEPT MOCK</text>
+  </g>
+</svg>

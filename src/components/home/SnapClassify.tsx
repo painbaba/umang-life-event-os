@@ -1,0 +1,389 @@
+"use client";
+
+import { ChangeEvent, useEffect, useRef, useState } from "react";
+import Sheet from "@/components/ui/Sheet";
+import { useApp } from "@/store/useApp";
+import { useT } from "@/lib/i18n";
+import { Bi } from "@/data/types";
+
+export interface SnapSuggestion {
+  eventType: string;
+  cardKey: string;
+  confidence: number;
+  hints: string[];
+  mock: boolean;
+}
+
+type EventType =
+  | "had_baby"
+  | "lost_job"
+  | "moving_cities"
+  | "retiring"
+  | "death_in_family";
+
+type DemoId = "pmmvy_letter" | "epfo_letter" | "blurry";
+
+type FailReason = "no_key" | "low_confidence" | "invalid_image" | "upstream_error";
+
+interface OkResp {
+  ok: true;
+  mock: boolean;
+  event_type: EventType;
+  confidence: number;
+  docs_needed_hint: string[];
+}
+
+interface ErrResp {
+  ok: false;
+  reason: FailReason;
+  confidence?: number;
+}
+
+const CARD_KEY: Record<EventType, string> = {
+  had_baby: "new-parent",
+  lost_job: "job-loss",
+  moving_cities: "moving-cities",
+  retiring: "retiring",
+  death_in_family: "death-in-family",
+};
+
+const LABEL: Record<EventType, Bi> = {
+  had_baby: { en: "Had a baby", hi: "बच्चा हुआ" },
+  lost_job: { en: "Lost a job", hi: "नौकरी गई" },
+  moving_cities: { en: "Moving cities", hi: "शहर बदलना" },
+  retiring: { en: "Retiring", hi: "सेवानिवृत्ति" },
+  death_in_family: { en: "Death in family", hi: "परिवार में मृत्यु" },
+};
+
+const OPEN_LABEL: Bi = {
+  en: "Snap a letter, we'll find your journey",
+  hi: "अक्षर की फोटो भेजें, हम आपकी यात्रा ढूंढ देंगे",
+};
+
+const PRIVACY: Bi = {
+  en: "Read once in memory · never saved · never submitted",
+  hi: "मेमोरी में एक बार पढ़ा · कभी सेव नहीं · कभी जमा नहीं",
+};
+
+const CONSENT_TITLE: Bi = {
+  en: "Before your camera opens",
+  hi: "कैमरा खोलने से पहले",
+};
+
+const PURPOSE: Bi = {
+  en: "Purpose: read this one letter to suggest a journey card",
+  hi: "उद्देश्य: एक यात्रा कार्ड सुझाने के लिए सिर्फ़ यही एक पत्र पढ़ना",
+};
+
+const EXPIRY: Bi = {
+  en: "Processed immediately in memory — expires when you close this page",
+  hi: "मेमोरी में तुरंत प्रोसेस — यह पन्ना बंद करते ही समाप्त",
+};
+
+const REVOCATION: Bi = {
+  en: "Nothing is stored, logged, or submitted — deny anytime",
+  hi: "कुछ भी सेव, लॉग या जमा नहीं — कभी भी मना करें",
+};
+
+const ALLOW: Bi = { en: "Allow camera", hi: "कैमरे की अनुमति दें" };
+
+const DENY: Bi = { en: "No thanks — pick from cards", hi: "नहीं धन्यवाद — कार्ड से चुनें" };
+
+const TAKE_PHOTO: Bi = { en: "Take / choose photo", hi: "फोटो लें / चुनें" };
+
+const OR_DEMO: Bi = { en: "or try a demo letter", hi: "या डेमो पत्र आज़माएँ" };
+
+const READING: Bi = { en: "Reading your letter…", hi: "आपका पत्र पढ़ा जा रहा है…" };
+
+const FB_TITLE: Bi = {
+  en: "Couldn't read it — pick your situation",
+  hi: "पढ़ नहीं पाए — अपनी स्थिति चुनें",
+};
+
+const DEMOS: { demo: DemoId; img: string; label: Bi; testid: string }[] = [
+  {
+    demo: "pmmvy_letter",
+    img: "/demo/letter-pmmvy.svg",
+    label: { en: "PMMVY sanction letter", hi: "PMMVY स्वीकृति पत्र" },
+    testid: "snap-demo-pmmvy",
+  },
+  {
+    demo: "epfo_letter",
+    img: "/demo/letter-epfo.svg",
+    label: { en: "EPFO settlement letter", hi: "EPFO निपटान पत्र" },
+    testid: "snap-demo-epfo",
+  },
+  {
+    demo: "blurry",
+    img: "/demo/letter-blurry.svg",
+    label: { en: "Blurry letter (fallback demo)", hi: "धुंधला पत्र (फ़ॉलबैक डेमो)" },
+    testid: "snap-demo-blurry",
+  },
+];
+
+async function fileToBase64(file: File): Promise<{ base64: string; mime: string }> {
+  const bitmap = await createImageBitmap(file);
+  const maxDim = Math.max(bitmap.width, bitmap.height);
+  const scale = Math.min(1, 1024 / maxDim);
+  const w = Math.max(1, Math.round(bitmap.width * scale));
+  const h = Math.max(1, Math.round(bitmap.height * scale));
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("no-canvas");
+  ctx.drawImage(bitmap, 0, 0, w, h);
+  bitmap.close();
+  const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+  const idx = dataUrl.indexOf(",");
+  return { base64: idx >= 0 ? dataUrl.slice(idx + 1) : "", mime: "image/jpeg" };
+}
+
+export default function SnapClassify({
+  onSuggest,
+}: {
+  onSuggest: (s: SnapSuggestion) => void;
+}) {
+  const { tx } = useT();
+  const [phase, setPhase] = useState<"idle" | "consent" | "capture" | "processing">("idle");
+  const [fallback, setFallback] = useState<{ reason: FailReason; pct: number } | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const previewObjRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      abortRef.current?.abort();
+      if (previewObjRef.current) URL.revokeObjectURL(previewObjRef.current);
+    };
+  }, []);
+
+  const clearPreview = () => {
+    if (previewObjRef.current) {
+      URL.revokeObjectURL(previewObjRef.current);
+      previewObjRef.current = null;
+    }
+    setPreviewUrl(null);
+  };
+
+  const fail = (reason: FailReason, confidence?: number) => {
+    setPhase("idle");
+    setFallback({ reason, pct: confidence != null ? Math.round(confidence * 100) : 42 });
+  };
+
+  const submit = async (payload: { demo?: DemoId; image?: string; mime?: string }) => {
+    setPhase("processing");
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
+    const timer = window.setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const res = await fetch("/api/snap-classify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: ctrl.signal,
+      });
+      const data = (await res.json()) as OkResp | ErrResp;
+      if (data.ok && data.confidence >= 0.7) {
+        setPhase("idle");
+        setFallback(null);
+        onSuggest({
+          eventType: data.event_type,
+          cardKey: CARD_KEY[data.event_type],
+          confidence: data.confidence,
+          hints: data.docs_needed_hint,
+          mock: data.mock,
+        });
+        const pct = Math.round(data.confidence * 100);
+        useApp.getState().toast({
+          en: `We think this letter is about: ${LABEL[data.event_type].en} · ${pct}%${
+            data.mock ? " · demo classifier (no API key)" : ""
+          }`,
+          hi: `हमें लगता है यह पत्र है: ${LABEL[data.event_type].hi} · ${pct}%${
+            data.mock ? " · डेमो वर्गीकारक (कोई API कुंजी नहीं)" : ""
+          }`,
+        });
+      } else if (data.ok) {
+        fail("low_confidence", data.confidence);
+      } else {
+        fail(data.reason, data.confidence);
+      }
+    } catch {
+      fail("upstream_error");
+    } finally {
+      window.clearTimeout(timer);
+      abortRef.current = null;
+      clearPreview();
+    }
+  };
+
+  const onPickFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file || phase === "processing") return;
+    try {
+      clearPreview();
+      previewObjRef.current = URL.createObjectURL(file);
+      setPreviewUrl(previewObjRef.current);
+    } catch {
+      setPreviewUrl(null);
+    }
+    try {
+      const { base64, mime } = await fileToBase64(file);
+      await submit({ image: base64, mime });
+    } catch {
+      fail("invalid_image");
+    }
+  };
+
+  const runDemo = (demo: DemoId) => {
+    if (phase !== "processing") void submit({ demo });
+  };
+
+  const fbSub = fallback
+    ? fallback.reason === "low_confidence"
+      ? ({
+          en: `The photo wasn't clear enough (${fallback.pct}%). The cards below always work.`,
+          hi: `फोटो साफ़ नहीं थी (${fallback.pct}%). नीचे के कार्ड हमेशा काम करते हैं.`,
+        } as Bi)
+      : fallback.reason === "no_key"
+        ? ({
+            en: "Classifier not configured on this deployment — the cards below always work.",
+            hi: "इस डिप्लॉयमेंट पर वर्गीकारक कॉन्फ़िगर नहीं है — नीचे के कार्ड हमेशा काम करते हैं.",
+          } as Bi)
+        : ({
+            en: "Something went wrong reading it. The cards below always work.",
+            hi: "इसे पढ़ने में कुछ गड़बड़ हुई। नीचे के कार्ड हमेशा काम करते हैं.",
+          } as Bi)
+    : null;
+
+  return (
+    <>
+      {fallback && fbSub && (
+        <div
+          data-testid="snap-fallback"
+          role="status"
+          className="mt-5 rounded-2xl border border-amber/50 bg-amber/10 p-4 shadow-card"
+        >
+          <p className="text-sm font-bold text-ink">🤔 {tx(FB_TITLE)}</p>
+          <p className="mt-1 text-xs leading-relaxed text-muted">{tx(fbSub)}</p>
+        </div>
+      )}
+
+      <button
+        type="button"
+        onClick={() => setPhase("consent")}
+        data-testid="snap-open"
+        className="mt-5 flex w-full items-center gap-3 rounded-2xl border border-line bg-card p-4 text-left shadow-card transition-colors hover:border-marigold/60"
+      >
+        <span
+          aria-hidden
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-marigold/15 text-xl"
+        >
+          📸
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-bold leading-snug text-ink">{tx(OPEN_LABEL)}</span>
+          <span className="mt-0.5 block text-[11px] leading-snug text-muted">{tx(PRIVACY)}</span>
+        </span>
+      </button>
+
+      <Sheet open={phase === "consent"} onClose={() => setPhase("idle")} label={tx(CONSENT_TITLE)}>
+        <h2 className="text-base font-extrabold text-ink">{tx(CONSENT_TITLE)}</h2>
+        <ul className="mt-3 space-y-2.5">
+          {[PURPOSE, EXPIRY, REVOCATION].map((line) => (
+            <li key={line.en} className="flex gap-2.5">
+              <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo" />
+              <span className="text-xs leading-relaxed text-muted">{tx(line)}</span>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          onClick={() => setPhase("capture")}
+          data-testid="snap-allow"
+          className="mt-5 w-full rounded-xl bg-ink py-3 text-sm font-bold text-white transition-opacity duration-150 hover:opacity-90"
+        >
+          {tx(ALLOW)}
+        </button>
+        <button
+          type="button"
+          onClick={() => setPhase("idle")}
+          data-testid="snap-deny"
+          className="mt-2 w-full rounded-xl border border-line py-2.5 text-xs font-bold text-muted transition-colors hover:bg-paper"
+        >
+          {tx(DENY)}
+        </button>
+      </Sheet>
+
+      <Sheet
+        open={phase === "capture" || phase === "processing"}
+        onClose={() => (phase === "processing" ? undefined : setPhase("idle"))}
+        label={phase === "processing" ? tx(READING) : tx(TAKE_PHOTO)}
+      >
+        {phase === "capture" && (
+          <>
+            <input
+              ref={fileRef}
+              type="file"
+              accept="image/*"
+              capture="environment"
+              className="sr-only"
+              data-testid="snap-camera-input"
+              onChange={(e) => void onPickFile(e)}
+            />
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-ink py-3.5 text-sm font-bold text-white transition-opacity duration-150 hover:opacity-90"
+            >
+              📷 {tx(TAKE_PHOTO)}
+            </button>
+            <div className="my-4 flex items-center gap-3">
+              <span aria-hidden className="h-px flex-1 bg-line" />
+              <span className="text-[10px] font-bold uppercase tracking-widest text-muted">
+                {tx(OR_DEMO)}
+              </span>
+              <span aria-hidden className="h-px flex-1 bg-line" />
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {DEMOS.map((d) => (
+                <button
+                  key={d.demo}
+                  type="button"
+                  onClick={() => runDemo(d.demo)}
+                  data-testid={d.testid}
+                  className="flex flex-col items-center gap-1.5 rounded-xl border border-line bg-card p-2 transition-colors hover:border-indigo/40"
+                >
+                  <img src={d.img} alt="" aria-hidden width={44} height={58} className="rounded-sm" />
+                  <span className="text-center text-[9.5px] font-bold leading-tight text-muted">
+                    {tx(d.label)}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        {phase === "processing" && (
+          <div role="status" aria-live="polite">
+            {previewUrl && (
+              <img
+                src={previewUrl}
+                alt=""
+                aria-hidden
+                className="mx-auto mb-3 h-24 w-auto rounded-lg border border-line object-contain"
+              />
+            )}
+            <p className="text-center text-sm font-bold text-ink">{tx(READING)}</p>
+            <div className="mt-4 space-y-2.5">
+              <div className="h-3 w-full animate-pulse rounded-full bg-line" />
+              <div className="h-3 w-4/5 animate-pulse rounded-full bg-line" />
+              <div className="h-3 w-3/5 animate-pulse rounded-full bg-line" />
+            </div>
+          </div>
+        )}
+      </Sheet>
+    </>
+  );
+}
