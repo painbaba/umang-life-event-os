@@ -21,6 +21,27 @@ export interface HelpPayload {
   faqs: { q: Bi; a: Bi }[];
 }
 
+export interface FreshMeta {
+  name: string;
+  phone: string;
+  mpin: string;
+  createdAt: string;
+}
+
+export interface ProfileSnapshot {
+  docs: DocInstance[];
+  steps: Record<string, StepEntry>;
+  events: TimelineItem[];
+  forms: Record<string, Record<string, string>>;
+  consents: ConsentGrant[];
+  usage: Record<string, string[]>;
+  babyName: string;
+  selectedCourse: string;
+  snapSeed: { jid: string; entities: Record<string, string>; confirmedAt: string } | null;
+  citizenName: string;
+  citizenPhone: string;
+}
+
 interface StepEntry {
   status: StepStatus;
   at?: string;
@@ -44,6 +65,11 @@ interface AppState {
   a11yOpen: boolean;
   help: HelpPayload | null;
   snapSeed: { jid: string; entities: Record<string, string>; confirmedAt: string } | null;
+  activeProfile: "demo" | "fresh";
+  savedProfiles: { demo?: ProfileSnapshot; fresh?: ProfileSnapshot };
+  freshMeta: FreshMeta | null;
+  citizenName: string;
+  citizenPhone: string;
 
   setLang: (l: Lang) => void;
   setA11y: (p: Partial<A11yPrefs>) => void;
@@ -76,6 +102,8 @@ interface AppState {
   closeHelp: () => void;
   setSnapSeed: (jid: string, entities: Record<string, string>) => void;
   clearSnapSeed: () => void;
+  switchProfile: (target: "demo" | "fresh") => void;
+  createFreshAccount: (name: string, phone: string, mpin: string) => void;
 }
 
 const nowIso = () => new Date().toISOString();
@@ -93,7 +121,7 @@ function initSteps(): Record<string, StepEntry> {
   return out;
 }
 
-const initialBase = {
+const initialBase: Partial<AppState> = {
   lang: "en" as Lang,
   a11y: { textScale: 0, contrast: false, dyslexia: false, reduceMotion: false },
   loggedIn: false,
@@ -111,6 +139,11 @@ const initialBase = {
   a11yOpen: false,
   help: null,
   snapSeed: null,
+  activeProfile: "demo",
+  savedProfiles: {},
+  freshMeta: null,
+  citizenName: "Priya Sharma",
+  citizenPhone: "9999999999",
 };
 
 function addUsage(usage: Record<string, string[]>, docIds: string[], serviceId: string) {
@@ -141,8 +174,8 @@ export const useApp = create<AppState>()(
                     at: nowIso(),
                     kind: "info",
                     title: {
-                      en: "Welcome, Priya — DigiLocker linked with 5 verified documents.",
-                      hi: "स्वागत है, प्रिया — डिजिलॉकर जुड़ा, 5 सत्यापित दस्तावेज़।",
+                      en: `Welcome, ${s.citizenName} — DigiLocker linked with ${s.docs.length} verified document${s.docs.length === 1 ? "" : "s"}.`,
+                      hi: `स्वागत है, ${s.citizenName} — डिजिलॉकर जुड़ा, ${s.docs.length} सत्यापित दस्तावेज़।`,
                     },
                   },
                 ]
@@ -255,6 +288,111 @@ export const useApp = create<AppState>()(
         set({ snapSeed: { jid, entities, confirmedAt: nowIso() } }),
       clearSnapSeed: () => set({ snapSeed: null }),
 
+      switchProfile: (target) =>
+        set((s) => {
+          if (target === s.activeProfile) return s;
+          const saved = { ...s.savedProfiles };
+          saved[s.activeProfile] = {
+            docs: s.docs,
+            steps: s.steps,
+            events: s.events,
+            forms: s.forms,
+            consents: s.consents,
+            usage: s.usage,
+            babyName: s.babyName,
+            selectedCourse: s.selectedCourse,
+            snapSeed: s.snapSeed,
+            citizenName: s.citizenName,
+            citizenPhone: s.citizenPhone,
+          };
+          const t = saved[target];
+          const blank = {
+            docs: [] as DocInstance[],
+            steps: initSteps(),
+            events: [] as TimelineItem[],
+            forms: {} as Record<string, Record<string, string>>,
+            consents: [] as ConsentGrant[],
+            usage: {} as Record<string, string[]>,
+            babyName: "",
+            selectedCourse: "",
+            snapSeed: null,
+          };
+          const load = t ?? blank;
+          const name =
+            target === "demo"
+              ? t?.citizenName ?? "Priya Sharma"
+              : t?.citizenName ?? s.freshMeta?.name ?? "";
+          const phone =
+            target === "demo"
+              ? t?.citizenPhone ?? "9999999999"
+              : t?.citizenPhone ?? s.freshMeta?.phone ?? "";
+          return {
+            savedProfiles: saved,
+            activeProfile: target as "demo" | "fresh",
+            docs: load.docs,
+            steps: load.steps,
+            events: load.events,
+            forms: load.forms,
+            consents: load.consents,
+            usage: load.usage,
+            babyName: load.babyName,
+            selectedCourse: load.selectedCourse,
+            snapSeed: load.snapSeed,
+            citizenName: name,
+            citizenPhone: phone,
+            toasts: [],
+          };
+        }),
+
+      createFreshAccount: (name, phone, mpin) =>
+        set((s) => {
+          const saved = { ...s.savedProfiles };
+          saved[s.activeProfile] = {
+            docs: s.docs,
+            steps: s.steps,
+            events: s.events,
+            forms: s.forms,
+            consents: s.consents,
+            usage: s.usage,
+            babyName: s.babyName,
+            selectedCourse: s.selectedCourse,
+            snapSeed: s.snapSeed,
+            citizenName: s.citizenName,
+            citizenPhone: s.citizenPhone,
+          };
+          eventSeq = 1;
+          return {
+            savedProfiles: saved,
+            freshMeta: { name, phone, mpin, createdAt: nowIso() },
+            activeProfile: "fresh",
+            docs: [],
+            steps: initSteps(),
+            events: [
+              {
+                id: `e${eventSeq++}`,
+                at: nowIso(),
+                kind: "info",
+                title: {
+                  en: `Welcome, ${name} — your account is ready. Link DigiLocker to pre-fill forms.`,
+                  hi: `स्वागत है, ${name} — आपका खाता तैयार है। फ़ॉर्म पहले से भरने के लिए डिजिलॉकर लिंक करें।`,
+                },
+              },
+            ],
+            forms: {},
+            manualEntry: {},
+            consents: [],
+            usage: {},
+            babyName: "",
+            selectedCourse: "",
+            snapSeed: null,
+            seenHandoffs: [],
+            citizenName: name,
+            citizenPhone: phone,
+            loggedIn: true,
+            toasts: [],
+          };
+        }),
+
       resetAll: () => {
         eventSeq = 1;
         set({ ...initialBase, steps: initSteps() });
@@ -280,6 +418,11 @@ export const useApp = create<AppState>()(
           seenHandoffs: s.seenHandoffs,
           selectedCourse: s.selectedCourse,
           snapSeed: s.snapSeed,
+          activeProfile: s.activeProfile,
+          savedProfiles: s.savedProfiles,
+          freshMeta: s.freshMeta,
+          citizenName: s.citizenName,
+          citizenPhone: s.citizenPhone,
         }) as AppState,
     }
   )
