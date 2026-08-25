@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useT } from "@/lib/i18n";
 import { Bi, Lang } from "@/data/types";
+import useRevealScroll from "@/lib/useReveal";
 
 type ExplainResponse = {
   ok: boolean;
@@ -33,6 +34,7 @@ export default function ExplainStatus({
   const t = useT();
   const activeLang = lang ?? t.lang;
   const [open, setOpen] = useState(false);
+const panelRef = useRevealScroll<HTMLDivElement>(open, "center");
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<ExplainResponse | null>(null);
   const [failed, setFailed] = useState(false);
@@ -90,6 +92,7 @@ export default function ExplainStatus({
 
       {open && (
         <div
+          ref={panelRef}
           data-testid="explain-panel"
           className="mt-2 rounded-xl border border-line bg-paper px-3 py-2.5 text-left"
         >

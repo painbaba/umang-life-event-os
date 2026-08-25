@@ -4,6 +4,7 @@ import { ChangeEvent, useEffect, useRef, useState } from "react";
 import Sheet from "@/components/ui/Sheet";
 import { useApp } from "@/store/useApp";
 import { useT } from "@/lib/i18n";
+import useRevealScroll from "@/lib/useReveal";
 import { JOURNEY_BY_ID } from "@/data/journeys";
 import { Bi } from "@/data/types";
 
@@ -191,6 +192,7 @@ export default function SnapClassify({
   const { lang, tx } = useT();
   const [phase, setPhase] = useState<"idle" | "consent" | "capture" | "processing" | "review">("idle");
   const [fallback, setFallback] = useState<{ reason: FailReason; pct: number } | null>(null);
+  const fallbackRef = useRevealScroll<HTMLDivElement>(fallback ? fallback.reason : null, "center");
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [review, setReview] = useState<ReviewState | null>(null);
   const [draft, setDraft] = useState<Record<string, string>>({});
@@ -350,6 +352,7 @@ export default function SnapClassify({
     <>
       {fallback && fbSub && (
         <div
+          ref={fallbackRef}
           data-testid="snap-fallback"
           role="status"
           className="mt-5 rounded-2xl border border-amber/50 bg-amber/10 p-4 shadow-card"

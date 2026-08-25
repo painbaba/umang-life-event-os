@@ -1,6 +1,6 @@
 "use client";
 
-import { ComponentType, useEffect } from "react";
+import { ComponentType, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useApp } from "@/store/useApp";
@@ -20,6 +20,9 @@ export default function StepScreen({
   const router = useRouter();
   const status = useApp((s) => s.steps[`${jid}:${order}`]?.status);
   const beginStep = useApp((s) => s.beginStep);
+  const reduceMotion = useApp((s) => s.a11y.reduceMotion);
+  const topRef = useRef<HTMLDivElement | null>(null);
+  const prevStatus = useRef<string | undefined>(undefined);
 
   useEffect(() => {
     if (!useApp.persist.hasHydrated()) return;
@@ -30,10 +33,26 @@ export default function StepScreen({
     }
   }, [status, jid, order, router, beginStep]);
 
+  useEffect(() => {
+    const done =
+      status === "submitted" || status === "approved" || status === "external_pending";
+    const was = prevStatus.current;
+    prevStatus.current = status;
+    if (!done) return;
+    if (was === "in_progress" || was === "action_needed" || was === "not_started") {
+      setTimeout(() => {
+        topRef.current?.scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "start",
+        });
+      }, 180);
+    }
+  }, [status, reduceMotion]);
+
   const StepBody = registry[order];
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 pt-4">
+    <div ref={topRef} className="mx-auto w-full max-w-2xl px-4 pt-4">
       <div className="mb-3 flex items-center justify-between">
         <Link
           href={`/journey/${jid}`}

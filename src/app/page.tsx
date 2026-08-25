@@ -79,9 +79,12 @@ export default function Home() {
 
   useEffect(() => {
     if (!suggestion) return;
-    document
-      .querySelector(`[data-event="${suggestion.cardKey}"]`)
-      ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    const t = setTimeout(() => {
+      document
+        .querySelector(`[data-event="${suggestion.cardKey}"]`)
+        ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    }, 420);
+    return () => clearTimeout(t);
   }, [suggestion, reduceMotion]);
 
   const sugFor = (key: string) => (suggestion?.cardKey === key ? suggestion : null);
