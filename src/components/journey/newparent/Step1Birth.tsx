@@ -251,7 +251,7 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
                 hi: "जन्म प्रमाणपत्र जारी · MP/SATNA/2026/0812/0447",
               },
             });
-            const babyB = twins ? (forms[formKey]?.babyB ?? "").trim() : "";
+            const babyB = twins ? (forms[formKey]?.babyB ?? "Aarav · B").trim() : "";
             if (babyB) {
               useApp.getState().pushEvent({
                 kind: "info",

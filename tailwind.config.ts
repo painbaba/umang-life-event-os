@@ -27,9 +27,12 @@ const config: Config = {
       maxWidth: {
         phone: "28rem",
       },
+      zIndex: {
+        overlay: "60",
+      },
       keyframes: {
         riseIn: {
-          from: { opacity: "0", transform: "translateY(10px)" },
+          from: { opacity: "0", transform: "translateY(8px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
         shake: {
@@ -39,7 +42,7 @@ const config: Config = {
         },
       },
       animation: {
-        riseIn: "riseIn .32s ease-out both",
+        riseIn: "riseIn .18s ease-out both",
         shake: "shake .4s ease-in-out both",
       },
     },

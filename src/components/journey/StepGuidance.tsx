@@ -19,40 +19,62 @@ export function WhatNext({ jid, order }: { jid: string; order: number }) {
   const svc = SERVICE_BY_ID[step.serviceId];
   const dept = DEPT_BY_ID[svc.deptId];
   const outDoc = step.producesDocId ? DOC_BY_ID[step.producesDocId] : undefined;
+  const heading = t.tx({
+    en: "What happens after you submit",
+    hi: "जमा करने के बाद क्या होगा",
+  });
 
   return (
     <section
-      aria-label={t.tx({ en: "What happens after you submit", hi: "जमा करने के बाद क्या होगा" })}
+      aria-label={heading}
       className="mb-4 rounded-xl border border-dashed border-line bg-paper px-4 py-3"
     >
-      <p className="eyebrow text-muted">
-        {t.tx({ en: "What happens after you submit", hi: "जमा करने के बाद क्या होगा" })}
-      </p>
-      <ul className="mt-2 space-y-1.5 text-[12.5px] font-semibold leading-relaxed text-ink">
-        <li className="flex gap-2">
-          <span aria-hidden className="text-indigo">1→</span>
-          {t.tx({
-            en: `${dept.short.en} receives it and verifies${svc.slaDays ? ` — typically ${svc.slaDays} days, no action needed from you` : " — usually instant"}.`,
-            hi: `${dept.short.hi} इसे मिलेगा और जाँच करेगा${svc.slaDays ? ` — आमतौर पर ${svc.slaDays} दिन, आपको कुछ नहीं करना` : " — आमतौर पर तुरंत"}।`,
-          })}
+      <p className="eyebrow break-words text-muted">{heading}</p>
+      <ol className="mt-2 space-y-1.5 text-[12.5px] font-semibold leading-relaxed text-ink">
+        <li className="flex min-w-0 gap-2">
+          <span aria-hidden className="shrink-0 text-indigo">
+            1
+          </span>
+          <span className="min-w-0 break-words">
+            {t.tx({
+              en: `${dept.short.en} gets your form and checks it${
+                svc.slaDays
+                  ? `. This usually takes ${svc.slaDays} days, and you do not have to do anything while you wait`
+                  : ". This is usually done straight away"
+              }.`,
+              hi: `${dept.short.hi} को आपका फ़ॉर्म मिलेगा और वे उसे जाँचेंगे।${
+                svc.slaDays
+                  ? ` इसमें आमतौर पर ${svc.slaDays} दिन लगते हैं, और इस बीच आपको कुछ नहीं करना है।`
+                  : " यह आमतौर पर तुरंत हो जाता है।"
+              }`,
+            })}
+          </span>
         </li>
         {outDoc && (
-          <li className="flex gap-2">
-            <span aria-hidden className="text-indigo">2→</span>
-            {t.tx({
-              en: `You'll get: ${outDoc.type.en} — saved to Documents, reused in later steps.`,
-              hi: `आपको मिलेगा: ${outDoc.type.hi} — दस्तावेज़ों में सेव, आगे के चरणों में उपयोग।`,
-            })}
+          <li className="flex min-w-0 gap-2">
+            <span aria-hidden className="shrink-0 text-indigo">
+              2
+            </span>
+            <span className="min-w-0 break-words">
+              {t.tx({
+                en: `You get your ${outDoc.type.en}. We save it for you, so later steps use it without asking again.`,
+                hi: `आपको आपका ${outDoc.type.hi} मिलेगा। हम उसे सहेज लेंगे, ताकि आगे के चरणों में वह दोबारा न माँगा जाए।`,
+              })}
+            </span>
           </li>
         )}
-        <li className="flex gap-2">
-          <span aria-hidden className="text-indigo">{outDoc ? "3→" : "2→"}</span>
-          {t.tx({
-            en: "Status updates on this page and in Timeline. If it pends, we explain why and set a reminder.",
-            hi: "स्थिति यहाँ और टाइमलाइन में अपडेट होगी। लंबित होने पर हम कारण बताएँगे और रिमाइंडर लगाएँगे।",
-          })}
+        <li className="flex min-w-0 gap-2">
+          <span aria-hidden className="shrink-0 text-indigo">
+            {outDoc ? "3" : "2"}
+          </span>
+          <span className="min-w-0 break-words">
+            {t.tx({
+              en: "You can check the status here any time. If this step has a fee, the exact amount is shown on this page before you pay.",
+              hi: "आप स्थिति यहाँ कभी भी देख सकते हैं। अगर इस चरण में कोई शुल्क है, तो भुगतान से पहले उसकी पूरी रकम इसी पन्ने पर दिखेगी।",
+            })}
+          </span>
         </li>
-      </ul>
+      </ol>
     </section>
   );
 }
@@ -72,16 +94,16 @@ export function UpNext({ jid, order }: { jid: string; order: number }) {
   const dept = DEPT_BY_ID[svc.deptId];
 
   return (
-    <div className="mt-4 rounded-xl border border-indigo/30 bg-indigo/5 px-4 py-3">
-      <p className="eyebrow text-indigo">{t.tx({ en: "Up next", hi: "आगे अगला" })}</p>
-      <p className="mt-1 text-[13px] font-bold text-ink">
+    <div className="mt-4 min-w-0 rounded-xl border border-indigo/30 bg-indigo/5 px-4 py-3">
+      <p className="eyebrow text-indigo">{t.tx({ en: "Up next", hi: "आगे यह करना है" })}</p>
+      <p className="mt-1 break-words text-[13px] font-bold text-ink">
         {t.tx(svc.name)}{" "}
         <span className="tnum font-semibold text-muted">· {t.tfmt("estMin", { min: svc.estMin })}</span>
       </p>
-      <p className="mt-0.5 text-[11.5px] font-semibold text-muted">
+      <p className="mt-0.5 break-words text-[11.5px] font-semibold text-muted">
         {t.tx({
-          en: `Tap Continue above — ${dept.short.en} opens and your details travel with you. Nothing gets retyped.`,
-          hi: `ऊपर आगे बढ़ें दबाएँ — ${dept.short.hi} खुलेगा और आपकी जानकारी साथ चलेगी। कुछ दोबारा नहीं भरना।`,
+          en: `Tap Continue above. ${dept.short.en} opens next and your details carry over, so you do not type anything twice.`,
+          hi: `ऊपर आगे बढ़ें दबाएँ। अगला ${dept.short.hi} खुलेगा और आपकी जानकारी साथ चली जाएगी, इसलिए कुछ भी दोबारा नहीं लिखना पड़ेगा।`,
         })}
       </p>
     </div>

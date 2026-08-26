@@ -19,37 +19,46 @@ const HEADLINE_B: Bi = {
 };
 
 const HOW_TITLE: Bi = {
-  en: "Demo account — how this works",
-  hi: "डेमो खाता — यह कैसे काम करता है",
+  en: "How the demo account works",
+  hi: "डेमो खाता कैसे काम करता है",
 };
 
 const HOW_STEPS: Bi[] = [
   {
-    en: "Sign in with the demo account — no OTP, no signup",
-    hi: "डेमो खाते से साइन इन करें — न OTP, न साइनअप",
+    en: "Sign in with the demo account. No OTP, no sign-up.",
+    hi: "डेमो खाते से साइन इन करें। न OTP, न साइन-अप।",
   },
   {
-    en: "Pick a life event — every card is fully walkable",
-    hi: "कोई जीवन-घटना चुनें — हर कार्ड पूरी तरह चलने योग्य है",
+    en: "Pick a life event. You can walk through every card end to end.",
+    hi: "कोई जीवन-घटना चुनें। हर कार्ड शुरू से आख़िर तक चलाया जा सकता है।",
   },
   {
-    en: "Tap through pre-filled steps — progress saves on this device",
-    hi: "प्री-फ़िल चरणों से आगे बढ़ें — प्रगति इसी डिवाइस पर सेव होती है",
+    en: "Move through steps that are already filled in. Your progress stays on this device.",
+    hi: "पहले से भरे चरणों से आगे बढ़ें। आपकी प्रगति इसी डिवाइस पर रहती है।",
   },
 ];
 
 const CHOOSE_PROFILE: Bi = { en: "Choose profile", hi: "प्रोफ़ाइल चुनें" };
 const DEMO_CITIZEN: Bi = { en: "Demo citizen", hi: "डेमो नागरिक" };
 const DEMO_META: Bi = {
-  en: "Priya Sharma · pre-filled · 5 documents",
-  hi: "प्रिया शर्मा · पहले से भरी · 5 दस्तावेज़",
+  en: "Priya Sharma. Already filled in, with 5 documents saved.",
+  hi: "प्रिया शर्मा। सब पहले से भरा है, 5 दस्तावेज़ सेव हैं।",
 };
-const FRESH_USER: Bi = { en: "Fresh user", hi: "नया नागरिक" };
-const NOT_YOU: Bi = { en: "Not you? Create another", hi: "आप नहीं? दूसरा बनाएँ" };
-const CREATE_FRESH: Bi = { en: "Create fresh account →", hi: "नया खाता बनाएँ →" };
+const FRESH_USER: Bi = { en: "New account", hi: "नया खाता" };
+const FRESH_META: Bi = {
+  en: "Start empty and build your own profile in 3 short steps.",
+  hi: "खाली से शुरू करें और 3 छोटे चरणों में अपनी प्रोफ़ाइल बनाएँ।",
+};
+const NOT_YOU: Bi = { en: "Not you? Create another account", hi: "आप नहीं? दूसरा खाता बनाएँ" };
+const CREATE_FRESH: Bi = { en: "Create a new account", hi: "नया खाता बनाएँ" };
 const MANUAL_LABEL: Bi = {
-  en: "Demo profile manual sign-in",
-  hi: "डेमो प्रोफ़ाइल मैन्युअल साइन-इन",
+  en: "Type the demo phone number and MPIN",
+  hi: "डेमो मोबाइल नंबर और MPIN लिखें",
+};
+const SIGNING_IN: Bi = { en: "Signing you in…", hi: "आपको साइन इन कर रहे हैं…" };
+const PHONE_HINT: Bi = {
+  en: "Use the demo number shown below.",
+  hi: "नीचे दिया गया डेमो नंबर इस्तेमाल करें।",
 };
 
 export default function LoginPage() {
@@ -120,10 +129,10 @@ export default function LoginPage() {
           </span>
         </div>
 
-        <h1 className="mt-10 max-w-md text-4xl font-black leading-[1.08] tracking-tight [text-wrap:balance] xl:text-5xl">
+        <p className="mt-10 max-w-md text-4xl font-black leading-[1.08] tracking-tight [text-wrap:balance] xl:text-5xl">
           {tx(HEADLINE_A)}{" "}
           <span className="text-marigold">{tx(HEADLINE_B)}</span>
-        </h1>
+        </p>
 
         <div className="mt-10 w-full max-w-md rounded-2xl bg-white/5 p-5">
           <p className="text-sm font-extrabold">{tx(HOW_TITLE)}</p>
@@ -133,7 +142,7 @@ export default function LoginPage() {
                 <span aria-hidden className="tnum shrink-0 font-bold text-white/60">
                   {i + 1} ·
                 </span>
-                <span>{tx(step)}</span>
+                <span className="min-w-0 break-words">{tx(step)}</span>
               </li>
             ))}
           </ol>
@@ -158,40 +167,53 @@ export default function LoginPage() {
         <h1 className="mt-1.5 text-balance text-4xl font-extrabold tracking-tight text-ink">
           Life Event OS
         </h1>
-        <h2 className="mt-7 text-[26px] font-extrabold leading-tight tracking-tight text-ink">
+        <h2 className="mt-7 text-balance text-[26px] font-extrabold leading-tight tracking-tight text-ink">
           {t("loginTitle")}
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted">{t("loginSub")}</p>
+        <p className="mt-2 break-words text-sm leading-relaxed text-muted">{t("loginSub")}</p>
 
-        <section aria-label={tx(CHOOSE_PROFILE)} className="mt-6">
-          <p className="eyebrow text-muted">{tx(CHOOSE_PROFILE)}</p>
+        <section aria-labelledby="choose-profile-heading" className="mt-6">
+          <h3 id="choose-profile-heading" className="eyebrow text-muted">
+            {tx(CHOOSE_PROFILE)}
+          </h3>
           <div className="mt-2 grid gap-3 sm:grid-cols-2">
-            <div className="flex flex-col rounded-2xl border border-indigo bg-card p-4 shadow-card">
-              <p className="text-sm font-extrabold text-ink">👩 {tx(DEMO_CITIZEN)}</p>
-              <p className="mt-1 text-xs leading-snug text-muted">{tx(DEMO_META)}</p>
+            <div className="flex min-w-0 flex-col rounded-2xl border border-indigo bg-card p-4 shadow-card">
+              <p className="text-sm font-extrabold text-ink">
+                <span aria-hidden>👩</span> {tx(DEMO_CITIZEN)}
+              </p>
+              <p className="mt-1 break-words text-xs leading-snug text-muted">{tx(DEMO_META)}</p>
               <motion.button
                 type="button"
                 data-testid="profile-demo-btn"
                 onClick={enterDemo}
                 disabled={busy}
+                aria-describedby={busy ? "login-busy-hint" : undefined}
                 {...(reduceMotion ? {} : { whileTap: { scale: 0.98 } })}
-                className="mt-3 flex w-full items-center justify-center rounded-xl bg-indigo px-4 py-3 text-sm font-extrabold text-white shadow-card transition-colors hover:bg-indigo/90 disabled:cursor-not-allowed disabled:opacity-80"
+                className="mt-3 flex min-h-[48px] w-full items-center justify-center rounded-xl bg-indigo px-4 py-3 text-center text-sm font-extrabold text-white shadow-card transition-colors hover:bg-indigo/90 disabled:cursor-not-allowed disabled:opacity-80"
               >
                 {t("loginCta")}
               </motion.button>
             </div>
 
-            <div className="flex flex-col rounded-2xl border border-leaf bg-card p-4 shadow-card">
-              <p className="text-sm font-extrabold text-ink">🌱 {tx(FRESH_USER)}</p>
+            <div className="flex min-w-0 flex-col rounded-2xl border border-leaf bg-card p-4 shadow-card">
+              <p className="text-sm font-extrabold text-ink">
+                <span aria-hidden>🌱</span> {tx(FRESH_USER)}
+              </p>
               {freshMeta ? (
                 <>
+                  <p className="mt-1 break-words text-xs leading-snug text-muted">
+                    {lang === "en"
+                      ? `Your account on this device: ${freshMeta.name}`
+                      : `इस डिवाइस पर आपका खाता: ${freshMeta.name}`}
+                  </p>
                   <motion.button
                     type="button"
                     data-testid="profile-fresh-btn"
                     onClick={continueFresh}
                     disabled={busy}
+                    aria-describedby={busy ? "login-busy-hint" : undefined}
                     {...(reduceMotion ? {} : { whileTap: { scale: 0.98 } })}
-                    className="mt-3 flex w-full items-center justify-center rounded-xl bg-leaf px-4 py-3 text-sm font-extrabold text-white shadow-card transition-colors hover:bg-leaf/90 disabled:cursor-not-allowed disabled:opacity-80"
+                    className="mt-3 flex min-h-[48px] w-full min-w-0 items-center justify-center break-words rounded-xl bg-leaf px-4 py-3 text-center text-sm font-extrabold text-white shadow-card transition-colors hover:bg-leaf/90 disabled:cursor-not-allowed disabled:opacity-80"
                   >
                     {lang === "en"
                       ? `Continue as ${freshMeta.name}`
@@ -199,24 +221,32 @@ export default function LoginPage() {
                   </motion.button>
                   <Link
                     href="/onboard"
-                    className="mt-2 text-center text-[11px] font-bold text-muted underline decoration-line underline-offset-2 transition-colors hover:text-ink"
+                    className="mt-2 flex min-h-[44px] items-center justify-center break-words text-center text-[11px] font-bold text-muted underline decoration-line underline-offset-2 transition-colors hover:text-ink"
                   >
                     {tx(NOT_YOU)}
                   </Link>
                 </>
               ) : (
-                <motion.button
-                  type="button"
-                  data-testid="profile-fresh-btn"
-                  onClick={() => router.push("/onboard")}
-                  {...(reduceMotion ? {} : { whileTap: { scale: 0.98 } })}
-                  className="mt-3 flex w-full items-center justify-center rounded-xl bg-leaf px-4 py-3 text-sm font-extrabold text-white shadow-card transition-colors hover:bg-leaf/90"
-                >
-                  {tx(CREATE_FRESH)}
-                </motion.button>
+                <>
+                  <p className="mt-1 break-words text-xs leading-snug text-muted">{tx(FRESH_META)}</p>
+                  <motion.button
+                    type="button"
+                    data-testid="profile-fresh-btn"
+                    onClick={() => router.push("/onboard")}
+                    {...(reduceMotion ? {} : { whileTap: { scale: 0.98 } })}
+                    className="mt-3 flex min-h-[48px] w-full items-center justify-center rounded-xl bg-leaf px-4 py-3 text-center text-sm font-extrabold text-white shadow-card transition-colors hover:bg-leaf/90"
+                  >
+                    {tx(CREATE_FRESH)}
+                  </motion.button>
+                </>
               )}
             </div>
           </div>
+          {busy && (
+            <p id="login-busy-hint" className="mt-2 text-xs font-bold text-muted">
+              {tx(SIGNING_IN)}
+            </p>
+          )}
         </section>
 
         <div className="my-6 flex items-center gap-3">
@@ -232,6 +262,7 @@ export default function LoginPage() {
         key={shakeKey}
         onSubmit={manualSubmit}
         noValidate
+        aria-labelledby="manual-signin-heading"
         {...(reduceMotion
           ? {}
           : {
@@ -243,30 +274,40 @@ export default function LoginPage() {
           shakeKey > 0 ? "animate-shake" : ""
         }`}
       >
-        <p className="eyebrow text-marigold">{tx(MANUAL_LABEL)}</p>
-        <label className="mt-3 block">
+        <h3 id="manual-signin-heading" className="eyebrow break-words text-marigold">
+          {tx(MANUAL_LABEL)}
+        </h3>
+        <label className="mt-3 block" htmlFor="login-phone">
           <span className="eyebrow text-muted">{t("phone")}</span>
           <input
+            id="login-phone"
             value={phone}
             onChange={(e) => {
               setPhone(e.target.value.replace(/\D/g, "").slice(0, 10));
               if (error === "phone") setError(null);
             }}
+            type="tel"
             inputMode="numeric"
             name="phone"
-            autoComplete="tel"
+            autoComplete="tel-national"
             spellCheck={false}
+            maxLength={10}
             placeholder="9999999999"
             aria-invalid={error === "phone"}
-            className={`tnum mt-1.5 w-full rounded-xl border bg-paper px-3 py-2.5 text-base font-bold text-ink outline-none transition-colors focus:border-indigo ${
+            aria-describedby={error === "phone" ? "login-error" : "login-phone-hint"}
+            className={`tnum mt-1.5 w-full min-w-0 rounded-xl border bg-paper px-3 py-2.5 text-base font-bold text-ink transition-colors focus:border-indigo ${
               error === "phone" ? "border-berry" : "border-line"
             }`}
           />
         </label>
+        <p id="login-phone-hint" className="mt-1 text-[11px] font-bold text-muted">
+          {tx(PHONE_HINT)}
+        </p>
 
-        <label className="mt-3 block">
+        <label className="mt-3 block" htmlFor="login-mpin">
           <span className="eyebrow text-muted">{t("mpin")}</span>
           <input
+            id="login-mpin"
             value={mpin}
             onChange={(e) => {
               setMpin(e.target.value.replace(/\D/g, "").slice(0, 6));
@@ -276,42 +317,43 @@ export default function LoginPage() {
             inputMode="numeric"
             name="mpin"
             maxLength={6}
-            autoComplete="one-time-code"
+            autoComplete="current-password"
             spellCheck={false}
             placeholder="••••"
             aria-invalid={error === "mpin"}
-            className={`tnum mt-1.5 w-full rounded-xl border bg-paper px-3 py-2.5 text-base font-bold tracking-[0.3em] text-ink outline-none transition-colors focus:border-indigo ${
+            aria-describedby={error === "mpin" ? "login-error" : undefined}
+            className={`tnum mt-1.5 w-full min-w-0 rounded-xl border bg-paper px-3 py-2.5 text-base font-bold tracking-[0.3em] text-ink transition-colors focus:border-indigo ${
               error === "mpin" ? "border-berry" : "border-line"
             }`}
           />
         </label>
 
         {error && (
-          <p role="alert" className="mt-2 text-xs font-bold text-berry">
+          <p id="login-error" role="alert" className="mt-2 break-words text-xs font-bold text-berry">
             {t(error === "phone" ? "wrongPhone" : "wrongMpin")}
           </p>
         )}
 
         <div className="mt-3 rounded-xl border border-dashed border-line bg-paper px-3 py-2.5">
           <p className="eyebrow text-marigold">{t("demoCreds")}</p>
-          <p className="tnum mt-1 text-sm font-bold text-ink">99999 99999 · 1234</p>
+          <p className="tnum mt-1 break-words text-sm font-bold text-ink">99999 99999 · 1234</p>
         </div>
 
         <motion.button
           type="submit"
           disabled={busy}
+          aria-busy={busy}
           {...(reduceMotion ? {} : { whileTap: { scale: 0.98 } })}
-          className="mt-4 flex w-full items-center justify-center rounded-2xl bg-ink px-5 py-3.5 font-extrabold text-white shadow-card transition-colors hover:bg-ink/90 disabled:cursor-not-allowed disabled:opacity-80"
+          className="mt-4 flex min-h-[48px] w-full items-center justify-center rounded-2xl bg-ink px-5 py-3.5 font-extrabold text-white shadow-card transition-colors hover:bg-ink/90 disabled:cursor-not-allowed disabled:opacity-80"
         >
-          {manualLoading ? (
-            <span aria-hidden className="skeleton my-1 block h-1.5 w-24 rounded-full" />
-          ) : (
-            t("signIn")
-          )}
+          {t("signIn")}
         </motion.button>
+        <p role="status" aria-live="polite" className="mt-2 min-h-4 text-center text-[11px] font-bold text-muted">
+          {manualLoading ? tx(SIGNING_IN) : ""}
+        </p>
       </motion.form>
 
-      <p className="mt-6 text-center text-[11px] text-muted">{t("trendingSub")}</p>
+      <p className="mt-6 break-words text-center text-[11px] text-muted">{t("trendingSub")}</p>
       </div>
     </div>
   );

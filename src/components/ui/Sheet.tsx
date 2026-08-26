@@ -32,6 +32,7 @@ export default function Sheet({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.12, ease: "easeOut" }}
             onClick={onClose}
             aria-label="Close"
             className="fixed inset-0 z-40 bg-ink/45"
@@ -41,8 +42,8 @@ export default function Sheet({
             tabIndex={-1}
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={{ type: "spring", duration: 0.34, bounce: 0.06 }}
+            exit={{ y: "100%", transition: { duration: 0.12, ease: "easeOut" } }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
             role="dialog"
             aria-modal="true"
             aria-label={label}

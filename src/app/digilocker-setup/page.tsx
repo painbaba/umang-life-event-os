@@ -8,24 +8,38 @@ import { Bi, DocInstance } from "@/data/types";
 import { SEED_DOCS } from "@/data/documents";
 import Sheet from "@/components/ui/Sheet";
 
-const PULL: Bi = { en: "Pull", hi: "खींचें" };
-const PULL_ALL: Bi = { en: "Pull all 5", hi: "सभी 5 खींचें" };
-const IN_LOCKER: Bi = { en: "✓ In your DigiLocker", hi: "✓ आपके डिजिलॉकर में" };
+const PULL: Bi = { en: "Get", hi: "पाएँ" };
+const PULL_ALL: Bi = { en: "Get all 5", hi: "सभी 5 पाएँ" };
+const PULLING: Bi = { en: "Getting…", hi: "आ रहा है…" };
+const IN_LOCKER: Bi = { en: "In your DigiLocker", hi: "आपके डिजिलॉकर में" };
 const ALLOW: Bi = { en: "Allow", hi: "अनुमति दें" };
 const CANCEL: Bi = { en: "Cancel", hi: "रद्द करें" };
-const ASK_ONE: Bi = { en: "Allow this pull?", hi: "इस पुल की अनुमति दें?" };
-const ASK_ALL: Bi = { en: "Allow all 5 pulls?", hi: "सभी 5 पुल की अनुमति दें?" };
+const ASK_ONE: Bi = {
+  en: "Get this document from DigiLocker?",
+  hi: "डिजिलॉकर से यह दस्तावेज़ लें?",
+};
+const ASK_ALL: Bi = {
+  en: "Get all 5 documents from DigiLocker?",
+  hi: "डिजिलॉकर से सभी 5 दस्तावेज़ लें?",
+};
 const EXPIRY_LINE: Bi = {
-  en: "Stored on this device only — revocable in Documents",
-  hi: "केवल इसी डिवाइस पर संग्रहीत — दस्तावेज़ में रद्द करने योग्य",
+  en: "Saved on this phone only. You can remove it later from Documents.",
+  hi: "केवल इसी फ़ोन में सेव होगा। आप इसे बाद में दस्तावेज़ में से हटा सकते हैं।",
 };
 const READY_TITLE: Bi = {
-  en: "DigiLocker ready 🎉 Your forms will now pre-fill automatically.",
-  hi: "डिजिलॉकर तैयार 🎉 अब फ़ॉर्म अपने आप भरेंगे।",
+  en: "DigiLocker ready. From now on, your forms fill themselves.",
+  hi: "डिजिलॉकर तैयार। अब से आपके फ़ॉर्म अपने आप भर जाएँगे।",
 };
-const START_JOURNEY: Bi = { en: "Start a journey →", hi: "यात्रा शुरू करें →" };
+const START_JOURNEY: Bi = { en: "Start a journey", hi: "यात्रा शुरू करें" };
 const BACK_HOME: Bi = { en: "Back to Home", hi: "होम पर लौटें" };
-const PULLED_TOAST: Bi = { en: "Pulled · ready to reuse", hi: "खींच लिया · दोबारा उपयोग हेतु तैयार" };
+const PULLED_TOAST: Bi = {
+  en: "Saved. You can reuse it anywhere.",
+  hi: "सेव हो गया। आप इसे कहीं भी दोबारा इस्तेमाल कर सकते हैं।",
+};
+const BUSY_HINT: Bi = {
+  en: "Wait for the current document to finish, then try again.",
+  hi: "पहले चल रहा दस्तावेज़ पूरा होने दें, फिर दोबारा दबाएँ।",
+};
 
 export default function DigiLockerSetupPage() {
   const router = useRouter();
@@ -52,6 +66,7 @@ export default function DigiLockerSetupPage() {
 
   const pulledCount = SEED_DOCS.filter((d) => docs.some((x) => x.id === d.id)).length;
   const allPulled = pulledCount === SEED_DOCS.length;
+  const anyPulling = Object.keys(pulling).length > 0;
 
   const finishPull = (doc: DocInstance) => {
     useApp.getState().addPulledDoc(doc);
@@ -94,13 +109,13 @@ export default function DigiLockerSetupPage() {
       <h2 className="text-balance text-lg font-extrabold leading-tight tracking-tight">
         {t.tx(batch ? ASK_ALL : ASK_ONE)}
       </h2>
-      <p className="mt-3 text-[13px] leading-relaxed text-muted">
+      <p className="mt-3 break-words text-[13px] leading-relaxed text-muted">
         {t.tx({
-          en: `Purpose: verify ${batch ? "your documents" : sheetDoc?.type.en ?? ""} for your journeys`,
-          hi: `उद्देश्य: आपकी यात्राओं हेतु ${batch ? "आपके दस्तावेज़" : sheetDoc?.type.hi ?? ""} का सत्यापन`,
+          en: `We will use ${batch ? "these documents" : sheetDoc?.type.en ?? ""} to fill your forms and prove who you are.`,
+          hi: `हम ${batch ? "इन दस्तावेज़ों" : sheetDoc?.type.hi ?? ""} का इस्तेमाल आपके फ़ॉर्म भरने और आपकी पहचान साबित करने के लिए करेंगे।`,
         })}
       </p>
-      <p className="mt-1.5 flex items-start gap-1.5 text-[12px] font-semibold leading-relaxed text-muted">
+      <p className="mt-1.5 flex items-start gap-1.5 break-words text-[12px] font-semibold leading-relaxed text-muted">
         <span aria-hidden>🔒</span> {t.tx(EXPIRY_LINE)}
       </p>
       <div className="mt-5 grid grid-cols-2 gap-3">
@@ -108,7 +123,7 @@ export default function DigiLockerSetupPage() {
           type="button"
           onClick={batch ? allowBatch : allowOne}
           data-testid="pull-allow"
-          className="rounded-xl bg-ink py-2.5 text-sm font-bold text-white transition-opacity duration-150 hover:opacity-90"
+          className="min-h-[48px] rounded-xl bg-ink px-3 py-3 text-sm font-bold text-white transition-opacity duration-150 hover:opacity-90"
         >
           {t.tx(ALLOW)}
         </button>
@@ -116,7 +131,7 @@ export default function DigiLockerSetupPage() {
           type="button"
           onClick={() => (batch ? setBatchAsk(false) : setSheetDoc(null))}
           data-testid="pull-cancel"
-          className="rounded-xl border border-line bg-paper py-2.5 text-sm font-bold text-ink transition-colors hover:border-indigo/40"
+          className="min-h-[48px] rounded-xl border border-line bg-paper px-3 py-3 text-sm font-bold text-ink transition-colors hover:border-indigo/40"
         >
           {t.tx(CANCEL)}
         </button>
@@ -131,10 +146,14 @@ export default function DigiLockerSetupPage() {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h1 className="text-balance text-[24px] font-extrabold leading-tight tracking-tight">
-            🔐 {t.tx({ en: "Set up your DigiLocker", hi: "अपना डिजिलॉकर सेट करें" })}
+            <span aria-hidden>🔐</span>{" "}
+            {t.tx({ en: "Set up your DigiLocker", hi: "अपना डिजिलॉकर सेट करें" })}
           </h1>
-          <p className="tnum mt-1 text-sm font-bold text-marigold">
-            {t.tx({ en: `${pulledCount} of 5 pulled`, hi: `5 में से ${pulledCount} खींचे` })}
+          <p role="status" aria-live="polite" className="tnum mt-1 text-sm font-bold text-marigold">
+            {t.tx({
+              en: `${pulledCount} of 5 documents saved`,
+              hi: `5 में से ${pulledCount} दस्तावेज़ सेव हुए`,
+            })}
           </p>
         </div>
         {!allPulled && (
@@ -142,34 +161,41 @@ export default function DigiLockerSetupPage() {
             type="button"
             data-testid="pull-all"
             onClick={() => setBatchAsk(true)}
-            disabled={Object.keys(pulling).length > 0}
-            className="shrink-0 rounded-xl border border-indigo/40 bg-indigo/5 px-3.5 py-2 text-xs font-bold text-indigo transition-colors hover:bg-indigo/10 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={anyPulling}
+            aria-busy={anyPulling}
+            aria-describedby={anyPulling ? "pull-all-hint" : undefined}
+            className="min-h-[44px] shrink-0 rounded-xl border border-indigo/40 bg-indigo/5 px-3.5 py-2 text-xs font-bold text-indigo transition-colors hover:bg-indigo/10 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {t.tx(PULL_ALL)}
           </button>
         )}
       </div>
-      <p className="mt-1 text-sm text-muted">
+      <p className="mt-1 break-words text-sm text-muted">
         {t.tx({
-          en: "One consent each. Pulled once, reused in every journey.",
-          hi: "एक-एक सहमति। एक बार खींचें, हर यात्रा में उपयोग।",
+          en: "We ask before each document. Get it once and every journey reuses it.",
+          hi: "हम हर दस्तावेज़ से पहले पूछते हैं। एक बार पा लें, फिर हर यात्रा में वही काम आएगा।",
         })}
       </p>
+      {!allPulled && anyPulling && (
+        <p id="pull-all-hint" className="mt-1 text-xs font-bold text-muted">
+          {t.tx(BUSY_HINT)}
+        </p>
+      )}
 
       {allPulled && (
         <div className="mt-4 rounded-2xl border border-leaf/40 bg-leaf/10 p-4 shadow-card">
-          <p className="text-sm font-extrabold leading-snug">{t.tx(READY_TITLE)}</p>
+          <p className="break-words text-sm font-extrabold leading-snug">{t.tx(READY_TITLE)}</p>
           <button
             type="button"
             onClick={() => router.push("/journey/new-parent")}
-            className="mt-3 w-full rounded-xl bg-ink py-2.5 text-sm font-bold text-white transition-opacity duration-150 hover:opacity-90"
+            className="mt-3 min-h-[48px] w-full rounded-xl bg-ink py-2.5 text-sm font-bold text-white transition-opacity duration-150 hover:opacity-90"
           >
             {t.tx(START_JOURNEY)}
           </button>
           <button
             type="button"
             onClick={() => router.push("/")}
-            className="mt-2 w-full rounded-xl border border-line bg-card py-2.5 text-sm font-bold text-ink transition-colors hover:border-indigo/40"
+            className="mt-2 min-h-[48px] w-full rounded-xl border border-line bg-card py-2.5 text-sm font-bold text-ink transition-colors hover:border-indigo/40"
           >
             {t.tx(BACK_HOME)}
           </button>
@@ -186,30 +212,42 @@ export default function DigiLockerSetupPage() {
               className="flex items-center gap-3 rounded-2xl border border-line bg-card p-4 shadow-card"
             >
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-extrabold tracking-tight">
+                <span className="block break-words text-sm font-extrabold tracking-tight">
                   {t.tx(doc.type)}
                 </span>
-                <span className="mt-0.5 block truncate text-xs text-muted">
+                <span className="mt-0.5 block break-words text-xs text-muted">
                   {t.tx(doc.issuerLabel)}
                 </span>
-                <span className="tnum mt-0.5 block truncate text-[11px] font-bold text-muted">
+                <span className="tnum mt-0.5 block break-words text-[11px] font-bold text-muted">
                   {doc.numberMasked}
                 </span>
               </span>
               {isPulled ? (
-                <span className="shrink-0 rounded-full bg-leaf/10 px-2.5 py-1 text-[11px] font-bold text-leaf">
+                <span className="flex shrink-0 items-center gap-1 rounded-full bg-leaf/10 px-2.5 py-1 text-[11px] font-bold text-leaf">
+                  <span aria-hidden>✓</span>{" "}
                   {t.tx(IN_LOCKER)}
                 </span>
-              ) : isPulling ? (
-                <span aria-hidden className="skeleton block h-9 w-24 shrink-0 rounded-xl" />
               ) : (
                 <button
                   type="button"
                   data-testid={`pull-${doc.id}`}
                   onClick={() => setSheetDoc(doc)}
-                  className="shrink-0 rounded-xl bg-ink px-4 py-2 text-xs font-bold text-white transition-opacity duration-150 hover:opacity-90"
+                  disabled={isPulling}
+                  aria-busy={isPulling}
+                  aria-label={
+                    isPulling
+                      ? t.tx({
+                          en: `Getting ${doc.type.en} from DigiLocker`,
+                          hi: `डिजिलॉकर से ${doc.type.hi} आ रहा है`,
+                        })
+                      : t.tx({
+                          en: `Get ${doc.type.en} from DigiLocker`,
+                          hi: `डिजिलॉकर से ${doc.type.hi} पाएँ`,
+                        })
+                  }
+                  className="min-h-[44px] shrink-0 rounded-xl bg-ink px-4 py-2 text-xs font-bold text-white transition-opacity duration-150 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {t.tx(PULL)}
+                  {t.tx(isPulling ? PULLING : PULL)}
                 </button>
               )}
             </li>

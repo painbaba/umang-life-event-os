@@ -14,9 +14,15 @@ export default function SavedChip() {
   return (
     <span
       data-testid="saved-chip"
-      className="inline-flex shrink-0 items-center rounded-full bg-leaf/10 px-2 py-0.5 text-[10px] font-bold text-leaf"
+      className="inline-flex min-w-0 shrink-0 items-center gap-1 rounded-full bg-leaf/10 px-2 py-0.5 text-[10px] font-bold text-leaf"
     >
-      {t.tx({ en: "● Saved locally · offline-ready", hi: "● डिवाइस पर सेव · ऑफलाइन तैयार" })}
+      <span aria-hidden>●</span>
+      <span className="break-words">
+        {t.tx({
+          en: "Saved on this phone · works offline",
+          hi: "इसी फ़ोन में सेव · ऑफलाइन भी चलेगा",
+        })}
+      </span>
     </span>
   );
 }

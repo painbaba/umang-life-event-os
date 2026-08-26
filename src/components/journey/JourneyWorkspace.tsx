@@ -103,24 +103,30 @@ export default function JourneyWorkspace({ jid }: { jid: string }) {
         </div>
         <aside data-testid="workspace-step" className="px-4 pb-6 lg:sticky lg:top-4">
           <div onClickCapture={onPaneCapture}>
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={`${jid}:${selected}`}
-                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.18, ease: "easeOut" }}
-              >
-                <ContinuityStrip jid={jid} order={selected} />
-                {StepBody ? (
-                  <StepBody jid={jid} order={selected} />
-                ) : (
-                  <p className="rounded-xl border border-line bg-card p-4 text-sm font-semibold text-muted">
-                    {t.tx({ en: "Step under construction.", hi: "चरण निर्माणाधीन है।" })}
-                  </p>
-                )}
-              </motion.div>
-            </AnimatePresence>
+            <ContinuityStrip jid={jid} order={selected} />
+            <div className="relative">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.div
+                  key={`${jid}:${selected}`}
+                  initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={
+                    reduceMotion
+                      ? undefined
+                      : { opacity: 0, transition: { duration: 0.12, ease: "easeOut" } }
+                  }
+                  transition={{ duration: 0.18, ease: "easeOut" }}
+                >
+                  {StepBody ? (
+                    <StepBody jid={jid} order={selected} />
+                  ) : (
+                    <p className="rounded-xl border border-line bg-card p-4 text-sm font-semibold text-muted">
+                      {t.tx({ en: "Step under construction.", hi: "चरण निर्माणाधीन है।" })}
+                    </p>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
           <Link
             href={`/journey/${jid}/step/${selected}`}

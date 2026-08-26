@@ -63,25 +63,31 @@ export default function StepScreen({
         </Link>
       </div>
 
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={`${jid}:${order}`}
-          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-          transition={{ duration: 0.18, ease: "easeOut" }}
-        >
-          <ContinuityStrip jid={jid} order={order} />
+      <ContinuityStrip jid={jid} order={order} />
 
-          {StepBody ? (
-            <StepBody jid={jid} order={order} />
-          ) : (
-            <p className="rounded-xl border border-line bg-card p-4 text-sm font-semibold text-muted">
-              Step under construction.
-            </p>
-          )}
-        </motion.div>
-      </AnimatePresence>
+      <div className="relative">
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.div
+            key={`${jid}:${order}`}
+            initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={
+              reduceMotion
+                ? undefined
+                : { opacity: 0, transition: { duration: 0.12, ease: "easeOut" } }
+            }
+            transition={{ duration: 0.18, ease: "easeOut" }}
+          >
+            {StepBody ? (
+              <StepBody jid={jid} order={order} />
+            ) : (
+              <p className="rounded-xl border border-line bg-card p-4 text-sm font-semibold text-muted">
+                Step under construction.
+              </p>
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

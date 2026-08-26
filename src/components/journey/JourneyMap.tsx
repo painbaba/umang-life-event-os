@@ -119,7 +119,7 @@ export default function JourneyMap({
             className="h-full w-full origin-left rounded-full bg-marigold"
             initial={false}
             animate={{ scaleX: doneCount / total }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
           />
         </div>
       </header>
@@ -137,7 +137,7 @@ export default function JourneyMap({
             className="block h-full w-full origin-top rounded bg-marigold"
             initial={false}
             animate={{ scaleY: doneCount / Math.max(total - 1, 1) }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
           />
         </span>
 
@@ -158,12 +158,14 @@ export default function JourneyMap({
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: 0.16,
-                delay: reduceMotion ? 0 : index * 0.05,
+                delay: reduceMotion ? 0 : Math.min(index, 3) * 0.04,
                 ease: "easeOut",
               }}
               className="relative flex items-stretch gap-4"
             >
-              <button
+              <motion.button
+                whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+                transition={{ duration: 0.12, ease: "easeOut" }}
                 onClick={() =>
                   entry.status === "locked"
                     ? toast({
@@ -210,7 +212,7 @@ export default function JourneyMap({
                     <StatusPill status={entry.status} />
                   </span>
                 </span>
-              </button>
+              </motion.button>
             </motion.li>
           );
         })}

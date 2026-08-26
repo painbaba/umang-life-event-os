@@ -38,7 +38,13 @@ export default function ProcessingButton({
       {busy ? (
         <span className="flex items-center justify-center gap-2">
           {t.t("processing")}
-          <span className="skeleton absolute inset-x-4 bottom-1 h-0.5 rounded bg-white/30" aria-hidden />
+          <motion.span
+            aria-hidden
+            className="absolute inset-x-4 bottom-1 h-0.5 origin-left rounded bg-white/40"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: (reduceMotion ? 120 : doneMs) / 1000, ease: "easeOut" }}
+          />
         </span>
       ) : (
         label ?? t.t("submit")
