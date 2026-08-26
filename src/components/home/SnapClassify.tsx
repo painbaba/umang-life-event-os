@@ -78,7 +78,7 @@ const FIELD_LABEL: Record<string, Bi> = {
 
 const OPEN_LABEL: Bi = {
   en: "Snap a letter, we'll find your journey",
-  hi: "अक्षर की फोटो भेजें, हम आपकी यात्रा ढूंढ देंगे",
+  hi: "पत्र की फोटो भेजें, हम आपकी यात्रा ढूंढ देंगे",
 };
 
 const PRIVACY: Bi = {

@@ -23,8 +23,8 @@ const FAQS = [
   {
     q: { en: "Which journeys can I try?", hi: "कौन-सी यात्राएँ आज़मा सकते हैं?" },
     a: {
-      en: "All five — had a baby, lost a job, moving cities, retiring, and death in family. Every one is fully walkable.",
-      hi: "पाँचों यात्राएँ — बच्चा हुआ, नौकरी गई, शहर बदलना, सेवानिवृत्ति और परिवार में मृत्यु। हर एक पूरी चलने योग्य है।",
+      en: "All seven — had a baby, lost a job, moving cities, retiring, death in family, farmer support, and small business. Every one is fully walkable.",
+      hi: "सातों यात्राएँ — बच्चा हुआ, नौकरी गई, शहर बदलना, सेवानिवृत्ति, परिवार में मृत्यु, किसान सहायता और छोटा कारोबार। हर एक पूरी चलने योग्य है।",
     },
   },
   {

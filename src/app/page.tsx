@@ -55,21 +55,6 @@ const COACH_DISMISS: Bi = { en: "Dismiss", hi: "बंद करें" };
 
 const HANDOFF_TITLE: Bi = { en: "Different situation?", hi: "कोई और स्थिति?" };
 
-const HANDOFF_ROWS = [
-  {
-    href: "/journey/farmer-support",
-    icon: "🌾",
-    title: { en: "Farmer support", hi: "किसान सहायता" },
-    sub: { en: "Solar pump + crop insurance", hi: "सोलर पंप + फ़सल बीमा" },
-  },
-  {
-    href: "/journey/small-business",
-    icon: "🏪",
-    title: { en: "Small business", hi: "छोटा कारोबार" },
-    sub: { en: "SVANidhi loan + Udyam registration", hi: "स्वनिधि ऋण + उद्यम पंजीकरण" },
-  },
-];
-
 const MYSCHEME_ARIA: Bi = {
   en: "Official scheme finder — opens myscheme.gov.in in a new tab",
   hi: "आधिकारिक योजना खोज — myscheme.gov.in नए टैब में खुलेगा",
@@ -245,23 +230,7 @@ export default function Home() {
 
         <div data-testid="handoff-panel" className="mt-5 rounded-2xl border border-line bg-card p-4 shadow-card">
           <p className="eyebrow text-muted">{tx(HANDOFF_TITLE)}</p>
-          <div className="mt-2 space-y-2">
-            {HANDOFF_ROWS.map((r) => (
-              <button
-                key={r.href}
-                type="button"
-                onClick={() => router.push(r.href)}
-                className="flex w-full items-center gap-3 rounded-xl border border-line bg-paper px-3.5 py-2.5 text-left transition-colors hover:border-indigo/40"
-              >
-                <span aria-hidden className="text-lg">{r.icon}</span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13.5px] font-bold text-ink">{tx(r.title)}</span>
-                  <span className="mt-0.5 block truncate text-[11.5px] text-muted">{tx(r.sub)}</span>
-                </span>
-                <span aria-hidden className="shrink-0 text-muted">→</span>
-              </button>
-            ))}
-          </div>
+          
           <a
             data-testid="myscheme-link"
             href="https://myscheme.gov.in"
