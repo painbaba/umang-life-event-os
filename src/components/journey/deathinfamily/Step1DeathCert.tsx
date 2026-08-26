@@ -157,7 +157,7 @@ export default function Step1DeathCert({ jid, order }: { jid: string; order: num
       <p className="mb-3 text-[13.5px] font-semibold leading-relaxed text-muted">
         {t.tx({
           en: "We're sorry for your loss. This takes about five minutes.",
-          hi: "हमारा सहानुभूति है। इसमें लगभग पाँच मिनट लगेंगे।",
+          hi: "हमारी सहानुभूति है। इसमें लगभग पाँच मिनट लगेंगे।",
         })}
       </p>
 
