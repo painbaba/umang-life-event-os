@@ -24,6 +24,7 @@ export default function Step1Pension({ jid, order }: { jid: string; order: numbe
   const reduceMotion = useApp((s) => s.a11y.reduceMotion);
   const manual = useApp((s) => s.manualEntry[`${jid}:${order}`]);
   const consents = useApp((s) => s.consents);
+  const citizenName = useApp((s) => s.citizenName);
   const done = useApp((s) => s.steps[`${jid}:${order}`]?.status === "approved");
   const [consentOpen] = useState(true);
   const [declared, setDeclared] = useState(false);
@@ -142,7 +143,7 @@ export default function Step1Pension({ jid, order }: { jid: string; order: numbe
             <div className="min-w-0 rounded-xl border border-line bg-paper px-3.5 py-3">
               <p className="eyebrow text-muted">{t.tx({ en: "Member", hi: "सदस्य" })}</p>
               <p className="mt-0.5 break-words text-[12.5px] font-bold leading-snug">
-                Priya Sharma · <span className="tnum">DOB 1966-04-12 · Age 60 ✓</span>
+                {citizenName} · <span className="tnum">DOB 1966-04-12 · Age 60 ✓</span>
               </p>
             </div>
           </>

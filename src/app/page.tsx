@@ -12,9 +12,21 @@ import VoiceSaarthi from "@/components/home/VoiceSaarthi";
 
 const DONE: StepStatus[] = ["approved", "submitted", "external_pending"];
 
-const NAMASTE: Bi = {
-  en: "👋 Namaste, Priya Sharma",
-  hi: "👋 नमस्ते, प्रिया शर्मा",
+const NAMASTE_PREFIX: Bi = { en: "👋 Namaste,", hi: "👋 नमस्ते," };
+
+const DL_COACH_TITLE: Bi = {
+  en: "Link your DigiLocker first",
+  hi: "पहले अपना डिजिलॉकर लिंक करें",
+};
+
+const DL_COACH_BODY: Bi = {
+  en: "Pull your Aadhaar, address proof and bank once — every form then pre-fills itself.",
+  hi: "आधार, पता और बैंक एक बार खींचें — फिर हर फ़ॉर्म अपने आप भरेगा।",
+};
+
+const DL_COACH_CTA: Bi = {
+  en: "Set up DigiLocker →",
+  hi: "डिजिलॉकर सेट करें →",
 };
 
 const SUGGESTED_CHIP: Bi = {
@@ -74,6 +86,9 @@ export default function Home() {
   const reduceMotion = useApp((s) => s.a11y.reduceMotion);
   const stepMap = useApp((s) => s.steps);
   const events = useApp((s) => s.events);
+  const citizenName = useApp((s) => s.citizenName);
+  const activeProfile = useApp((s) => s.activeProfile);
+  const docsCount = useApp((s) => s.docs.length);
   const [suggestion, setSuggestion] = useState<SnapSuggestion | null>(null);
   const [coachOpen, setCoachOpen] = useState(true);
 
@@ -93,6 +108,7 @@ export default function Home() {
     Object.values(stepMap).every(
       (s) => s.status === "not_started" || s.status === "locked"
     ) && events.length <= 1;
+  const needsDl = activeProfile === "fresh" && docsCount === 0;
   const showCoach = isFresh && coachOpen;
 
   const tap = reduceMotion ? {} : { whileTap: { scale: 0.98 } };
@@ -109,7 +125,7 @@ export default function Home() {
             })}
       >
         <span className="inline-flex items-center rounded-full border border-line bg-card px-3 py-1 text-xs font-bold text-ink shadow-card">
-          {tx(NAMASTE)}
+          {tx({ en: `${NAMASTE_PREFIX.en} ${citizenName}`, hi: `${NAMASTE_PREFIX.hi} ${citizenName}` })}
         </span>
         <h1 className="mt-4 text-balance text-[27px] font-extrabold leading-tight tracking-tight text-ink">
           {t("homeHero")}
@@ -134,16 +150,21 @@ export default function Home() {
             >
               <span aria-hidden className="text-base leading-none">×</span>
             </button>
-            <p className="text-sm font-extrabold leading-snug text-ink">✨ {tx(COACH_TITLE)}</p>
-            <p className="mt-1.5 text-xs leading-relaxed text-muted">{tx(COACH_BODY)}</p>
+            <p className="text-sm font-extrabold leading-snug text-ink">
+              {needsDl ? "" : "✨ "}
+              {tx(needsDl ? DL_COACH_TITLE : COACH_TITLE)}
+            </p>
+            <p className="mt-1.5 text-xs leading-relaxed text-muted">
+              {tx(needsDl ? DL_COACH_BODY : COACH_BODY)}
+            </p>
             <button
               type="button"
-              onClick={() => router.push("/journey/new-parent")}
-              data-testid="coach-start"
+              onClick={() => router.push(needsDl ? "/digilocker-setup" : "/journey/new-parent")}
+              data-testid={needsDl ? "coach-dl-btn" : "coach-start"}
               {...tap}
               className="mt-3 w-full rounded-xl bg-ink py-2.5 text-sm font-bold text-white transition-opacity duration-150 hover:opacity-90"
             >
-              {tx(COACH_CTA)}
+              {tx(needsDl ? DL_COACH_CTA : COACH_CTA)}
             </button>
           </div>
         )}

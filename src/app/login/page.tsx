@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -37,13 +38,27 @@ const HOW_STEPS: Bi[] = [
   },
 ];
 
+const CHOOSE_PROFILE: Bi = { en: "Choose profile", hi: "प्रोफ़ाइल चुनें" };
+const DEMO_CITIZEN: Bi = { en: "Demo citizen", hi: "डेमो नागरिक" };
+const DEMO_META: Bi = {
+  en: "Priya Sharma · pre-filled · 5 documents",
+  hi: "प्रिया शर्मा · पहले से भरी · 5 दस्तावेज़",
+};
+const FRESH_USER: Bi = { en: "Fresh user", hi: "नया नागरिक" };
+const NOT_YOU: Bi = { en: "Not you? Create another", hi: "आप नहीं? दूसरा बनाएँ" };
+const CREATE_FRESH: Bi = { en: "Create fresh account →", hi: "नया खाता बनाएँ →" };
+const MANUAL_LABEL: Bi = {
+  en: "Demo profile manual sign-in",
+  hi: "डेमो प्रोफ़ाइल मैन्युअल साइन-इन",
+};
+
 export default function LoginPage() {
   const router = useRouter();
-  const { t, tx } = useT();
+  const { t, tx, lang } = useT();
   const reduceMotion = useApp((s) => s.a11y.reduceMotion);
   const loggedIn = useApp((s) => s.loggedIn);
+  const freshMeta = useApp((s) => s.freshMeta);
 
-  const [quickLoading, setQuickLoading] = useState(false);
   const [phone, setPhone] = useState("");
   const [mpin, setMpin] = useState("");
   const [error, setError] = useState<"phone" | "mpin" | null>(null);
@@ -54,17 +69,22 @@ export default function LoginPage() {
     if (loggedIn) router.replace("/");
   }, [loggedIn, router]);
 
-  const tap = reduceMotion ? {} : { whileTap: { scale: 0.98 } };
-  const busy = quickLoading || manualLoading;
+  const busy = manualLoading;
 
-  function quickEnter() {
+  function enterDemo() {
     if (busy) return;
-    setError(null);
-    setQuickLoading(true);
-    setTimeout(() => {
-      useApp.getState().login();
-      router.replace("/");
-    }, 300);
+    const s = useApp.getState();
+    if (s.activeProfile !== "demo") s.switchProfile("demo");
+    s.login();
+    router.replace("/");
+  }
+
+  function continueFresh() {
+    if (busy) return;
+    const s = useApp.getState();
+    if (s.activeProfile !== "fresh") s.switchProfile("fresh");
+    s.login();
+    router.replace("/");
   }
 
   function manualSubmit(e: React.FormEvent) {
@@ -143,19 +163,61 @@ export default function LoginPage() {
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">{t("loginSub")}</p>
 
-        <motion.button
-          type="button"
-          onClick={quickEnter}
-          disabled={busy}
-          {...tap}
-          className="mt-6 flex w-full items-center justify-center rounded-2xl bg-ink px-5 py-3.5 text-lg font-extrabold text-white shadow-card transition-colors hover:bg-ink/90 disabled:cursor-not-allowed disabled:opacity-80"
-        >
-          {quickLoading ? (
-            <span aria-hidden className="skeleton my-1 block h-1.5 w-24 rounded-full" />
-          ) : (
-            t("loginCta")
-          )}
-        </motion.button>
+        <section aria-label={tx(CHOOSE_PROFILE)} className="mt-6">
+          <p className="eyebrow text-muted">{tx(CHOOSE_PROFILE)}</p>
+          <div className="mt-2 grid gap-3 sm:grid-cols-2">
+            <div className="flex flex-col rounded-2xl border border-indigo bg-card p-4 shadow-card">
+              <p className="text-sm font-extrabold text-ink">👩 {tx(DEMO_CITIZEN)}</p>
+              <p className="mt-1 text-xs leading-snug text-muted">{tx(DEMO_META)}</p>
+              <motion.button
+                type="button"
+                data-testid="profile-demo-btn"
+                onClick={enterDemo}
+                disabled={busy}
+                {...(reduceMotion ? {} : { whileTap: { scale: 0.98 } })}
+                className="mt-3 flex w-full items-center justify-center rounded-xl bg-indigo px-4 py-3 text-sm font-extrabold text-white shadow-card transition-colors hover:bg-indigo/90 disabled:cursor-not-allowed disabled:opacity-80"
+              >
+                {t("loginCta")}
+              </motion.button>
+            </div>
+
+            <div className="flex flex-col rounded-2xl border border-leaf bg-card p-4 shadow-card">
+              <p className="text-sm font-extrabold text-ink">🌱 {tx(FRESH_USER)}</p>
+              {freshMeta ? (
+                <>
+                  <motion.button
+                    type="button"
+                    data-testid="profile-fresh-btn"
+                    onClick={continueFresh}
+                    disabled={busy}
+                    {...(reduceMotion ? {} : { whileTap: { scale: 0.98 } })}
+                    className="mt-3 flex w-full items-center justify-center rounded-xl bg-leaf px-4 py-3 text-sm font-extrabold text-white shadow-card transition-colors hover:bg-leaf/90 disabled:cursor-not-allowed disabled:opacity-80"
+                  >
+                    {lang === "en"
+                      ? `Continue as ${freshMeta.name}`
+                      : `${freshMeta.name} के रूप में जारी रखें`}
+                  </motion.button>
+                  <Link
+                    href="/onboard"
+                    className="mt-2 text-center text-[11px] font-bold text-muted underline decoration-line underline-offset-2 transition-colors hover:text-ink"
+                  >
+                    {tx(NOT_YOU)}
+                  </Link>
+                </>
+              ) : (
+                <motion.button
+                  type="button"
+                  data-testid="profile-fresh-btn"
+                  onClick={() => router.push("/onboard")}
+                  {...(reduceMotion ? {} : { whileTap: { scale: 0.98 } })}
+                  className="mt-3 flex w-full items-center justify-center rounded-xl bg-leaf px-4 py-3 text-sm font-extrabold text-white shadow-card transition-colors hover:bg-leaf/90"
+                >
+                  {tx(CREATE_FRESH)}
+                </motion.button>
+              )}
+            </div>
+          </div>
+        </section>
 
         <div className="my-6 flex items-center gap-3">
           <span aria-hidden className="h-px flex-1 bg-line" />
@@ -181,7 +243,8 @@ export default function LoginPage() {
           shakeKey > 0 ? "animate-shake" : ""
         }`}
       >
-        <label className="block">
+        <p className="eyebrow text-marigold">{tx(MANUAL_LABEL)}</p>
+        <label className="mt-3 block">
           <span className="eyebrow text-muted">{t("phone")}</span>
           <input
             value={phone}
@@ -237,7 +300,7 @@ export default function LoginPage() {
         <motion.button
           type="submit"
           disabled={busy}
-          {...tap}
+          {...(reduceMotion ? {} : { whileTap: { scale: 0.98 } })}
           className="mt-4 flex w-full items-center justify-center rounded-2xl bg-ink px-5 py-3.5 font-extrabold text-white shadow-card transition-colors hover:bg-ink/90 disabled:cursor-not-allowed disabled:opacity-80"
         >
           {manualLoading ? (

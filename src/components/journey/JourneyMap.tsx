@@ -27,6 +27,7 @@ export default function JourneyMap({
   const stepsState = useApp((s) => s.steps);
   const consents = useApp((s) => s.consents);
   const toast = useApp((s) => s.toast);
+  const docsCount = useApp((s) => s.docs.length);
   const journey = JOURNEY_BY_ID[jid];
   if (!journey) return null;
 
@@ -39,6 +40,24 @@ export default function JourneyMap({
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 pt-5">
+      {docsCount === 0 && (
+        <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-marigold/50 bg-marigold/10 p-3.5 shadow-card">
+          <p className="min-w-0 text-[12px] font-semibold leading-snug text-ink">
+            {t.tx({
+              en: "💡 Tip: pull your documents once — forms pre-fill themselves.",
+              hi: "💡 सुझाव: दस्तावेज़ एक बार खींचें — फ़ॉर्म अपने आप भरेंगे।",
+            })}
+          </p>
+          <button
+            type="button"
+            data-testid="map-dl-tip"
+            onClick={() => router.push("/digilocker-setup")}
+            className="shrink-0 rounded-xl bg-leaf px-3 py-1.5 text-[11px] font-bold text-white transition-opacity duration-150 hover:opacity-90"
+          >
+            {t.tx({ en: "Set up →", hi: "सेट करें →" })}
+          </button>
+        </div>
+      )}
       <header className="rounded-2xl border border-line bg-card p-5 shadow-card">
         <div className="flex items-start justify-between gap-2">
           <div>

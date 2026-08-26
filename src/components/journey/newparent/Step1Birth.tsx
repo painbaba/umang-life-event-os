@@ -26,6 +26,7 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
   const manual = useApp((s) => s.manualEntry[formKey]);
   const status = useApp((s) => s.steps[`${jid}:${order}`]?.status);
   const babyName = useApp((s) => s.babyName);
+  const citizenName = useApp((s) => s.citizenName);
   const reduceMotion = useApp((s) => s.a11y.reduceMotion);
 
   const seed = useApp((s) => s.snapSeed);
@@ -162,7 +163,7 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
       </div>
 
       <div className="mt-4 space-y-3">
-        <PrefillField id="mother" formKey={formKey} label={{ en: "Mother's name", hi: "माता का नाम" }} initial={snap?.mother ?? (granted && !manual ? "Priya Sharma" : "")} />
+        <PrefillField id="mother" formKey={formKey} label={{ en: "Mother's name", hi: "माता का नाम" }} initial={snap?.mother ?? (granted && !manual ? citizenName : "")} />
         {manual && <p className="-mt-2 text-[11px] font-semibold text-muted">{t.t("manualHint")}</p>}
         <PrefillField id="father" formKey={formKey} label={{ en: "Father's name", hi: "पिता का नाम" }} initial={snap?.father ?? (granted && !manual ? "Rohan Sharma" : "")} />
         {manual && <p className="-mt-2 text-[11px] font-semibold text-muted">{t.t("manualHint")}</p>}

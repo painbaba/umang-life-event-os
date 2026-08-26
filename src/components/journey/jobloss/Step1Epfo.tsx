@@ -23,6 +23,7 @@ export default function Step1Epfo({ jid, order }: { jid: string; order: number }
   const router = useRouter();
   const reduceMotion = useApp((s) => s.a11y.reduceMotion);
   const manual = useApp((s) => s.manualEntry[`${jid}:${order}`]);
+  const citizenName = useApp((s) => s.citizenName);
   const done = useApp((s) => s.steps[`${jid}:${order}`]?.status === "approved");
   const [showConsent, setShowConsent] = useState(true);
   const [reason, setReason] = useState("unemployment");
@@ -159,7 +160,7 @@ export default function Step1Epfo({ jid, order }: { jid: string; order: number }
             <div className="min-w-0 rounded-xl border border-line bg-paper px-3.5 py-3">
               <p className="eyebrow text-muted">{t.tx({ en: "Member", hi: "सदस्य" })}</p>
               <p className="tnum mt-0.5 truncate text-[13px] font-bold">
-                Priya Sharma · MP/SATNA/**4412
+                {citizenName} · MP/SATNA/**4412
               </p>
               {snap?.employer && (
                 <p className="mt-1 truncate text-[11px] font-semibold text-muted">

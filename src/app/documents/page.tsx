@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useApp } from "@/store/useApp";
 import { UI, useT } from "@/lib/i18n";
 import { DocInstance } from "@/data/types";
@@ -7,6 +8,7 @@ import { DocInstance } from "@/data/types";
 export default function DocumentsPage() {
   const t = useT();
   const lang = t.lang;
+  const router = useRouter();
   const docs = useApp((s) => s.docs);
   const usage = useApp((s) => s.usage);
   const consents = useApp((s) => s.consents);
@@ -47,6 +49,14 @@ export default function DocumentsPage() {
         <div className="mt-8 rounded-2xl border border-dashed border-line bg-card p-8 text-center shadow-card">
           <p aria-hidden className="text-3xl">🗂️</p>
           <p className="mt-2 text-sm font-semibold text-muted">{t.t("docsEmpty")}</p>
+          <button
+            type="button"
+            data-testid="docs-empty-cta"
+            onClick={() => router.push("/digilocker-setup")}
+            className="mt-4 w-full rounded-xl bg-leaf py-2.5 text-sm font-bold text-white transition-opacity duration-150 hover:opacity-90 sm:mx-auto sm:w-auto sm:px-6"
+          >
+            {t.tx({ en: "Pull documents →", hi: "दस्तावेज़ खींचें →" })}
+          </button>
         </div>
       ) : (
         <div className="mt-5 space-y-6">

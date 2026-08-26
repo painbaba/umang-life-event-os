@@ -39,6 +39,9 @@ const FAQS = [
 export default function HelpPage() {
   const t = useT();
   const router = useRouter();
+  const citizenName = useApp((s) => s.citizenName);
+  const activeProfile = useApp((s) => s.activeProfile);
+  const freshMeta = useApp((s) => s.freshMeta);
   const [openIdx, setOpenIdx] = useState<number | null>(0);
   const [confirmingReset, setConfirmingReset] = useState(false);
 
@@ -84,6 +87,75 @@ export default function HelpPage() {
         <p className="flex items-start gap-2 text-[12px] font-semibold leading-relaxed text-muted">
           <span aria-hidden>☎️</span> {t.t("helpline")}
         </p>
+      </div>
+
+      <div data-testid="profiles-card" className="mt-4 rounded-2xl border border-line bg-card p-4 shadow-card">
+        <p className="eyebrow text-muted">👥 {t.tx({ en: "Profiles", hi: "प्रोफ़ाइल" })}</p>
+        <div className="mt-3 space-y-2">
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-paper px-3 py-2.5">
+            <div className="min-w-0">
+              <p className="truncate text-[12.5px] font-bold">
+                👩 {activeProfile === "demo" ? citizenName : "Priya Sharma"} ·{" "}
+                <span className="font-semibold text-muted">{t.tx({ en: "pre-filled demo", hi: "भरी हुई डेमो" })}</span>
+              </p>
+              {activeProfile === "demo" && (
+                <span className="mt-1 inline-block rounded-full bg-leaf/10 px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wider text-leaf">
+                  ✓ {t.tx({ en: "Active", hi: "सक्रिय" })}
+                </span>
+              )}
+            </div>
+            <button
+              data-testid="switch-demo"
+              disabled={activeProfile === "demo"}
+              onClick={() => {
+                useApp.getState().switchProfile("demo");
+                useApp.getState().toast({
+                  en: "Switched to demo profile",
+                  hi: "डेमो प्रोफ़ाइल पर स्विच हुआ",
+                });
+              }}
+              className="shrink-0 rounded-xl border border-line bg-card px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {t.tx({ en: "Switch", hi: "बदलें" })}
+            </button>
+          </div>
+          {freshMeta ? (
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-paper px-3 py-2.5">
+              <div className="min-w-0">
+                <p className="truncate text-[12.5px] font-bold">
+                  🌱 {freshMeta.name} ·{" "}
+                  <span className="font-semibold text-muted">{t.tx({ en: "your account", hi: "आपका खाता" })}</span>
+                </p>
+                {activeProfile === "fresh" && (
+                  <span className="mt-1 inline-block rounded-full bg-leaf/10 px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wider text-leaf">
+                    ✓ {t.tx({ en: "Active", hi: "सक्रिय" })}
+                  </span>
+                )}
+              </div>
+              <button
+                data-testid="switch-fresh"
+                disabled={activeProfile === "fresh"}
+                onClick={() => {
+                  useApp.getState().switchProfile("fresh");
+                  useApp.getState().toast({
+                    en: "Switched to your fresh profile",
+                    hi: "आपकी प्रोफ़ाइल पर स्विच हुआ",
+                  });
+                }}
+                className="shrink-0 rounded-xl border border-line bg-card px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {t.tx({ en: "Switch", hi: "बदलें" })}
+              </button>
+            </div>
+          ) : (
+            <p className="rounded-xl border border-dashed border-line px-3 py-2.5 text-[12px] font-semibold leading-relaxed text-muted">
+              {t.tx({
+                en: "No fresh account yet — create one from the sign-in screen.",
+                hi: "अभी कोई नया खाता नहीं — साइन-इन स्क्रीन से बनाएँ।",
+              })}
+            </p>
+          )}
+        </div>
       </div>
 
       <div className="mt-4 rounded-2xl border border-berry/40 bg-card p-4 shadow-card">

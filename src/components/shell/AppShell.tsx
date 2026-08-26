@@ -28,6 +28,8 @@ function Sidebar() {
   const lang = useApp((s) => s.lang);
   const setLang = useApp((s) => s.setLang);
   const setA11yOpen = useApp((s) => s.setA11yOpen);
+  const citizenName = useApp((s) => s.citizenName);
+  const activeProfile = useApp((s) => s.activeProfile);
 
   return (
     <aside className="hidden lg:flex lg:sticky lg:top-0 lg:h-dvh lg:w-60 lg:flex-col lg:border-r lg:border-line lg:bg-card">
@@ -62,6 +64,22 @@ function Sidebar() {
       </nav>
       <div className="mt-auto flex flex-wrap items-center gap-2 px-5 pb-6 pt-4">
         <SavedChip />
+        <div
+          data-testid="sidebar-profile"
+          title="Active profile"
+          className="flex w-full items-center gap-1.5 rounded-full border border-line bg-paper px-2.5 py-1"
+        >
+          <span aria-hidden className="text-xs">👤</span>
+          <span className="min-w-0 flex-1 truncate text-xs font-bold text-ink">{citizenName}</span>
+          <span
+            aria-hidden
+            className={`rounded-full px-2 py-0.5 text-[10px] font-black tracking-wide ${
+              activeProfile === "demo" ? "bg-marigold/15 text-marigold" : "bg-leaf/15 text-leaf"
+            }`}
+          >
+            {activeProfile === "demo" ? "DEMO" : "FRESH"}
+          </span>
+        </div>
         <div
           role="group"
           aria-label="Language"

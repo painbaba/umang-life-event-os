@@ -34,6 +34,8 @@ export default function AckSlipPage({ params }: { params: { jid: string } }) {
   const router = useRouter();
   const stepsState = useApp((s) => s.steps);
   const events = useApp((s) => s.events);
+  const citizenName = useApp((s) => s.citizenName);
+  const activeProfile = useApp((s) => s.activeProfile);
   const journey = JOURNEY_BY_ID[params.jid];
 
   const data = useMemo(() => {
@@ -177,8 +179,8 @@ export default function AckSlipPage({ params }: { params: { jid: string } }) {
         <p className="text-[13px] font-bold text-muted">{t.tx(journey.planTitle)}</p>
         <p className="mt-1.5 text-[12px] font-semibold text-muted">
           {t.tx({
-            en: "Priya Sharma · Ward 12, Satna, MP 485001 · demo account",
-            hi: "प्रिया शर्मा · वार्ड 12, सतना, मप्र 485001 · डेमो खाता",
+            en: `${citizenName} · Ward 12, Satna, MP 485001 · ${activeProfile === "fresh" ? "fresh account" : "demo account"}`,
+            hi: `${citizenName} · वार्ड 12, सतना, मप्र 485001 · ${activeProfile === "fresh" ? "ताज़ा खाता" : "डेमो खाता"}`,
           })}
         </p>
 

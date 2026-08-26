@@ -105,6 +105,7 @@ interface AppState {
   switchProfile: (target: "demo" | "fresh") => void;
   createFreshAccount: (name: string, phone: string, mpin: string) => void;
   addPulledDoc: (doc: DocInstance) => void;
+  resetJourney: (jid: string) => void;
 }
 
 const nowIso = () => new Date().toISOString();
@@ -413,6 +414,32 @@ export const useApp = create<AppState>()(
                 ],
               }
         ),
+
+      resetJourney: (jid) =>
+        set((s) => {
+          const j = JOURNEY_LOOKUP[jid];
+          if (!j) return s;
+          const steps = { ...s.steps };
+          steps[`${jid}:1`] = { status: "not_started", at: nowIso() };
+          for (let o = 2; o <= j.steps.length; o++) {
+            steps[`${jid}:${o}`] = { status: "locked", at: nowIso() };
+          }
+          return {
+            steps,
+            events: [
+              {
+                id: `e${eventSeq++}`,
+                at: nowIso(),
+                kind: "info",
+                title: {
+                  en: "New journey run started — past records stay in Documents & Timeline.",
+                  hi: "नई यात्रा शुरू — पुराने रिकॉर्ड दस्तावेज़ व टाइमलाइन में सुरक्षित।",
+                },
+              },
+              ...s.events,
+            ],
+          };
+        }),
 
       resetAll: () => {
         eventSeq = 1;
