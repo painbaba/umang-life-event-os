@@ -11,6 +11,8 @@ import ConsentDrawer from "@/components/journey/ConsentDrawer";
 import { HelpButton } from "@/components/journey/HelpSheet";
 import ExplainStatus from "@/components/journey/ExplainStatus";
 import { SERVICE_BY_ID } from "@/data/services";
+import { WhatNext, UpNext } from "@/components/journey/StepGuidance";
+import { JOURNEY_BY_ID } from "@/data/journeys";
 
 const BANDS = [
   { id: "below10k", en: "Below ₹10,000/month", hi: "₹10,000/माह से कम" },
@@ -22,6 +24,8 @@ export default function Step3RationIncome({ jid, order }: { jid: string; order: 
   const router = useRouter();
   const reduceMotion = useApp((s) => s.a11y.reduceMotion);
   const done = useApp((s) => s.steps[`${jid}:${order}`]?.status === "external_pending");
+  const nextStepCfg = JOURNEY_BY_ID[jid]?.steps.find((s) => s.order === order + 1);
+  const nextSvc = nextStepCfg ? SERVICE_BY_ID[nextStepCfg.serviceId] : undefined;
   const [showConsent, setShowConsent] = useState(true);
   const [band, setBand] = useState("below10k");
   const anim = reduceMotion ? {} : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.18, ease: "easeOut" as const } };
@@ -74,7 +78,16 @@ export default function Step3RationIncome({ jid, order }: { jid: string; order: 
           >
             {t.t("continueLabel")}
           </button>
+          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+            {nextSvc
+              ? t.tx({
+                  en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
+                  hi: `${t.tx(nextSvc.name)} खोलता है — आपकी जानकारी साथ चलती है।`,
+                })
+              : t.tx({ en: "Opens your completion summary.", hi: "आपका पूर्णता सारांश खोलता है।" })}
+          </p>
         </div>
+        <UpNext jid={jid} order={order} />
       </section>
     );
   }
@@ -178,6 +191,8 @@ export default function Step3RationIncome({ jid, order }: { jid: string; order: 
         <span aria-hidden>⏱️</span>
         {t.tfmt("slaDays", { d: 7 })}
       </p>
+
+      <WhatNext jid={jid} order={order} />
 
       <div className="mt-4">
         <ProcessingButton

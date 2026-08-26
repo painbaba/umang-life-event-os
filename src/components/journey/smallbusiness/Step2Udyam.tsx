@@ -10,6 +10,7 @@ import PrefillField from "@/components/ui/PrefillField";
 import ProcessingButton, { ReuseDocChip } from "@/components/ui/ProcessingButton";
 import ConsentDrawer from "@/components/journey/ConsentDrawer";
 import { HelpButton } from "@/components/journey/HelpSheet";
+import { WhatNext, UpNext } from "@/components/journey/StepGuidance";
 import { SERVICE_BY_ID } from "@/data/services";
 import { JOURNEY_BY_ID } from "@/data/journeys";
 
@@ -28,6 +29,8 @@ export default function Step2Udyam({ jid, order }: { jid: string; order: number 
   const router = useRouter();
   const reduceMotion = useApp((s) => s.a11y.reduceMotion);
   const done = useApp((s) => s.steps[`${jid}:${order}`]?.status === "external_pending");
+  const nextStepCfg = JOURNEY_BY_ID[jid]?.steps.find((s) => s.order === order + 1);
+  const nextSvc = nextStepCfg ? SERVICE_BY_ID[nextStepCfg.serviceId] : undefined;
   const [type, setType] = useState("prop");
   const [band, setBand] = useState("lt5");
   const stepCfg = JOURNEY_BY_ID[jid]?.steps.find((s) => s.order === order);
@@ -93,7 +96,16 @@ export default function Step2Udyam({ jid, order }: { jid: string; order: number 
           >
             {t.t("continueLabel")}
           </button>
+          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+            {nextSvc
+              ? t.tx({
+                  en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
+                  hi: `${t.tx(nextSvc.name)} खोलता है — आपकी जानकारी साथ चलती है।`,
+                })
+              : t.tx({ en: "Opens your completion summary.", hi: "आपका पूर्णता सारांश खोलता है।" })}
+          </p>
         </div>
+        <UpNext jid={jid} order={order} />
       </section>
     );
   }
@@ -212,6 +224,8 @@ export default function Step2Udyam({ jid, order }: { jid: string; order: number 
           })}
         </div>
       </fieldset>
+
+      <WhatNext jid={jid} order={order} />
 
       <div className="mt-4">
         <ProcessingButton

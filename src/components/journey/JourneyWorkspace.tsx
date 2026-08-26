@@ -2,6 +2,7 @@
 
 import { ComponentType, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import JourneyMap from "@/components/journey/JourneyMap";
 import ContinuityStrip from "@/components/journey/ContinuityStrip";
 import { JOURNEY_BY_ID } from "@/data/journeys";
@@ -55,6 +56,7 @@ export default function JourneyWorkspace({ jid }: { jid: string }) {
   }, [jid]);
 
   const status = useApp((s) => s.steps[`${jid}:${selected}`]?.status);
+  const reduceMotion = useApp((s) => s.a11y.reduceMotion);
 
   useEffect(() => {
     const done = isDone(status);
@@ -101,16 +103,24 @@ export default function JourneyWorkspace({ jid }: { jid: string }) {
         </div>
         <aside data-testid="workspace-step" className="px-4 pb-6 lg:sticky lg:top-4">
           <div onClickCapture={onPaneCapture}>
-            <ContinuityStrip jid={jid} order={selected} />
-            {StepBody ? (
-              <div key={`${jid}:${selected}`}>
-                <StepBody jid={jid} order={selected} />
-              </div>
-            ) : (
-              <p className="rounded-xl border border-line bg-card p-4 text-sm font-semibold text-muted">
-                {t.tx({ en: "Step under construction.", hi: "चरण निर्माणाधीन है।" })}
-              </p>
-            )}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={`${jid}:${selected}`}
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+              >
+                <ContinuityStrip jid={jid} order={selected} />
+                {StepBody ? (
+                  <StepBody jid={jid} order={selected} />
+                ) : (
+                  <p className="rounded-xl border border-line bg-card p-4 text-sm font-semibold text-muted">
+                    {t.tx({ en: "Step under construction.", hi: "चरण निर्माणाधीन है।" })}
+                  </p>
+                )}
+              </motion.div>
+            </AnimatePresence>
           </div>
           <Link
             href={`/journey/${jid}/step/${selected}`}

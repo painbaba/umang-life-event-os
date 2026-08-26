@@ -13,6 +13,7 @@ import ProcessingButton, { ReuseDocChip } from "@/components/ui/ProcessingButton
 import DeptChip from "@/components/ui/DeptChip";
 import ConsentDrawer from "@/components/journey/ConsentDrawer";
 import { HelpButton } from "@/components/journey/HelpSheet";
+import { WhatNext, UpNext } from "@/components/journey/StepGuidance";
 
 export default function Step1Birth({ jid, order }: { jid: string; order: number }) {
   const t = useT();
@@ -20,6 +21,7 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
   
   const [submitted, setSubmitted] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [twins, setTwins] = useState(false);
   const formKey = `${jid}:1`;
   const forms = useApp((s) => s.forms);
   const consents = useApp((s) => s.consents);
@@ -48,6 +50,8 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
   const stepCfg = JOURNEY_BY_ID[jid]?.steps.find((s) => s.order === order);
   const svc = SERVICE_BY_ID[stepCfg?.serviceId ?? ""];
   const done = status === "approved" || status === "external_pending";
+  const nextStepCfg = JOURNEY_BY_ID[jid]?.steps.find((s) => s.order === order + 1);
+  const nextSvc = nextStepCfg ? SERVICE_BY_ID[nextStepCfg.serviceId] : undefined;
 
   if (submitted || done) {
     return (
@@ -108,10 +112,19 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
           >
             {t.t("continueLabel")} →
           </button>
+          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+            {nextSvc
+              ? t.tx({
+                  en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
+                  hi: `${t.tx(nextSvc.name)} खोलता है — आपकी जानकारी साथ चलती है।`,
+                })
+              : t.tx({ en: "Opens your completion summary.", hi: "आपका पूर्णता सारांश खोलता है।" })}
+          </p>
         </div>
         <p className="mt-3 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
           {t.t("neverPhotograph")}
         </p>
+        <UpNext jid={jid} order={order} />
       </div>
     );
   }
@@ -169,6 +182,37 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
         {manual && <p className="-mt-2 text-[11px] font-semibold text-muted">{t.t("manualHint")}</p>}
         <PrefillField id="baby" formKey={formKey} label={{ en: "Baby's name", hi: "शिशु का नाम" }} initial={granted && !manual ? "Aarav" : ""} />
         {manual && <p className="-mt-2 text-[11px] font-semibold text-muted">{t.t("manualHint")}</p>}
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked={twins}
+          data-testid="twins-toggle"
+          onClick={() => setTwins((v) => !v)}
+          className="flex w-full items-center gap-3 rounded-xl border border-line bg-card px-4 py-3 text-left transition-colors hover:bg-paper"
+        >
+          <span
+            aria-hidden
+            className={`grid h-5 w-5 shrink-0 place-items-center rounded-md border text-[12px] font-black transition-colors duration-150 ${
+              twins ? "border-leaf bg-leaf text-white" : "border-line bg-paper text-transparent"
+            }`}
+          >
+            ✓
+          </span>
+          <span className="text-[13.5px] font-bold">
+            {t.tx({ en: "Twins? Register both", hi: "युगल? दोनों दर्ज करें" })}
+          </span>
+        </button>
+        {twins && (
+          <>
+            <PrefillField id="babyB" formKey={formKey} label={{ en: "Baby B's name", hi: "बेबी B का नाम" }} initial="Aarav · B" />
+            <p className="-mt-1 px-1 text-[11px] font-semibold leading-relaxed text-muted">
+              {t.tx({
+                en: "One certificate each — both use the same hospital record. The second takes 2 extra taps at Step 1 only.",
+                hi: "हर एक का अलग प्रमाणपत्र — दोनों एक ही अस्पताल रिकॉर्ड से। दूसरे हेतु केवल चरण 1 में 2 अतिरिक्त टैप।",
+              })}
+            </p>
+          </>
+        )}
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-3">
@@ -193,6 +237,8 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
         </div>
       )}
 
+      <WhatNext jid={jid} order={order} />
+
       <div className="mt-5">
         <ProcessingButton
           label={t.t("submit")}
@@ -205,6 +251,16 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
                 hi: "जन्म प्रमाणपत्र जारी · MP/SATNA/2026/0812/0447",
               },
             });
+            const babyB = twins ? (forms[formKey]?.babyB ?? "").trim() : "";
+            if (babyB) {
+              useApp.getState().pushEvent({
+                kind: "info",
+                title: {
+                  en: `Twin registered · ${babyB} — second certificate queued at Registrar`,
+                  hi: `युगल दर्ज · ${babyB} — दूसरा प्रमाणपत्र पंजीयक पर`,
+                },
+              });
+            }
             setSubmitted(true);
           }}
         />

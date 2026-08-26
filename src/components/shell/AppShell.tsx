@@ -121,6 +121,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const reduceMotion = useApp((s) => s.a11y.reduceMotion);
   const isLogin = pathname === "/login";
   const isAdmin = pathname === "/admin";
+  const isOnboard = pathname === "/onboard";
 
   useEffect(() => {
     const unsub = useApp.persist.onFinishHydration(() => setHydrated(true));
@@ -139,8 +140,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!hydrated) return;
-    if (!loggedIn && !isLogin && !isAdmin) router.replace("/login");
-    if (loggedIn && isLogin) router.replace("/");
+    if (!loggedIn && !isLogin && !isAdmin && !isOnboard) router.replace("/login");
+    if (loggedIn && (isLogin || isOnboard)) router.replace("/");
   }, [hydrated, loggedIn, isLogin, isAdmin, router]);
 
   if (!hydrated) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { JOURNEY_BY_ID } from "@/data/journeys";
 import { SERVICE_BY_ID } from "@/data/services";
@@ -28,6 +29,15 @@ export default function JourneyMap({
   const consents = useApp((s) => s.consents);
   const toast = useApp((s) => s.toast);
   const docsCount = useApp((s) => s.docs.length);
+  const reduceMotion = useApp((s) => s.a11y.reduceMotion);
+  const [confirmingNewRun, setConfirmingNewRun] = useState(false);
+
+  useEffect(() => {
+    if (!confirmingNewRun) return;
+    const id = setTimeout(() => setConfirmingNewRun(false), 3000);
+    return () => clearTimeout(id);
+  }, [confirmingNewRun]);
+
   const journey = JOURNEY_BY_ID[jid];
   if (!journey) return null;
 
@@ -131,7 +141,7 @@ export default function JourneyMap({
           />
         </span>
 
-        {journey.steps.map((st) => {
+        {journey.steps.map((st, index) => {
           const svc = SERVICE_BY_ID[st.serviceId];
           const dept = DEPT_BY_ID[svc.deptId];
           const entry = stepsState[`${jid}:${st.order}`] ?? { status: "locked" as const };
@@ -142,7 +152,17 @@ export default function JourneyMap({
           const central = dept.level === "central";
 
           return (
-            <li key={st.order} className="relative flex items-stretch gap-4">
+            <motion.li
+              key={st.order}
+              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.16,
+                delay: reduceMotion ? 0 : index * 0.05,
+                ease: "easeOut",
+              }}
+              className="relative flex items-stretch gap-4"
+            >
               <button
                 onClick={() =>
                   entry.status === "locked"
@@ -191,10 +211,40 @@ export default function JourneyMap({
                   </span>
                 </span>
               </button>
-            </li>
+            </motion.li>
           );
         })}
       </ol>
+
+      {total > 0 && doneCount === total && (
+        <div className="flex justify-center pb-6">
+          <button
+            type="button"
+            data-testid="new-run-btn"
+            onClick={() => {
+              if (!confirmingNewRun) {
+                setConfirmingNewRun(true);
+                return;
+              }
+              setConfirmingNewRun(false);
+              useApp.getState().resetJourney(jid);
+              toast({
+                en: "New run started — your baby's past records stay in Documents & Timeline.",
+                hi: "नई रन शुरू — पुराने रिकॉर्ड दस्तावेज़ व टाइमलाइन में सुरक्षित।",
+              });
+            }}
+            className={`rounded-xl border px-4 py-2 text-xs font-bold transition-colors duration-150 ${
+              confirmingNewRun
+                ? "border-berry bg-berry text-white hover:bg-berry/90"
+                : "border-line bg-card text-muted hover:bg-paper"
+            }`}
+          >
+            {confirmingNewRun
+              ? t.tx({ en: "Tap again to confirm", hi: "पुष्टि के लिए फिर टैप करें" })
+              : t.tx({ en: "＋ Start a new run", hi: "＋ नई रन शुरू करें" })}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

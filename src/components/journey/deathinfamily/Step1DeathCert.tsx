@@ -13,6 +13,7 @@ import ProcessingButton, { ReuseDocChip } from "@/components/ui/ProcessingButton
 import DeptChip from "@/components/ui/DeptChip";
 import ConsentDrawer from "@/components/journey/ConsentDrawer";
 import { HelpButton } from "@/components/journey/HelpSheet";
+import { WhatNext, UpNext } from "@/components/journey/StepGuidance";
 
 const RELATIONS = [
   { id: "child", en: "Son/daughter", hi: "बेटा/बेटी" },
@@ -37,6 +38,8 @@ export default function Step1DeathCert({ jid, order }: { jid: string; order: num
   const svc = SERVICE_BY_ID[stepCfg?.serviceId ?? ""];
   const status = useApp((s) => s.steps[`${jid}:${order}`]?.status);
   const done = status === "approved" || status === "external_pending";
+  const nextStepCfg = JOURNEY_BY_ID[jid]?.steps.find((s) => s.order === order + 1);
+  const nextSvc = nextStepCfg ? SERVICE_BY_ID[nextStepCfg.serviceId] : undefined;
 
   if (submitted || done) {
     return (
@@ -91,6 +94,14 @@ export default function Step1DeathCert({ jid, order }: { jid: string; order: num
           >
             {t.t("continueLabel")} →
           </button>
+          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+            {nextSvc
+              ? t.tx({
+                  en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
+                  hi: `${t.tx(nextSvc.name)} खोलता है — आपकी जानकारी साथ चलती है।`,
+                })
+              : t.tx({ en: "Opens your completion summary.", hi: "आपका पूर्णता सारांश खोलता है।" })}
+          </p>
         </div>
         <p className="mt-3 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
           {t.tx({
@@ -98,6 +109,7 @@ export default function Step1DeathCert({ jid, order }: { jid: string; order: num
             hi: "यह प्रमाणपत्र अब हर अगले चरण में अपने आप जुड़ जाता है — फोटोकॉपी की ज़रूरत नहीं।",
           })}
         </p>
+        <UpNext jid={jid} order={order} />
       </div>
     );
   }
@@ -215,6 +227,8 @@ export default function Step1DeathCert({ jid, order }: { jid: string; order: num
           </div>
         </div>
       )}
+
+      <WhatNext jid={jid} order={order} />
 
       <div className="mt-5">
         <ProcessingButton

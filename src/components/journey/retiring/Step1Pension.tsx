@@ -12,6 +12,7 @@ import PrefillField, { PrefillNote } from "@/components/ui/PrefillField";
 import ProcessingButton from "@/components/ui/ProcessingButton";
 import ConsentDrawer from "@/components/journey/ConsentDrawer";
 import { HelpButton } from "@/components/journey/HelpSheet";
+import { WhatNext, UpNext } from "@/components/journey/StepGuidance";
 
 const DONE_MSG = {
   en: "Submitted · first credit in 45 days (mock)",
@@ -26,6 +27,8 @@ export default function Step1Pension({ jid, order }: { jid: string; order: numbe
   const consents = useApp((s) => s.consents);
   const citizenName = useApp((s) => s.citizenName);
   const done = useApp((s) => s.steps[`${jid}:${order}`]?.status === "approved");
+  const nextStepCfg = JOURNEY_BY_ID[jid]?.steps.find((s) => s.order === order + 1);
+  const nextSvc = nextStepCfg ? SERVICE_BY_ID[nextStepCfg.serviceId] : undefined;
   const [consentOpen] = useState(true);
   const [declared, setDeclared] = useState(false);
   const [declErr, setDeclErr] = useState(false);
@@ -61,7 +64,16 @@ export default function Step1Pension({ jid, order }: { jid: string; order: numbe
           >
             {t.t("continueLabel")}
           </button>
+          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+            {nextSvc
+              ? t.tx({
+                  en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
+                  hi: `${t.tx(nextSvc.name)} खोलता है — आपकी जानकारी साथ चलती है।`,
+                })
+              : t.tx({ en: "Opens your completion summary.", hi: "आपका पूर्णता सारांश खोलता है।" })}
+          </p>
         </motion.article>
+        <UpNext jid={jid} order={order} />
       </section>
     );
   }
@@ -214,6 +226,8 @@ export default function Step1Pension({ jid, order }: { jid: string; order: numbe
           </p>
         )}
       </div>
+
+      <WhatNext jid={jid} order={order} />
 
       <div className="mt-4">
         <ProcessingButton onDone={submit} label={t.t("submit")} />

@@ -12,6 +12,7 @@ import ProcessingButton, { ReuseDocChip } from "@/components/ui/ProcessingButton
 import DeptChip from "@/components/ui/DeptChip";
 import ConsentDrawer from "@/components/journey/ConsentDrawer";
 import { HelpButton } from "@/components/journey/HelpSheet";
+import { WhatNext, UpNext } from "@/components/journey/StepGuidance";
 
 const L = {
   requestSubmitted: { en: "Request submitted", hi: "अनुरोध जमा हो गया" },
@@ -55,6 +56,8 @@ export default function Step1Address({ jid, order }: { jid: string; order: numbe
   const stepCfg = JOURNEY_BY_ID[jid]?.steps.find((s) => s.order === order);
   const svc = SERVICE_BY_ID[stepCfg?.serviceId ?? ""];
   const done = status === "approved" || status === "external_pending";
+  const nextStepCfg = JOURNEY_BY_ID[jid]?.steps.find((s) => s.order === order + 1);
+  const nextSvc = nextStepCfg ? SERVICE_BY_ID[nextStepCfg.serviceId] : undefined;
 
   if (submitted || done) {
     return (
@@ -83,6 +86,15 @@ export default function Step1Address({ jid, order }: { jid: string; order: numbe
         >
           {t.t("continueLabel")} →
         </button>
+        <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+          {nextSvc
+            ? t.tx({
+                en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
+                hi: `${t.tx(nextSvc.name)} खोलता है — आपकी जानकारी साथ चलती है।`,
+              })
+            : t.tx({ en: "Opens your completion summary.", hi: "आपका पूर्णता सारांश खोलता है।" })}
+        </p>
+        <UpNext jid={jid} order={order} />
       </div>
     );
   }
@@ -158,6 +170,8 @@ export default function Step1Address({ jid, order }: { jid: string; order: numbe
         <span className="text-[13px] font-extrabold">💵 {t.tx(L.feeLabel)}</span>
         <span className="text-[13px] font-bold text-muted">{t.tx(L.feeRow)}</span>
       </div>
+
+      <WhatNext jid={jid} order={order} />
 
       <div className="mt-5">
         <ProcessingButton

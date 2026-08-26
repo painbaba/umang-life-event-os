@@ -11,6 +11,7 @@ import ProcessingButton, { ReuseDocChip } from "@/components/ui/ProcessingButton
 import DeptChip from "@/components/ui/DeptChip";
 import ConsentDrawer from "@/components/journey/ConsentDrawer";
 import { HelpButton } from "@/components/journey/HelpSheet";
+import { WhatNext, UpNext } from "@/components/journey/StepGuidance";
 
 const CENTRES = [
   { name: { en: "CHC Satna", hi: "सीएचसी सतना" }, dist: "1.2 km" },
@@ -36,6 +37,8 @@ export default function Step3Immunization({ jid, order }: { jid: string; order: 
 
   const stepCfg = JOURNEY_BY_ID[jid]?.steps.find((s) => s.order === order);
   const svc = SERVICE_BY_ID[stepCfg?.serviceId ?? ""];
+  const nextStepCfg = JOURNEY_BY_ID[jid]?.steps.find((s) => s.order === order + 1);
+  const nextSvc = nextStepCfg ? SERVICE_BY_ID[nextStepCfg.serviceId] : undefined;
   const status = useApp((s) => s.steps[`${jid}:${order}`]?.status);
   const done = status === "approved" || status === "external_pending";
 
@@ -58,6 +61,15 @@ export default function Step3Immunization({ jid, order }: { jid: string; order: 
         >
           {t.t("continueLabel")} →
         </button>
+        <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+          {nextSvc
+            ? t.tx({
+                en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
+                hi: `${t.tx(nextSvc.name)} खोलता है — आपकी जानकारी साथ चलती है।`,
+              })
+            : t.tx({ en: "Opens your completion summary.", hi: "आपका पूर्णता सारांश खोलता है।" })}
+        </p>
+        <UpNext jid={jid} order={order} />
       </div>
     );
   }
@@ -156,6 +168,8 @@ export default function Step3Immunization({ jid, order }: { jid: string; order: 
           ))}
         </ul>
       </section>
+
+      <WhatNext jid={jid} order={order} />
 
       <div className="mt-5">
         <ProcessingButton

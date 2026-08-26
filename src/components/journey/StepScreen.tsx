@@ -3,6 +3,7 @@
 import { ComponentType, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { useApp } from "@/store/useApp";
 import { useT } from "@/lib/i18n";
 import ContinuityStrip from "@/components/journey/ContinuityStrip";
@@ -62,15 +63,25 @@ export default function StepScreen({
         </Link>
       </div>
 
-      <ContinuityStrip jid={jid} order={order} />
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={`${jid}:${order}`}
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+          transition={{ duration: 0.18, ease: "easeOut" }}
+        >
+          <ContinuityStrip jid={jid} order={order} />
 
-      {StepBody ? (
-        <StepBody jid={jid} order={order} />
-      ) : (
-        <p className="rounded-xl border border-line bg-card p-4 text-sm font-semibold text-muted">
-          Step under construction.
-        </p>
-      )}
+          {StepBody ? (
+            <StepBody jid={jid} order={order} />
+          ) : (
+            <p className="rounded-xl border border-line bg-card p-4 text-sm font-semibold text-muted">
+              Step under construction.
+            </p>
+          )}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

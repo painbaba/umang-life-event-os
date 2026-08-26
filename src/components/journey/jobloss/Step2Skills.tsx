@@ -9,6 +9,8 @@ import DeptChip from "@/components/ui/DeptChip";
 import ConsentDrawer from "@/components/journey/ConsentDrawer";
 import { HelpButton } from "@/components/journey/HelpSheet";
 import { SERVICE_BY_ID } from "@/data/services";
+import { WhatNext, UpNext } from "@/components/journey/StepGuidance";
+import { JOURNEY_BY_ID } from "@/data/journeys";
 
 const COURSES = [
   { id: "retail", icon: "🛍️", en: "Retail Sales Associate", hi: "रिटेल सेल्स एसोसिएट" },
@@ -26,6 +28,8 @@ export default function Step2Skills({ jid, order }: { jid: string; order: number
   const router = useRouter();
   const reduceMotion = useApp((s) => s.a11y.reduceMotion);
   const done = useApp((s) => s.steps[`${jid}:${order}`]?.status === "approved");
+  const nextStepCfg = JOURNEY_BY_ID[jid]?.steps.find((s) => s.order === order + 1);
+  const nextSvc = nextStepCfg ? SERVICE_BY_ID[nextStepCfg.serviceId] : undefined;
   const [showConsent, setShowConsent] = useState(true);
   const [picked, setPicked] = useState<(typeof COURSES)[number] | null>(null);
   const [busy, setBusy] = useState(false);
@@ -62,7 +66,16 @@ export default function Step2Skills({ jid, order }: { jid: string; order: number
           >
             {t.t("continueLabel")}
           </button>
+          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+            {nextSvc
+              ? t.tx({
+                  en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
+                  hi: `${t.tx(nextSvc.name)} खोलता है — आपकी जानकारी साथ चलती है।`,
+                })
+              : t.tx({ en: "Opens your completion summary.", hi: "आपका पूर्णता सारांश खोलता है।" })}
+          </p>
         </motion.article>
+        <UpNext jid={jid} order={order} />
       </section>
     );
   }
@@ -176,6 +189,8 @@ export default function Step2Skills({ jid, order }: { jid: string; order: number
           })}
         </div>
       </fieldset>
+
+      <WhatNext jid={jid} order={order} />
 
       <button
         onClick={submit}

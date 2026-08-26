@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useApp } from "@/store/useApp";
 import { useT } from "@/lib/i18n";
 import AckLink from "@/components/journey/AckLink";
@@ -23,6 +24,7 @@ const L = {
 
 export default function MovingCitiesComplete() {
   const t = useT();
+  const router = useRouter();
   const reduceMotion = useApp((s) => s.a11y.reduceMotion);
 
   const dots = [
@@ -104,6 +106,21 @@ export default function MovingCitiesComplete() {
             ← {t.t("backHome")}
           </Link>
         </div>
+        <button
+          type="button"
+          data-testid="new-run-complete"
+          onClick={() => {
+            useApp.getState().resetJourney("moving-cities");
+            useApp.getState().toast({
+              en: "New run started — your baby's past records stay in Documents & Timeline.",
+              hi: "नई रन शुरू — पुराने रिकॉर्ड दस्तावेज़ व टाइमलाइन में सुरक्षित।",
+            });
+            router.push("/journey/moving-cities");
+          }}
+          className="mt-2 w-full rounded-2xl border border-line px-5 py-3 text-[13.5px] font-bold text-muted transition-colors hover:bg-paper"
+        >
+          ＋ {t.tx({ en: "Start a new run", hi: "नई रन शुरू करें" })}
+        </button>
       </motion.div>
     </div>
   );

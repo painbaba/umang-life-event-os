@@ -116,6 +116,21 @@ export default function CompletePage() {
         >
           ← {t.t("backHome")}
         </button>
+        <button
+          type="button"
+          data-testid="new-run-complete"
+          onClick={() => {
+            useApp.getState().resetJourney("new-parent");
+            useApp.getState().toast({
+              en: "New run started — your baby's past records stay in Documents & Timeline.",
+              hi: "नई रन शुरू — पुराने रिकॉर्ड दस्तावेज़ व टाइमलाइन में सुरक्षित।",
+            });
+            router.push("/journey/new-parent");
+          }}
+          className="w-full rounded-2xl border border-line px-5 py-3 text-[13.5px] font-bold text-muted transition-colors hover:bg-paper"
+        >
+          ＋ {t.tx({ en: "Start a new run", hi: "नई रन शुरू करें" })}
+        </button>
       </div>
     </div>
   );

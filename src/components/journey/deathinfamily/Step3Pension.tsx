@@ -11,6 +11,7 @@ import ProcessingButton, { ReuseDocChip } from "@/components/ui/ProcessingButton
 import DeptChip from "@/components/ui/DeptChip";
 import { HelpButton } from "@/components/journey/HelpSheet";
 import ExplainStatus from "@/components/journey/ExplainStatus";
+import { WhatNext, UpNext } from "@/components/journey/StepGuidance";
 
 const RELATIONS = [
   { id: "spouse", en: "Spouse", hi: "जीवनसाथी" },
@@ -22,6 +23,8 @@ export default function Step3Pension({ jid, order }: { jid: string; order: numbe
   const router = useRouter();
   const reduceMotion = useApp((s) => s.a11y.reduceMotion);
   const done = useApp((s) => s.steps[`${jid}:${order}`]?.status === "external_pending");
+  const nextStepCfg = JOURNEY_BY_ID[jid]?.steps.find((s) => s.order === order + 1);
+  const nextSvc = nextStepCfg ? SERVICE_BY_ID[nextStepCfg.serviceId] : undefined;
   const [relation, setRelation] = useState("spouse");
 
   const stepCfg = JOURNEY_BY_ID[jid]?.steps.find((s) => s.order === order);
@@ -89,7 +92,16 @@ export default function Step3Pension({ jid, order }: { jid: string; order: numbe
           >
             {t.t("continueLabel")}
           </button>
+          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+            {nextSvc
+              ? t.tx({
+                  en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
+                  hi: `${t.tx(nextSvc.name)} खोलता है — आपकी जानकारी साथ चलती है।`,
+                })
+              : t.tx({ en: "Opens your completion summary.", hi: "आपका पूर्णता सारांश खोलता है।" })}
+          </p>
         </div>
+        <UpNext jid={jid} order={order} />
       </section>
     );
   }
@@ -186,6 +198,8 @@ export default function Step3Pension({ jid, order }: { jid: string; order: numbe
         <span aria-hidden>⏱️</span>
         {t.tfmt("slaDays", { d: 30 })}
       </p>
+
+      <WhatNext jid={jid} order={order} />
 
       <div className="mt-4">
         <ProcessingButton
