@@ -104,6 +104,7 @@ interface AppState {
   clearSnapSeed: () => void;
   switchProfile: (target: "demo" | "fresh") => void;
   createFreshAccount: (name: string, phone: string, mpin: string) => void;
+  addPulledDoc: (doc: DocInstance) => void;
 }
 
 const nowIso = () => new Date().toISOString();
@@ -121,7 +122,7 @@ function initSteps(): Record<string, StepEntry> {
   return out;
 }
 
-const initialBase: Partial<AppState> = {
+const initialBase = {
   lang: "en" as Lang,
   a11y: { textScale: 0, contrast: false, dyslexia: false, reduceMotion: false },
   loggedIn: false,
@@ -139,9 +140,9 @@ const initialBase: Partial<AppState> = {
   a11yOpen: false,
   help: null,
   snapSeed: null,
-  activeProfile: "demo",
-  savedProfiles: {},
-  freshMeta: null,
+  activeProfile: "demo" as "demo" | "fresh",
+  savedProfiles: {} as { demo?: ProfileSnapshot; fresh?: ProfileSnapshot },
+  freshMeta: null as FreshMeta | null,
   citizenName: "Priya Sharma",
   citizenPhone: "9999999999",
 };
@@ -345,8 +346,7 @@ export const useApp = create<AppState>()(
         }),
 
       createFreshAccount: (name, phone, mpin) =>
-        set((s) => {
-          const saved = { ...s.savedProfiles };
+        set((s) => {          const saved = { ...s.savedProfiles };
           saved[s.activeProfile] = {
             docs: s.docs,
             steps: s.steps,
@@ -392,6 +392,27 @@ export const useApp = create<AppState>()(
             toasts: [],
           };
         }),
+
+      addPulledDoc: (doc) =>
+        set((s) =>
+          s.docs.some((d) => d.id === doc.id)
+            ? s
+            : {
+                docs: [...s.docs, doc],
+                events: [
+                  {
+                    id: `e${eventSeq++}`,
+                    at: nowIso(),
+                    kind: "info",
+                    title: {
+                      en: `DigiLocker pull · ${doc.type.en} verified`,
+                      hi: `डिजिलॉकर पुल · ${doc.type.hi} सत्यापित`,
+                    },
+                  },
+                  ...s.events,
+                ],
+              }
+        ),
 
       resetAll: () => {
         eventSeq = 1;
