@@ -109,13 +109,13 @@ export default function DigiLockerSetupPage() {
       <h2 className="text-balance text-lg font-extrabold leading-tight tracking-tight">
         {t.tx(batch ? ASK_ALL : ASK_ONE)}
       </h2>
-      <p className="mt-3 break-words text-[13px] leading-relaxed text-muted">
+      <p className="mt-3 break-words text-[0.8125rem] leading-relaxed text-muted">
         {t.tx({
           en: `We will use ${batch ? "these documents" : sheetDoc?.type.en ?? ""} to fill your forms and prove who you are.`,
           hi: `हम ${batch ? "इन दस्तावेज़ों" : sheetDoc?.type.hi ?? ""} का इस्तेमाल आपके फ़ॉर्म भरने और आपकी पहचान साबित करने के लिए करेंगे।`,
         })}
       </p>
-      <p className="mt-1.5 flex items-start gap-1.5 break-words text-[12px] font-semibold leading-relaxed text-muted">
+      <p className="mt-1.5 flex items-start gap-1.5 break-words text-[0.75rem] font-semibold leading-relaxed text-muted">
         <span aria-hidden>🔒</span> {t.tx(EXPIRY_LINE)}
       </p>
       <div className="mt-5 grid grid-cols-2 gap-3">
@@ -145,7 +145,7 @@ export default function DigiLockerSetupPage() {
     <div className="mx-auto w-full max-w-2xl px-4 pt-5 pb-8">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-balance text-[24px] font-extrabold leading-tight tracking-tight">
+          <h1 className="text-balance text-[1.5rem] font-extrabold leading-tight tracking-tight">
             <span aria-hidden>🔐</span>{" "}
             {t.tx({ en: "Set up your DigiLocker", hi: "अपना डिजिलॉकर सेट करें" })}
           </h1>
@@ -218,12 +218,12 @@ export default function DigiLockerSetupPage() {
                 <span className="mt-0.5 block break-words text-xs text-muted">
                   {t.tx(doc.issuerLabel)}
                 </span>
-                <span className="tnum mt-0.5 block break-words text-[11px] font-bold text-muted">
+                <span className="tnum mt-0.5 block break-words text-[0.6875rem] font-bold text-muted">
                   {doc.numberMasked}
                 </span>
               </span>
               {isPulled ? (
-                <span className="flex shrink-0 items-center gap-1 rounded-full bg-leaf/10 px-2.5 py-1 text-[11px] font-bold text-leaf">
+                <span className="flex shrink-0 items-center gap-1 rounded-full bg-leaf/10 px-2.5 py-1 text-[0.6875rem] font-bold text-leaf">
                   <span aria-hidden>✓</span>{" "}
                   {t.tx(IN_LOCKER)}
                 </span>

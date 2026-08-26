@@ -60,33 +60,33 @@ export default function Step5Ration({ jid, order }: { jid: string; order: number
           <span aria-hidden className="text-3xl">
             ⏳
           </span>
-          <h2 className="mt-2 text-[16px] font-extrabold leading-snug tracking-tight text-amber">{t.t("externalPendingNote")}</h2>
-          <p className="mt-1 text-[13px] font-bold text-muted">{t.t("remindLine")}</p>
+          <h2 className="mt-2 text-[1rem] font-extrabold leading-snug tracking-tight text-amber">{t.t("externalPendingNote")}</h2>
+          <p className="mt-1 text-[0.8125rem] font-bold text-muted">{t.t("remindLine")}</p>
           <div className="mt-2"><ExplainStatus status="external_pending" deptShort="MP F&CS" slaDays={7} serviceEn="Ration Card — Add Family Member" lang={t.lang} /></div>
         </motion.div>
 
         <div className="mt-3 rounded-2xl border border-line bg-card p-4 shadow-card">
-          <p className="text-[13px] font-extrabold">🏢 {t.t("offlineEscape")}</p>
+          <p className="text-[0.8125rem] font-extrabold">🏢 {t.t("offlineEscape")}</p>
           <ul className="mt-2 space-y-1.5 pl-1">
-            <li className="flex items-center gap-2 text-[13px] font-semibold text-muted">📄 {t.tx({ en: "Birth Certificate", hi: "जन्म प्रमाणपत्र" })}</li>
-            <li className="flex items-center gap-2 text-[13px] font-semibold text-muted">📄 {t.tx({ en: "Address proof", hi: "पते का प्रमाण" })}</li>
+            <li className="flex items-center gap-2 text-[0.8125rem] font-semibold text-muted">📄 {t.tx({ en: "Birth Certificate", hi: "जन्म प्रमाणपत्र" })}</li>
+            <li className="flex items-center gap-2 text-[0.8125rem] font-semibold text-muted">📄 {t.tx({ en: "Address proof", hi: "पते का प्रमाण" })}</li>
           </ul>
         </div>
 
         <div className="mt-4 space-y-2">
           <button
             onClick={() => router.push("/status")}
-            className="w-full rounded-2xl border border-line bg-card px-5 py-3 text-[14px] font-bold text-ink shadow-card transition-colors hover:bg-paper"
+            className="w-full rounded-2xl border border-line bg-card px-5 py-3 text-[0.875rem] font-bold text-ink shadow-card transition-colors hover:bg-paper"
           >
             {t.tx({ en: "Application timeline →", hi: "आवेदन टाइमलाइन →" })}
           </button>
           <button
             onClick={() => router.push(`/journey/${jid}/complete`)}
-            className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+            className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
           >
             {t.t("continueLabel")} →
           </button>
-          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+          <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
             {nextSvc
               ? t.tx({
                   en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -106,10 +106,10 @@ export default function Step5Ration({ jid, order }: { jid: string; order: number
 
       <header className="mb-4 flex items-start justify-between gap-2">
         <div>
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId={svc.deptId} />
-            <span className="tnum text-[11px] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
+            <span className="tnum text-[0.6875rem] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
           </div>
         </div>
         <HelpButton
@@ -136,14 +136,14 @@ export default function Step5Ration({ jid, order }: { jid: string; order: number
       <section className="rounded-2xl border border-line bg-card p-4 shadow-card">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t.t("usingDoc")}</p>
-            <p className="mt-0.5 truncate text-[14px] font-extrabold tracking-tight">
+            <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.t("usingDoc")}</p>
+            <p className="mt-0.5 truncate text-[0.875rem] font-extrabold tracking-tight">
               📄 {t.tx(doc.type)} · {t.t("issued")} <span className="tnum">{t.tx(docDate)}</span>
             </p>
           </div>
           <button
             onClick={() => setPickerOpen(true)}
-            className="shrink-0 rounded-full border border-indigo/40 bg-indigo/5 px-3 py-1.5 text-[12px] font-black text-indigo transition-colors hover:bg-indigo/10"
+            className="shrink-0 rounded-full border border-indigo/40 bg-indigo/5 px-3 py-1.5 text-[0.75rem] font-black text-indigo transition-colors hover:bg-indigo/10"
           >
             {t.t("change")}
           </button>
@@ -183,18 +183,18 @@ export default function Step5Ration({ jid, order }: { jid: string; order: number
       </Sheet>
 
       <section className="mt-3 rounded-xl border border-line bg-paper px-4 py-3">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t.tx({ en: "Delivery address", hi: "पता" })}</p>
-        <p className="mt-0.5 text-[15px] font-bold">Ward 12, Satna, Madhya Pradesh 485001 ✓</p>
+        <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.tx({ en: "Delivery address", hi: "पता" })}</p>
+        <p className="mt-0.5 text-[0.9375rem] font-bold">Ward 12, Satna, Madhya Pradesh 485001 ✓</p>
       </section>
 
       <section className="mt-3 rounded-2xl border border-line bg-card p-4 shadow-card">
-        <p className="text-center text-[13px] font-extrabold">{t.tx({ en: "Family of 3 → 4", hi: "3 का परिवार → 4" })}</p>
+        <p className="text-center text-[0.8125rem] font-extrabold">{t.tx({ en: "Family of 3 → 4", hi: "3 का परिवार → 4" })}</p>
         <p aria-hidden className="mt-2 text-center text-2xl tracking-wide">
           👨👩🧓 ➕👶
         </p>
       </section>
 
-      <p className="tnum mt-3 px-1 text-center text-[12px] font-bold text-muted">🗓️ {t.tfmt("slaDays", { d: 7 })}</p>
+      <p className="tnum mt-3 px-1 text-center text-[0.75rem] font-bold text-muted">🗓️ {t.tfmt("slaDays", { d: 7 })}</p>
 
       <WhatNext jid={jid} order={order} />
 

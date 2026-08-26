@@ -53,7 +53,7 @@ export default function HelpPage() {
 
   return (
     <div className="px-4 pt-5 pb-8">
-      <h1 className="text-[24px] font-extrabold leading-tight tracking-tight">{t.t("helpTitle")}</h1>
+      <h1 className="text-[1.5rem] font-extrabold leading-tight tracking-tight">{t.t("helpTitle")}</h1>
 
       <ul className="mt-4 space-y-2">
         {FAQS.map((f, i) => {
@@ -65,7 +65,7 @@ export default function HelpPage() {
                 aria-expanded={open}
                 className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left"
               >
-                <span className="text-[13.5px] font-extrabold tracking-tight">{t.tx(f.q)}</span>
+                <span className="text-[0.84375rem] font-extrabold tracking-tight">{t.tx(f.q)}</span>
                 <span
                   aria-hidden
                   className={`shrink-0 text-muted transition-transform duration-150 ${open ? "rotate-180" : ""}`}
@@ -74,7 +74,7 @@ export default function HelpPage() {
                 </span>
               </button>
               {open && (
-                <p className="border-t border-line bg-paper px-4 py-3 text-[13px] leading-relaxed text-muted">
+                <p className="border-t border-line bg-paper px-4 py-3 text-[0.8125rem] leading-relaxed text-muted">
                   {t.tx(f.a)}
                 </p>
               )}
@@ -84,7 +84,7 @@ export default function HelpPage() {
       </ul>
 
       <div className="mt-6 rounded-2xl border border-line bg-card p-4 shadow-card">
-        <p className="flex items-start gap-2 text-[12px] font-semibold leading-relaxed text-muted">
+        <p className="flex items-start gap-2 text-[0.75rem] font-semibold leading-relaxed text-muted">
           <span aria-hidden>☎️</span> {t.t("helpline")}
         </p>
       </div>
@@ -94,12 +94,12 @@ export default function HelpPage() {
         <div className="mt-3 space-y-2">
           <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-paper px-3 py-2.5">
             <div className="min-w-0">
-              <p className="truncate text-[12.5px] font-bold">
+              <p className="truncate text-[0.78125rem] font-bold">
                 👩 {activeProfile === "demo" ? citizenName : "Priya Sharma"} ·{" "}
                 <span className="font-semibold text-muted">{t.tx({ en: "pre-filled demo", hi: "भरी हुई डेमो" })}</span>
               </p>
               {activeProfile === "demo" && (
-                <span className="mt-1 inline-block rounded-full bg-leaf/10 px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wider text-leaf">
+                <span className="mt-1 inline-block rounded-full bg-leaf/10 px-2 py-0.5 text-[0.59375rem] font-extrabold uppercase tracking-wider text-leaf">
                   ✓ {t.tx({ en: "Active", hi: "सक्रिय" })}
                 </span>
               )}
@@ -122,12 +122,12 @@ export default function HelpPage() {
           {freshMeta ? (
             <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-paper px-3 py-2.5">
               <div className="min-w-0">
-                <p className="truncate text-[12.5px] font-bold">
+                <p className="truncate text-[0.78125rem] font-bold">
                   🌱 {freshMeta.name} ·{" "}
                   <span className="font-semibold text-muted">{t.tx({ en: "your account", hi: "आपका खाता" })}</span>
                 </p>
                 {activeProfile === "fresh" && (
-                  <span className="mt-1 inline-block rounded-full bg-leaf/10 px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wider text-leaf">
+                  <span className="mt-1 inline-block rounded-full bg-leaf/10 px-2 py-0.5 text-[0.59375rem] font-extrabold uppercase tracking-wider text-leaf">
                     ✓ {t.tx({ en: "Active", hi: "सक्रिय" })}
                   </span>
                 )}
@@ -148,7 +148,7 @@ export default function HelpPage() {
               </button>
             </div>
           ) : (
-            <p className="rounded-xl border border-dashed border-line px-3 py-2.5 text-[12px] font-semibold leading-relaxed text-muted">
+            <p className="rounded-xl border border-dashed border-line px-3 py-2.5 text-[0.75rem] font-semibold leading-relaxed text-muted">
               {t.tx({
                 en: "No fresh account yet — create one from the sign-in screen.",
                 hi: "अभी कोई नया खाता नहीं — साइन-इन स्क्रीन से बनाएँ।",

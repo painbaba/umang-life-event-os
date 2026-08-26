@@ -14,7 +14,7 @@ export default function SavedChip() {
   return (
     <span
       data-testid="saved-chip"
-      className="inline-flex min-w-0 shrink-0 items-center gap-1 rounded-full bg-leaf/10 px-2 py-0.5 text-[10px] font-bold text-leaf"
+      className="inline-flex min-w-0 shrink-0 items-center gap-1 rounded-full bg-leaf/10 px-2 py-0.5 text-[0.625rem] font-bold text-leaf"
     >
       <span aria-hidden>●</span>
       <span className="break-words">

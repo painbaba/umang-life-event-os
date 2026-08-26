@@ -25,7 +25,7 @@ export default function JobLossComplete() {
             })}
       >
         <p className="eyebrow text-leaf">✅ {t.tx({ en: "JOURNEY COMPLETE", hi: "यात्रा पूरी" })}</p>
-        <h1 className="mt-2 text-[24px] font-extrabold leading-tight tracking-tight">
+        <h1 className="mt-2 text-[1.5rem] font-extrabold leading-tight tracking-tight">
           {t.tx({
             en: "Your records updated across 3 departments",
             hi: "आपके रिकॉर्ड 3 विभागों में अपडेट",
@@ -63,7 +63,7 @@ export default function JobLossComplete() {
           <ul className="mt-2 space-y-2">
             <li className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 shadow-card">
               <div className="min-w-0">
-                <p className="truncate text-[13.5px] font-extrabold">{t.tx({ en: "EPFO", hi: "ईपीएफओ" })}</p>
+                <p className="truncate text-[0.84375rem] font-extrabold">{t.tx({ en: "EPFO", hi: "ईपीएफओ" })}</p>
                 <p className="tnum mt-0.5 truncate text-xs font-semibold text-muted">
                   {t.tx({ en: "₹4,68,250 settled", hi: "₹4,68,250 निपटान" })}
                 </p>
@@ -72,7 +72,7 @@ export default function JobLossComplete() {
             </li>
             <li className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 shadow-card">
               <div className="min-w-0">
-                <p className="truncate text-[13.5px] font-extrabold">{t.tx({ en: "e-Shram", hi: "ई-श्रम" })}</p>
+                <p className="truncate text-[0.84375rem] font-extrabold">{t.tx({ en: "e-Shram", hi: "ई-श्रम" })}</p>
                 <p className="mt-0.5 truncate text-xs font-semibold text-muted">
                   {t.tx({ en: course ? `Course enrolled: ${course}` : "Course enrolled", hi: course ? `कोर्स नामांकित: ${course}` : "कोर्स नामांकित" })}
                 </p>
@@ -81,7 +81,7 @@ export default function JobLossComplete() {
             </li>
             <li className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 shadow-card">
               <div className="min-w-0">
-                <p className="truncate text-[13.5px] font-extrabold">{t.tx({ en: "MP F&SC", hi: "मप्र खाद्य एवं आपूर्ति" })}</p>
+                <p className="truncate text-[0.84375rem] font-extrabold">{t.tx({ en: "MP F&SC", hi: "मप्र खाद्य एवं आपूर्ति" })}</p>
                 <p className="mt-0.5 truncate text-xs font-semibold text-muted">
                   {t.tx({ en: "Income update pending", hi: "आय अपडेट लंबित" })}
                 </p>
@@ -96,12 +96,12 @@ export default function JobLossComplete() {
         </div>
         <Link
           href="/journey/new-parent"
-          className="mt-2 block w-full rounded-2xl bg-ink px-5 py-3.5 text-center text-[15px] font-extrabold text-white shadow-card"
+          className="mt-2 block w-full rounded-2xl bg-ink px-5 py-3.5 text-center text-[0.9375rem] font-extrabold text-white shadow-card"
         >
           {t.t("startHeroAgain")}
         </Link>
         <div className="mt-5 text-center">
-          <Link href="/" className="text-[13px] font-bold text-muted underline underline-offset-4 hover:text-ink">
+          <Link href="/" className="text-[0.8125rem] font-bold text-muted underline underline-offset-4 hover:text-ink">
             ← {t.t("backHome")}
           </Link>
         </div>
@@ -116,7 +116,7 @@ export default function JobLossComplete() {
             });
             router.push("/journey/job-loss");
           }}
-          className="mt-2 w-full rounded-2xl border border-line px-5 py-3 text-[13.5px] font-bold text-muted transition-colors hover:bg-paper"
+          className="mt-2 w-full rounded-2xl border border-line px-5 py-3 text-[0.84375rem] font-bold text-muted transition-colors hover:bg-paper"
         >
           ＋ {t.tx({ en: "Start a new run", hi: "नई रन शुरू करें" })}
         </button>

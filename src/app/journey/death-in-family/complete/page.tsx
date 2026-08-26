@@ -24,7 +24,7 @@ export default function DeathInFamilyComplete() {
             })}
       >
         <p className="eyebrow text-muted">{t.tx({ en: "JOURNEY COMPLETE", hi: "यात्रा पूरी" })}</p>
-        <h1 className="mt-2 text-[24px] font-extrabold leading-tight tracking-tight">
+        <h1 className="mt-2 text-[1.5rem] font-extrabold leading-tight tracking-tight">
           {t.tx({
             en: "The paperwork is handled.",
             hi: "कागज़ी कार्य पूरा हुआ।",
@@ -62,7 +62,7 @@ export default function DeathInFamilyComplete() {
           <ul className="mt-2 space-y-2">
             <li className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 shadow-card">
               <div className="min-w-0">
-                <p className="truncate text-[13.5px] font-extrabold">
+                <p className="truncate text-[0.84375rem] font-extrabold">
                   {t.tx({ en: "Registrar Satna", hi: "पंजीयक सतना" })}
                 </p>
                 <p className="tnum mt-0.5 truncate text-xs font-semibold text-muted">
@@ -73,7 +73,7 @@ export default function DeathInFamilyComplete() {
             </li>
             <li className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 shadow-card">
               <div className="min-w-0">
-                <p className="truncate text-[13.5px] font-extrabold">{t.tx({ en: "MP F&CS", hi: "मप्र खाद्य एवं आपूर्ति" })}</p>
+                <p className="truncate text-[0.84375rem] font-extrabold">{t.tx({ en: "MP F&CS", hi: "मप्र खाद्य एवं आपूर्ति" })}</p>
                 <p className="tnum mt-0.5 truncate text-xs font-semibold text-muted">
                   {t.tx({ en: "Family record updated · RCUPD/2026/MP/**42", hi: "परिवार रिकॉर्ड अपडेट · RCUPD/2026/MP/**42" })}
                 </p>
@@ -82,7 +82,7 @@ export default function DeathInFamilyComplete() {
             </li>
             <li className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 shadow-card">
               <div className="min-w-0">
-                <p className="truncate text-[13.5px] font-extrabold">{t.tx({ en: "EPFO", hi: "ईपीएफओ" })}</p>
+                <p className="truncate text-[0.84375rem] font-extrabold">{t.tx({ en: "EPFO", hi: "ईपीएफओ" })}</p>
                 <p className="tnum mt-0.5 truncate text-xs font-semibold text-muted">
                   {t.tx({ en: "Pension claim pending · EPF/F20/2026/**95", hi: "पेंशन दावा लंबित · EPF/F20/2026/**95" })}
                 </p>
@@ -97,7 +97,7 @@ export default function DeathInFamilyComplete() {
         </div>
         <Link
           href="/"
-          className="mt-2 block w-full rounded-2xl bg-ink px-5 py-3.5 text-center text-[15px] font-extrabold text-white shadow-card"
+          className="mt-2 block w-full rounded-2xl bg-ink px-5 py-3.5 text-center text-[0.9375rem] font-extrabold text-white shadow-card"
         >
           {t.t("backHome")}
         </Link>
@@ -118,7 +118,7 @@ export default function DeathInFamilyComplete() {
             });
             router.push("/journey/death-in-family");
           }}
-          className="mt-2 w-full rounded-2xl border border-line px-5 py-3 text-[13.5px] font-bold text-muted transition-colors hover:bg-paper"
+          className="mt-2 w-full rounded-2xl border border-line px-5 py-3 text-[0.84375rem] font-bold text-muted transition-colors hover:bg-paper"
         >
           ＋ {t.tx({ en: "Start a new run", hi: "नई रन शुरू करें" })}
         </button>

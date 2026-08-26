@@ -24,7 +24,7 @@ export default function Toasts() {
             exit={{ opacity: 0, transition: { duration: 0.12, ease: "easeOut" } }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             onClick={() => dismissToast(toast.id)}
-            className="pointer-events-auto mx-auto mb-2 flex max-w-[92%] items-start gap-2 rounded-xl bg-ink px-3.5 py-2.5 text-left text-[13px] font-medium text-white shadow-pop transition-colors hover:bg-ink/90"
+            className="pointer-events-auto mx-auto mb-2 flex max-w-[92%] items-start gap-2 rounded-xl bg-ink px-3.5 py-2.5 text-left text-[0.8125rem] font-medium text-white shadow-pop transition-colors hover:bg-ink/90"
           >
             <span aria-hidden className="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-marigold" />
             {tx(toast.text, lang)}

@@ -60,11 +60,11 @@ export default function Step1Pension({ jid, order }: { jid: string; order: numbe
           <p className="tnum mt-1 text-xs font-bold text-muted">{t.t("refId")}: EPF/10D/2026/**58</p>
           <button
             onClick={() => router.push(`/journey/${jid}/step/2`)}
-            className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+            className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
           >
             {t.t("continueLabel")}
           </button>
-          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+          <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
             {nextSvc
               ? t.tx({
                   en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -106,10 +106,10 @@ export default function Step1Pension({ jid, order }: { jid: string; order: numbe
 
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId={svc.deptId} />
-            <span className="tnum text-[11px] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
+            <span className="tnum text-[0.6875rem] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
           </div>
         </div>
         <HelpButton
@@ -150,31 +150,31 @@ export default function Step1Pension({ jid, order }: { jid: string; order: numbe
           <>
             <div className="min-w-0 rounded-xl border border-line bg-paper px-3.5 py-3">
               <p className="eyebrow text-muted">UAN</p>
-              <p className="tnum mt-0.5 text-[14px] font-bold">XXXX-XXXX-72</p>
+              <p className="tnum mt-0.5 text-[0.875rem] font-bold">XXXX-XXXX-72</p>
             </div>
             <div className="min-w-0 rounded-xl border border-line bg-paper px-3.5 py-3">
               <p className="eyebrow text-muted">{t.tx({ en: "Member", hi: "सदस्य" })}</p>
-              <p className="mt-0.5 break-words text-[12.5px] font-bold leading-snug">
+              <p className="mt-0.5 break-words text-[0.78125rem] font-bold leading-snug">
                 {citizenName} · <span className="tnum">DOB 1966-04-12 · Age 60 ✓</span>
               </p>
             </div>
           </>
         )}
       </div>
-      {manual && <p className="mt-2 text-[11px] font-semibold text-indigo">✍️ {t.t("manualHint")}</p>}
+      {manual && <p className="mt-2 text-[0.6875rem] font-semibold text-indigo">✍️ {t.t("manualHint")}</p>}
       {!manual && <PrefillNote />}
 
       {!manual && (
         <section className="rounded-xl border border-line bg-paper px-4 py-3">
           <p className="eyebrow text-muted">{t.tx({ en: "Service history", hi: "सेवा इतिहास" })}</p>
-          <ul className="tnum mt-1.5 space-y-1.5 text-[13px] font-semibold">
+          <ul className="tnum mt-1.5 space-y-1.5 text-[0.8125rem] font-semibold">
             <li className="flex items-center justify-between gap-3">
               <span>1990–2004</span>
-              <span className="text-[12px] font-bold text-leaf">✓ {t.tx({ en: "Contributor", hi: "योगदानकर्ता" })}</span>
+              <span className="text-[0.75rem] font-bold text-leaf">✓ {t.tx({ en: "Contributor", hi: "योगदानकर्ता" })}</span>
             </li>
             <li className="flex items-center justify-between gap-3">
               <span>2004–2026</span>
-              <span className="text-[12px] font-bold text-leaf">✓ {t.tx({ en: "Contributor", hi: "योगदानकर्ता" })}</span>
+              <span className="text-[0.75rem] font-bold text-leaf">✓ {t.tx({ en: "Contributor", hi: "योगदानकर्ता" })}</span>
             </li>
           </ul>
         </section>
@@ -182,7 +182,7 @@ export default function Step1Pension({ jid, order }: { jid: string; order: numbe
 
       <div className="ticket-edge mt-5 rounded-2xl border border-line bg-card p-4 shadow-card stamp-seal">
         <p className="eyebrow text-marigold">{t.tx({ en: "Monthly pension", hi: "मासिक पेंशन" })}</p>
-        <p className="tnum mt-1 text-[30px] font-black leading-none tracking-tight">
+        <p className="tnum mt-1 text-[1.875rem] font-black leading-none tracking-tight">
           ₹9,410 <span className="text-sm font-bold text-muted">/ {t.tx({ en: "month", hi: "माह" })}</span>{" "}
           <span className="text-xs font-bold text-muted">{t.t("mockNote")}</span>
         </p>
@@ -190,7 +190,7 @@ export default function Step1Pension({ jid, order }: { jid: string; order: numbe
 
       <div className="mt-3 rounded-xl border border-line bg-card px-4 py-3 shadow-card">
         <p className="eyebrow text-muted">{t.t("bankTile")}</p>
-        <p className="tnum mt-0.5 text-[13.5px] font-extrabold">→ A/c ****4321 · SBIN0004747</p>
+        <p className="tnum mt-0.5 text-[0.84375rem] font-extrabold">→ A/c ****4321 · SBIN0004747</p>
       </div>
 
       <div
@@ -212,13 +212,13 @@ export default function Step1Pension({ jid, order }: { jid: string; order: numbe
         >
           <span
             aria-hidden
-            className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 text-[13px] font-black ${
+            className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 text-[0.8125rem] font-black ${
               declared ? "border-indigo bg-indigo text-white" : "border-line bg-card text-transparent"
             }`}
           >
             ✓
           </span>
-          <span className="text-[13.5px] font-semibold leading-relaxed">{t.t("declaration")}</span>
+          <span className="text-[0.84375rem] font-semibold leading-relaxed">{t.t("declaration")}</span>
         </button>
         {declErr && !declared && (
           <p role="alert" className="mt-2 pl-9 text-xs font-bold text-berry">

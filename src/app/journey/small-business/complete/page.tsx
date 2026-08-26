@@ -24,7 +24,7 @@ export default function SmallBusinessComplete() {
             })}
       >
         <p className="eyebrow text-leaf">✅ {t.tx({ en: "JOURNEY COMPLETE", hi: "यात्रा पूरी" })}</p>
-        <h1 className="mt-2 text-[24px] font-extrabold leading-tight tracking-tight">
+        <h1 className="mt-2 text-[1.5rem] font-extrabold leading-tight tracking-tight">
           {t.tx({ en: "Your business is on the books", hi: "आपका कारोबार अब दर्ज है" })}
         </h1>
 
@@ -51,7 +51,7 @@ export default function SmallBusinessComplete() {
           <ul className="mt-2 space-y-2">
             <li className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 shadow-card">
               <div className="min-w-0">
-                <p className="truncate text-[13.5px] font-extrabold">
+                <p className="truncate text-[0.84375rem] font-extrabold">
                   {t.tx({ en: "SVANidhi loan · MoHUA", hi: "स्वनिधि ऋण · एमओएचयूए" })}
                 </p>
                 <p className="mt-0.5 truncate text-xs font-semibold text-muted">
@@ -63,7 +63,7 @@ export default function SmallBusinessComplete() {
             </li>
             <li className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 shadow-card">
               <div className="min-w-0">
-                <p className="truncate text-[13.5px] font-extrabold">
+                <p className="truncate text-[0.84375rem] font-extrabold">
                   {t.tx({ en: "Udyam registration · MSME", hi: "उद्यम पंजीकरण · एमएसएमई" })}
                 </p>
                 <p className="mt-0.5 truncate text-xs font-semibold text-muted">
@@ -81,12 +81,12 @@ export default function SmallBusinessComplete() {
         </div>
         <Link
           href="/journey/farmer-support"
-          className="mt-2 block w-full rounded-2xl bg-ink px-5 py-3.5 text-center text-[15px] font-extrabold text-white shadow-card"
+          className="mt-2 block w-full rounded-2xl bg-ink px-5 py-3.5 text-center text-[0.9375rem] font-extrabold text-white shadow-card"
         >
           {t.tx({ en: "Start ‘Farmer support’", hi: "‘किसान सहायता’ शुरू करें" })}
         </Link>
         <div className="mt-5 text-center">
-          <Link href="/" className="text-[13px] font-bold text-muted underline underline-offset-4 hover:text-ink">
+          <Link href="/" className="text-[0.8125rem] font-bold text-muted underline underline-offset-4 hover:text-ink">
             ← {t.t("backHome")}
           </Link>
         </div>
@@ -101,7 +101,7 @@ export default function SmallBusinessComplete() {
             });
             router.push("/journey/small-business");
           }}
-          className="mt-2 w-full rounded-2xl border border-line px-5 py-3 text-[13.5px] font-bold text-muted transition-colors hover:bg-paper"
+          className="mt-2 w-full rounded-2xl border border-line px-5 py-3 text-[0.84375rem] font-bold text-muted transition-colors hover:bg-paper"
         >
           ＋ {t.tx({ en: "Start a new run", hi: "नई रन शुरू करें" })}
         </button>

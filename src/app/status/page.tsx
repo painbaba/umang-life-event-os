@@ -44,7 +44,7 @@ export default function StatusPage() {
 
   return (
     <div className="px-4 pt-5 pb-8">
-      <h1 className="text-[24px] font-extrabold leading-tight tracking-tight">{t.t("statusTitle")}</h1>
+      <h1 className="text-[1.5rem] font-extrabold leading-tight tracking-tight">{t.t("statusTitle")}</h1>
 
       <div
         role="group"
@@ -56,7 +56,7 @@ export default function StatusPage() {
             key={f.id}
             aria-pressed={filter === f.id}
             onClick={() => setFilter(f.id)}
-            className={`rounded-xl px-3 py-2 text-[13px] font-bold transition-colors ${
+            className={`rounded-xl px-3 py-2 text-[0.8125rem] font-bold transition-colors ${
               filter === f.id ? "bg-ink text-white" : "text-muted hover:bg-paper"
             }`}
           >
@@ -84,14 +84,14 @@ export default function StatusPage() {
                 <article className="rounded-2xl border border-line bg-card p-4 shadow-card">
                   <span className="sr-only">{t.tx(KIND_LABEL[e.kind])}</span>
                   <div className="flex items-start justify-between gap-3">
-                    <p className="min-w-0 text-[13.5px] font-semibold leading-snug">{t.tx(e.title)}</p>
+                    <p className="min-w-0 text-[0.84375rem] font-semibold leading-snug">{t.tx(e.title)}</p>
                     {chip && j && (
-                      <span className="shrink-0 whitespace-nowrap rounded-full border border-line bg-paper px-2 py-0.5 text-[10px] font-bold text-muted">
+                      <span className="shrink-0 whitespace-nowrap rounded-full border border-line bg-paper px-2 py-0.5 text-[0.625rem] font-bold text-muted">
                         {chip.icon} {lang === "hi" ? chip.hi : chip.en}
                       </span>
                     )}
                   </div>
-                  <p className="tnum mt-1.5 text-[11px] font-medium text-muted">
+                  <p className="tnum mt-1.5 text-[0.6875rem] font-medium text-muted">
                     {new Date(e.at).toLocaleString(lang === "hi" ? "hi-IN" : "en-IN", {
                       day: "numeric",
                       month: "short",
@@ -100,7 +100,7 @@ export default function StatusPage() {
                     })}
                   </p>
                   {typeof e.reminderDays === "number" && (
-                    <span className="tnum mt-2 inline-block rounded-full border border-amber/30 bg-amber/10 px-2.5 py-0.5 text-[10px] font-bold text-amber">
+                    <span className="tnum mt-2 inline-block rounded-full border border-amber/30 bg-amber/10 px-2.5 py-0.5 text-[0.625rem] font-bold text-amber">
                       📅 {t.t("reminderChip")}
                     </span>
                   )}

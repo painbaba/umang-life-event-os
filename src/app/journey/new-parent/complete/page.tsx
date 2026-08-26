@@ -43,7 +43,7 @@ export default function CompletePage() {
     <div className="px-4 pt-6 pb-10">
       <header className="text-center">
         <p className="eyebrow text-marigold">🎉 {t.tx({ en: "Journey complete", hi: "यात्रा पूरी" })}</p>
-        <h1 className="mt-1.5 text-balance text-[22px] font-extrabold leading-tight tracking-tight">{t.t("completeLedger")}</h1>
+        <h1 className="mt-1.5 text-balance text-[1.375rem] font-extrabold leading-tight tracking-tight">{t.t("completeLedger")}</h1>
       </header>
 
       <div className="mt-6 flex items-center px-2">
@@ -57,7 +57,7 @@ export default function CompletePage() {
                 transition={{ duration: 0.18, ease: "easeOut", delay: reduceMotion ? 0 : i * 0.05 }}
                 role="img"
                 aria-label={last ? "Step 5 pending" : `Step ${i + 1} done`}
-                className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-[13px] font-black ${
+                className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-[0.8125rem] font-black ${
                   last
                     ? "border border-amber/40 bg-amber/10 text-amber"
                     : "bg-leaf text-white"
@@ -79,19 +79,19 @@ export default function CompletePage() {
       </div>
 
       <section className="mt-6 rounded-2xl border border-line bg-card p-4 shadow-card">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t.t("whatChanged")}</p>
+        <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.t("whatChanged")}</p>
         <ul className="mt-2 divide-y divide-line">
           {ROWS.map((r) => (
             <li key={r.dept.en} className="flex items-center justify-between gap-3 py-3">
               <div>
-                <p className="text-[13.5px] font-extrabold tracking-tight">{t.tx(r.dept)}</p>
-                <p className="mt-0.5 text-[12.5px] font-semibold text-muted">
+                <p className="text-[0.84375rem] font-extrabold tracking-tight">{t.tx(r.dept)}</p>
+                <p className="mt-0.5 text-[0.78125rem] font-semibold text-muted">
                   {t.tx(r.what)}
                 </p>
               </div>
               <span
                 aria-hidden
-                className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-black ${
+                className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[0.8125rem] font-black ${
                   r.ok ? "bg-leaf/10 text-leaf" : "bg-amber/10 text-amber"
                 }`}
               >
@@ -106,13 +106,13 @@ export default function CompletePage() {
         <AckLink jid="new-parent" />
         <button
           onClick={() => router.push("/journey/job-loss")}
-          className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+          className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
         >
           {t.t("startOtherJourney")} →
         </button>
         <button
           onClick={() => router.push("/")}
-          className="block w-full py-1 text-center text-[12.5px] font-bold text-muted underline-offset-2 transition-colors hover:text-ink hover:underline"
+          className="block w-full py-1 text-center text-[0.78125rem] font-bold text-muted underline-offset-2 transition-colors hover:text-ink hover:underline"
         >
           ← {t.t("backHome")}
         </button>
@@ -127,7 +127,7 @@ export default function CompletePage() {
             });
             router.push("/journey/new-parent");
           }}
-          className="w-full rounded-2xl border border-line px-5 py-3 text-[13.5px] font-bold text-muted transition-colors hover:bg-paper"
+          className="w-full rounded-2xl border border-line px-5 py-3 text-[0.84375rem] font-bold text-muted transition-colors hover:bg-paper"
         >
           ＋ {t.tx({ en: "Start a new run", hi: "नई रन शुरू करें" })}
         </button>

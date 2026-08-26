@@ -30,7 +30,7 @@ export function WhatNext({ jid, order }: { jid: string; order: number }) {
       className="mb-4 rounded-xl border border-dashed border-line bg-paper px-4 py-3"
     >
       <p className="eyebrow break-words text-muted">{heading}</p>
-      <ol className="mt-2 space-y-1.5 text-[12.5px] font-semibold leading-relaxed text-ink">
+      <ol className="mt-2 space-y-1.5 text-[0.78125rem] font-semibold leading-relaxed text-ink">
         <li className="flex min-w-0 gap-2">
           <span aria-hidden className="shrink-0 text-indigo">
             1
@@ -96,11 +96,11 @@ export function UpNext({ jid, order }: { jid: string; order: number }) {
   return (
     <div className="mt-4 min-w-0 rounded-xl border border-indigo/30 bg-indigo/5 px-4 py-3">
       <p className="eyebrow text-indigo">{t.tx({ en: "Up next", hi: "आगे यह करना है" })}</p>
-      <p className="mt-1 break-words text-[13px] font-bold text-ink">
+      <p className="mt-1 break-words text-[0.8125rem] font-bold text-ink">
         {t.tx(svc.name)}{" "}
         <span className="tnum font-semibold text-muted">· {t.tfmt("estMin", { min: svc.estMin })}</span>
       </p>
-      <p className="mt-0.5 break-words text-[11.5px] font-semibold text-muted">
+      <p className="mt-0.5 break-words text-[0.71875rem] font-semibold text-muted">
         {t.tx({
           en: `Tap Continue above. ${dept.short.en} opens next and your details carry over, so you do not type anything twice.`,
           hi: `ऊपर आगे बढ़ें दबाएँ। अगला ${dept.short.hi} खुलेगा और आपकी जानकारी साथ चली जाएगी, इसलिए कुछ भी दोबारा नहीं लिखना पड़ेगा।`,

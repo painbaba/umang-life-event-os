@@ -31,7 +31,7 @@ export default function ConsentDrawer({
   return (
     <Sheet open onClose={onAllowed} label="DigiLocker consent">
       <h2 className="text-lg font-extrabold tracking-tight">{t.t("consentTitle")}</h2>
-      <p className="mt-1 text-[13px] leading-relaxed text-muted">{t.t("consentBody")}</p>
+      <p className="mt-1 text-[0.8125rem] leading-relaxed text-muted">{t.t("consentBody")}</p>
 
       <ul className="mt-4 space-y-2">
         {needed.map((id) => {
@@ -54,7 +54,7 @@ export default function ConsentDrawer({
         })}
       </ul>
 
-      <p className="mt-3 text-[11px] font-semibold leading-relaxed text-muted">
+      <p className="mt-3 text-[0.6875rem] font-semibold leading-relaxed text-muted">
         🎯 {t.t("consentPurpose")} · ⏳ {t.t("consentExpiry")} · {lang === "en" ? "Shared per-service · revoke anytime in Documents." : "प्रति-सेवा साझा · दस्तावेज़ों में कभी भी रद्द करें।"}
       </p>
 
@@ -69,7 +69,7 @@ export default function ConsentDrawer({
           });
           onAllowed();
         }}
-        className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card transition-colors hover:bg-ink/90"
+        className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card transition-colors hover:bg-ink/90"
       >
         {t.t("allowContinue")}
       </button>

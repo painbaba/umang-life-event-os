@@ -376,7 +376,7 @@ export default function SnapClassify({
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-bold leading-snug text-ink">{tx(OPEN_LABEL)}</span>
-          <span className="mt-0.5 block text-[11px] leading-snug text-muted">{tx(PRIVACY)}</span>
+          <span className="mt-0.5 block text-[0.6875rem] leading-snug text-muted">{tx(PRIVACY)}</span>
         </span>
       </button>
 
@@ -432,13 +432,13 @@ export default function SnapClassify({
               📷 {tx(TAKE_PHOTO)}
             </button>
             <p className="mt-2 flex justify-center">
-              <span className="rounded-full border border-amber/60 bg-amber/10 px-2.5 py-1 text-[9px] font-black uppercase tracking-wide text-muted">
+              <span className="rounded-full border border-amber/60 bg-amber/10 px-2.5 py-1 text-[0.5625rem] font-black uppercase tracking-wide text-muted">
                 ✨ {tx(AI_BADGE)}
               </span>
             </p>
             <div className="my-4 flex items-center gap-3">
               <span aria-hidden className="h-px flex-1 bg-line" />
-              <span className="text-[10px] font-bold uppercase tracking-widest text-muted">
+              <span className="text-[0.625rem] font-bold uppercase tracking-widest text-muted">
                 {tx(OR_DEMO)}
               </span>
               <span aria-hidden className="h-px flex-1 bg-line" />
@@ -453,7 +453,7 @@ export default function SnapClassify({
                   className="flex flex-col items-center gap-1.5 rounded-xl border border-line bg-card p-2 transition-colors hover:border-indigo/40"
                 >
                   <img src={d.img} alt="" aria-hidden width={40} height={52} className="rounded-sm" />
-                  <span className="text-center text-[9px] font-bold leading-tight text-muted">
+                  <span className="text-center text-[0.5625rem] font-bold leading-tight text-muted">
                     {tx(d.label)}
                   </span>
                 </button>
@@ -489,7 +489,7 @@ export default function SnapClassify({
         <div data-testid="entity-review">
           <div className="flex items-start justify-between gap-3">
             <h2 className="text-base font-extrabold leading-snug text-ink">{tx(REVIEW_TITLE)}</h2>
-            <span className="shrink-0 rounded-full border border-amber/60 bg-amber/15 px-2.5 py-1 text-[9px] font-black uppercase tracking-wide text-ink">
+            <span className="shrink-0 rounded-full border border-amber/60 bg-amber/15 px-2.5 py-1 text-[0.5625rem] font-black uppercase tracking-wide text-ink">
               ✨ {tx(AI_BADGE)}
             </span>
           </div>
@@ -505,7 +505,7 @@ export default function SnapClassify({
                     confirmedRows ? "border-leaf bg-leaf/10" : "border-marigold bg-marigold/10"
                   }`}
                 >
-                  <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-muted">
+                  <span className="mb-1 block text-[0.6875rem] font-bold uppercase tracking-wider text-muted">
                     {confirmedRows ? "✓ " : ""}
                     {tx(FIELD_LABEL[k])}
                   </span>
@@ -516,7 +516,7 @@ export default function SnapClassify({
                     aria-label={tx(FIELD_LABEL[k])}
                     autoComplete="off"
                     dir={lang === "hi" ? "auto" : undefined}
-                    className="w-full bg-transparent text-[15px] font-semibold text-ink outline-none"
+                    className="w-full bg-transparent text-[0.9375rem] font-semibold text-ink outline-none"
                   />
                 </label>
               ))}

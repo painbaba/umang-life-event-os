@@ -112,7 +112,7 @@ export default function Home() {
         <span className="inline-flex items-center rounded-full border border-line bg-card px-3 py-1 text-xs font-bold text-ink shadow-card">
           {tx({ en: `${NAMASTE_PREFIX.en} ${citizenName}`, hi: `${NAMASTE_PREFIX.hi} ${citizenName}` })}
         </span>
-        <h1 className="mt-4 text-balance text-[27px] font-extrabold leading-tight tracking-tight text-ink">
+        <h1 className="mt-4 text-balance text-[1.6875rem] font-extrabold leading-tight tracking-tight text-ink">
           {t("homeHero")}
         </h1>
         <p className="mt-1.5 text-sm text-muted">{t("homeHeroSub")}</p>
@@ -186,7 +186,7 @@ export default function Home() {
                 }`}
               >
                 {sug && (
-                  <span className="absolute -top-2.5 right-3 z-10 max-w-[92%] truncate rounded-full bg-marigold px-2 py-0.5 text-[9px] font-black tracking-wide text-ink shadow-card">
+                  <span className="absolute -top-2.5 right-3 z-10 max-w-[92%] truncate rounded-full bg-marigold px-2 py-0.5 text-[0.5625rem] font-black tracking-wide text-ink shadow-card">
                     {tx(SUGGESTED_CHIP)} · {Math.round(sug.confidence * 100)}%
                     {sug.mock ? tx(MOCK_SUFFIX) : ""}
                   </span>
@@ -213,11 +213,11 @@ export default function Home() {
                         style={{ transform: `scaleX(${pct / 100})` }}
                       />
                     </span>
-                    <span className="tnum shrink-0 text-[10px] font-bold text-muted">
+                    <span className="tnum shrink-0 text-[0.625rem] font-bold text-muted">
                       {doneCount}/{j.steps.length}
                     </span>
                     <span
-                      className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-black tracking-widest ${chip.cls}`}
+                      className={`shrink-0 rounded-full px-2.5 py-1 text-[0.625rem] font-black tracking-widest ${chip.cls}`}
                     >
                       {chip.label}
                     </span>
@@ -240,8 +240,8 @@ export default function Home() {
             className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-dashed border-line px-3.5 py-2.5 transition-colors hover:border-indigo/40"
           >
             <span className="min-w-0">
-              <span className="block truncate text-[13px] font-bold text-indigo">↗ myscheme.gov.in</span>
-              <span className="mt-0.5 block truncate text-[11.5px] text-muted">{tx(MYSCHEME_COPY)}</span>
+              <span className="block truncate text-[0.8125rem] font-bold text-indigo">↗ myscheme.gov.in</span>
+              <span className="mt-0.5 block truncate text-[0.71875rem] text-muted">{tx(MYSCHEME_COPY)}</span>
             </span>
             <span aria-hidden className="shrink-0 text-sm font-black text-indigo">↗</span>
           </a>
@@ -274,7 +274,7 @@ export default function Home() {
               </span>
               <span className="mt-1 block truncate text-sm font-bold text-ink">{tx(tr.name)}</span>
               <span className="mt-0.5 block truncate text-xs text-muted">{tx(tr.sub)}</span>
-              <span className="absolute right-2 top-2 rounded-full bg-paper px-1.5 py-0.5 text-[9px] font-black tracking-widest text-muted">
+              <span className="absolute right-2 top-2 rounded-full bg-paper px-1.5 py-0.5 text-[0.5625rem] font-black tracking-widest text-muted">
                 {t("trendingInfo")}
               </span>
             </motion.button>

@@ -34,10 +34,10 @@ function Sidebar() {
   return (
     <aside className="hidden lg:flex lg:sticky lg:top-0 lg:h-dvh lg:w-60 lg:flex-col lg:border-r lg:border-line lg:bg-card">
       <Link href="/" className="flex items-center gap-2 px-5 py-5" aria-label={t.t("appName")}>
-        <span aria-hidden className="grid h-7 w-7 place-items-center rounded-lg bg-ink text-[13px] font-black text-marigold">
+        <span aria-hidden className="grid h-7 w-7 place-items-center rounded-lg bg-ink text-[0.8125rem] font-black text-marigold">
           LE
         </span>
-        <span className="text-[15px] font-extrabold tracking-tight">
+        <span className="text-[0.9375rem] font-extrabold tracking-tight">
           Life <span className="text-indigo">Event</span> OS
         </span>
       </Link>
@@ -73,7 +73,7 @@ function Sidebar() {
           <span className="min-w-0 flex-1 truncate text-xs font-bold text-ink">{citizenName}</span>
           <span
             aria-hidden
-            className={`rounded-full px-2 py-0.5 text-[10px] font-black tracking-wide ${
+            className={`rounded-full px-2 py-0.5 text-[0.625rem] font-black tracking-wide ${
               activeProfile === "demo" ? "bg-marigold/15 text-marigold" : "bg-leaf/15 text-leaf"
             }`}
           >
@@ -101,7 +101,7 @@ function Sidebar() {
         <button
           onClick={() => setA11yOpen(true)}
           aria-label={t.t("a11yTitle")}
-          aria-haspopup="dialog"
+          aria-haspopup="dialog" title={t.t("a11yTitle")}
           className="h-9 w-9 rounded-full border border-line bg-paper text-sm font-black transition-colors hover:bg-card"
         >
           Aa

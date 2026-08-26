@@ -83,11 +83,11 @@ const panelRef = useRevealScroll<HTMLDivElement>(open, "center");
         onClick={toggle}
         aria-expanded={open}
         data-testid="explain-btn"
-        className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1 text-[11px] font-bold text-muted transition-colors hover:bg-paper"
+        className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1 text-[0.6875rem] font-bold text-muted transition-colors hover:bg-paper"
       >
         <span aria-hidden>🛟</span>
         {t.tx(BTN)}
-        <span aria-hidden className="text-[8px] leading-none">{open ? "▲" : "▼"}</span>
+        <span aria-hidden className="text-[0.5rem] leading-none">{open ? "▲" : "▼"}</span>
       </button>
 
       {open && (
@@ -104,15 +104,15 @@ const panelRef = useRevealScroll<HTMLDivElement>(open, "center");
             </div>
           ) : (
             <>
-              <p className="text-[12.5px] font-semibold leading-relaxed">
+              <p className="text-[0.78125rem] font-semibold leading-relaxed">
                 {failed ? t.tx(fallbackText) : data?.explanation}
               </p>
               {!failed && (
                 <>
-                  <p className="mt-2 text-[11px] font-black uppercase tracking-wider text-muted">
+                  <p className="mt-2 text-[0.6875rem] font-black uppercase tracking-wider text-muted">
                     {t.tx(WHAT)}
                   </p>
-                  <ol className="mt-1 list-decimal space-y-0.5 pl-4 text-[12.5px] font-semibold text-muted">
+                  <ol className="mt-1 list-decimal space-y-0.5 pl-4 text-[0.78125rem] font-semibold text-muted">
                     {(data?.fixSteps ?? []).map((s, i) => (
                       <li key={i}>{s}</li>
                     ))}
@@ -124,7 +124,7 @@ const panelRef = useRevealScroll<HTMLDivElement>(open, "center");
           <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
             <span
               data-testid="explain-badge"
-              className="inline-block rounded-full border border-amber/30 bg-amber/10 px-2 py-0.5 text-[10px] font-bold text-amber"
+              className="inline-block rounded-full border border-amber/30 bg-amber/10 px-2 py-0.5 text-[0.625rem] font-bold text-amber"
             >
               🛟 {t.tx(BADGE)}
               {offline ? ` ${t.tx(OFFLINE)}` : ""}
@@ -133,7 +133,7 @@ const panelRef = useRevealScroll<HTMLDivElement>(open, "center");
           {!failed && data && (
             <p
               data-testid="explain-ruleref"
-              className="tnum mt-1 break-all text-[10px] font-medium text-muted"
+              className="tnum mt-1 break-all text-[0.625rem] font-medium text-muted"
             >
               Rule: {data.ruleRef}
             </p>

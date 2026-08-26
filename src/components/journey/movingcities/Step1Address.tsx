@@ -74,19 +74,19 @@ export default function Step1Address({ jid, order }: { jid: string; order: numbe
           >
             ✓
           </span>
-          <h2 className="mt-3 text-[17px] font-extrabold tracking-tight">{t.tx(L.requestSubmitted)}</h2>
-          <p className="tnum mt-2 inline-block rounded-lg bg-paper px-3 py-1.5 text-[13px] font-bold text-muted">
+          <h2 className="mt-3 text-[1.0625rem] font-extrabold tracking-tight">{t.tx(L.requestSubmitted)}</h2>
+          <p className="tnum mt-2 inline-block rounded-lg bg-paper px-3 py-1.5 text-[0.8125rem] font-bold text-muted">
             {t.t("refId")}: UIDAI/ADR/2026/**19
           </p>
-          <p className="mt-2 text-[12.5px] font-semibold text-muted">{t.tx(L.updateNote)}</p>
+          <p className="mt-2 text-[0.78125rem] font-semibold text-muted">{t.tx(L.updateNote)}</p>
         </motion.div>
         <button
           onClick={() => router.push(`/journey/${jid}/step/2`)}
-          className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+          className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
         >
           {t.t("continueLabel")} →
         </button>
-        <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+        <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
           {nextSvc
             ? t.tx({
                 en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -105,10 +105,10 @@ export default function Step1Address({ jid, order }: { jid: string; order: numbe
 
       <header className="mb-4 flex items-start justify-between gap-2">
         <div>
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId={svc.deptId} />
-            <span className="tnum text-[11px] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
+            <span className="tnum text-[0.6875rem] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
           </div>
         </div>
         <HelpButton
@@ -142,23 +142,23 @@ export default function Step1Address({ jid, order }: { jid: string; order: numbe
       {granted && !manual && <PrefillNote />}
 
       <div className="rounded-xl border border-line bg-paper px-4 py-3">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t.tx(L.oldAddress)}</p>
-        <p className="mt-0.5 text-[15px] font-bold">Ward 12, Satna, MP 485001</p>
+        <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.tx(L.oldAddress)}</p>
+        <p className="mt-0.5 text-[0.9375rem] font-bold">Ward 12, Satna, MP 485001</p>
       </div>
 
-      <p className="mt-4 mb-2 text-[11px] font-bold uppercase tracking-wider text-muted">{t.tx(L.newSection)}</p>
+      <p className="mt-4 mb-2 text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.tx(L.newSection)}</p>
       <div className="space-y-3">
         <PrefillField id="newCity" formKey={formKey} label={L.newCity} initial={snap?.city ?? (granted && !manual ? "Bhopal" : "")} />
-        {manual && <p className="-mt-2 text-[11px] font-semibold text-muted">{t.t("manualHint")}</p>}
+        {manual && <p className="-mt-2 text-[0.6875rem] font-semibold text-muted">{t.t("manualHint")}</p>}
         <PrefillField id="newLine1" formKey={formKey} label={L.newLine1} initial={snap?.address ?? (granted && !manual ? "HIG-24, Arera Colony" : "")} />
-        {manual && <p className="-mt-2 text-[11px] font-semibold text-muted">{t.t("manualHint")}</p>}
+        {manual && <p className="-mt-2 text-[0.6875rem] font-semibold text-muted">{t.t("manualHint")}</p>}
         <PrefillField id="newPincode" formKey={formKey} label={L.newPincode} initial={snap?.pin ?? (granted && !manual ? "462016" : "")} />
-        {manual && <p className="-mt-2 text-[11px] font-semibold text-muted">{t.t("manualHint")}</p>}
+        {manual && <p className="-mt-2 text-[0.6875rem] font-semibold text-muted">{t.t("manualHint")}</p>}
       </div>
 
       {granted && !manual && (
         <div className="mt-4">
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted">{t.t("usingDoc")}</p>
+          <p className="mb-2 text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.t("usingDoc")}</p>
           <div className="flex flex-wrap gap-2">
             <ReuseDocChip docLabel="Aadhaar XXXX XXXX 4321" />
             <ReuseDocChip docLabel={t.tx(L.addressProof)} />
@@ -167,8 +167,8 @@ export default function Step1Address({ jid, order }: { jid: string; order: numbe
       )}
 
       <div className="tnum mt-4 flex items-center justify-between gap-3 rounded-xl border border-line bg-paper px-4 py-3">
-        <span className="text-[13px] font-extrabold">💵 {t.tx(L.feeLabel)}</span>
-        <span className="text-[13px] font-bold text-muted">{t.tx(L.feeRow)}</span>
+        <span className="text-[0.8125rem] font-extrabold">💵 {t.tx(L.feeLabel)}</span>
+        <span className="text-[0.8125rem] font-bold text-muted">{t.tx(L.feeRow)}</span>
       </div>
 
       <WhatNext jid={jid} order={order} />

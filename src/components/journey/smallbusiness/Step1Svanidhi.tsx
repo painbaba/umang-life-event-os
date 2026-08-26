@@ -62,11 +62,11 @@ export default function Step1Svanidhi({ jid, order }: { jid: string; order: numb
           </p>
           <button
             onClick={() => router.push(`/journey/${jid}/step/2`)}
-            className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+            className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
           >
             {t.t("continueLabel")}
           </button>
-          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+          <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
             {nextSvc
               ? t.tx({
                   en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -91,12 +91,12 @@ export default function Step1Svanidhi({ jid, order }: { jid: string; order: numb
 
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">
             {t.tx(SERVICE_BY_ID["svanidhi-loan"].name)}
           </h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId="d_mohua" />
-            <span className="tnum text-[11px] font-bold text-muted">
+            <span className="tnum text-[0.6875rem] font-bold text-muted">
               {t.tfmt("estMin", { min: 5 })}
             </span>
           </div>
@@ -128,10 +128,10 @@ export default function Step1Svanidhi({ jid, order }: { jid: string; order: numb
       </div>
 
       <div className="mt-4 rounded-xl border border-line bg-paper px-4 py-3 shadow-card">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-muted">
+        <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">
           {t.tx({ en: "Vendor record (confirmed)", hi: "वेंडर रिकॉर्ड (पुष्ट)" })}
         </p>
-        <p className="tnum mt-0.5 text-[15px] font-bold">
+        <p className="tnum mt-0.5 text-[0.9375rem] font-bold">
           {t.tx({ en: "Street vendor · Ward 12, Satna", hi: "रेहड़ी-पत्री विक्रेता · वार्ड 12, सतना" })}
         </p>
       </div>
@@ -147,7 +147,7 @@ export default function Step1Svanidhi({ jid, order }: { jid: string; order: numb
                 role="radio"
                 aria-checked={active}
                 onClick={() => setTier(tr.id)}
-                className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[13.5px] font-bold shadow-card transition-colors ${
+                className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[0.84375rem] font-bold shadow-card transition-colors ${
                   active ? "border-indigo bg-indigo/5 text-indigo" : "border-line bg-card hover:border-indigo/40"
                 }`}
               >
@@ -166,7 +166,7 @@ export default function Step1Svanidhi({ jid, order }: { jid: string; order: numb
         </div>
       </fieldset>
 
-      <p className="tnum mt-3 flex items-center gap-1.5 text-[12px] font-semibold text-muted">
+      <p className="tnum mt-3 flex items-center gap-1.5 text-[0.75rem] font-semibold text-muted">
         <span aria-hidden>🏦</span>
         {t.tx({
           en: "Interest 7% · subsidy on timely repayment",

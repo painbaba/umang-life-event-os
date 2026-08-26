@@ -74,11 +74,11 @@ export default function Step1Epfo({ jid, order }: { jid: string; order: number }
           </p>
           <button
             onClick={() => router.push(`/journey/${jid}/step/2`)}
-            className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+            className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
           >
             {t.t("continueLabel")}
           </button>
-          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+          <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
             {nextSvc
               ? t.tx({
                   en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -120,12 +120,12 @@ export default function Step1Epfo({ jid, order }: { jid: string; order: number }
 
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">
             {t.tx(SERVICE_BY_ID["epfo-final-withdrawal"].name)}
           </h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId="d_epfo" />
-            <span className="tnum text-[11px] font-bold text-muted">
+            <span className="tnum text-[0.6875rem] font-bold text-muted">
               {t.tfmt("estMin", { min: 5 })}
             </span>
           </div>
@@ -168,15 +168,15 @@ export default function Step1Epfo({ jid, order }: { jid: string; order: number }
           <>
             <div className="min-w-0 rounded-xl border border-line bg-paper px-3.5 py-3">
               <p className="eyebrow text-muted">UAN</p>
-              <p className="tnum mt-0.5 text-[14px] font-bold">XXXX-XXXX-72</p>
+              <p className="tnum mt-0.5 text-[0.875rem] font-bold">XXXX-XXXX-72</p>
             </div>
             <div className="min-w-0 rounded-xl border border-line bg-paper px-3.5 py-3">
               <p className="eyebrow text-muted">{t.tx({ en: "Member", hi: "सदस्य" })}</p>
-              <p className="tnum mt-0.5 truncate text-[13px] font-bold">
+              <p className="tnum mt-0.5 truncate text-[0.8125rem] font-bold">
                 {citizenName} · MP/SATNA/**4412
               </p>
               {snap?.employer && (
-                <p className="mt-1 truncate text-[11px] font-semibold text-muted">
+                <p className="mt-1 truncate text-[0.6875rem] font-semibold text-muted">
                   {t.lang === "hi" ? `नियोक्ता: ${snap.employer}` : `Employer: ${snap.employer}`}
                 </p>
               )}
@@ -184,11 +184,11 @@ export default function Step1Epfo({ jid, order }: { jid: string; order: number }
           </>
         )}
       </div>
-      {manual && <p className="mt-2 text-[11px] font-semibold text-indigo">✍️ {t.t("manualHint")}</p>}
+      {manual && <p className="mt-2 text-[0.6875rem] font-semibold text-indigo">✍️ {t.t("manualHint")}</p>}
       {!manual && <PrefillNote />}
 
       {snap?.relieved && (
-        <p className="mt-4 flex items-start gap-1.5 rounded-lg bg-indigo/5 px-3 py-2 text-[12px] font-semibold text-indigo">
+        <p className="mt-4 flex items-start gap-1.5 rounded-lg bg-indigo/5 px-3 py-2 text-[0.75rem] font-semibold text-indigo">
           <span aria-hidden>📄</span>
           {t.lang === "hi" ? `नौकरी छूटी: ${snap.relieved}` : `Relieved: ${snap.relieved}`}
         </p>
@@ -205,7 +205,7 @@ export default function Step1Epfo({ jid, order }: { jid: string; order: number }
                 role="radio"
                 aria-checked={active}
                 onClick={() => setReason(r.id)}
-                className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[13.5px] font-bold shadow-card transition-colors ${
+                className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[0.84375rem] font-bold shadow-card transition-colors ${
                   active ? "border-indigo bg-indigo/5 text-indigo" : "border-line bg-card hover:border-indigo/40"
                 }`}
               >
@@ -226,10 +226,10 @@ export default function Step1Epfo({ jid, order }: { jid: string; order: number }
 
       <div className="ticket-edge mt-5 rounded-2xl border border-line bg-card p-4 shadow-card stamp-seal">
         <p className="eyebrow text-marigold">{t.tx({ en: "Final settlement amount", hi: "अंतिम निपटान राशि" })}</p>
-        <p className="tnum mt-1 text-[30px] font-black leading-none tracking-tight">
+        <p className="tnum mt-1 text-[1.875rem] font-black leading-none tracking-tight">
           ₹4,68,250 <span className="text-xs font-bold text-muted">{t.t("mockNote")}</span>
         </p>
-        <dl className="tnum mt-3 space-y-1.5 border-t border-dashed border-line pt-3 text-[12.5px] font-semibold text-muted">
+        <dl className="tnum mt-3 space-y-1.5 border-t border-dashed border-line pt-3 text-[0.78125rem] font-semibold text-muted">
           <div className="flex items-center justify-between">
             <dt>{t.tx({ en: "Employee share", hi: "कर्मचारी हिस्सा" })}</dt>
             <dd className="font-bold text-ink">₹2,91,406</dd>
@@ -260,13 +260,13 @@ export default function Step1Epfo({ jid, order }: { jid: string; order: number }
         >
           <span
             aria-hidden
-            className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 text-[13px] font-black ${
+            className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 text-[0.8125rem] font-black ${
               declared ? "border-indigo bg-indigo text-white" : "border-line bg-card text-transparent"
             }`}
           >
             ✓
           </span>
-          <span className="text-[13.5px] font-semibold leading-relaxed">{t.t("declaration")}</span>
+          <span className="text-[0.84375rem] font-semibold leading-relaxed">{t.t("declaration")}</span>
         </button>
         {declErr && !declared && (
           <p role="alert" className="mt-2 pl-9 text-xs font-bold text-berry">

@@ -46,7 +46,7 @@ export default function HandoffOverlay({ jid, order }: { jid: string; order: num
                 ➜
               </span>
             </div>
-            <p className="text-[17px] font-bold leading-relaxed text-white">
+            <p className="text-[1.0625rem] font-bold leading-relaxed text-white">
               {t.tx(step.handoff)}
             </p>
           </motion.div>

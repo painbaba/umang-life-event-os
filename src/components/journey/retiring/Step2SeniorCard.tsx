@@ -59,11 +59,11 @@ export default function Step2SeniorCard({ jid, order }: { jid: string; order: nu
           <p className="tnum mt-1 text-xs font-bold text-muted">{t.t("refId")}: SCC/MP/2026/**26</p>
           <button
             onClick={() => router.push(`/journey/${jid}/step/3`)}
-            className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+            className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
           >
             {t.t("continueLabel")}
           </button>
-          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+          <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
             {nextSvc
               ? t.tx({
                   en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -90,10 +90,10 @@ export default function Step2SeniorCard({ jid, order }: { jid: string; order: nu
 
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId={svc.deptId} />
-            <span className="tnum text-[11px] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
+            <span className="tnum text-[0.6875rem] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
           </div>
         </div>
         <HelpButton
@@ -130,7 +130,7 @@ export default function Step2SeniorCard({ jid, order }: { jid: string; order: nu
 
       <section className="mt-4 rounded-2xl border border-line bg-card p-4 shadow-card">
         <p className="eyebrow text-muted">{t.tx({ en: "Confirm your details", hi: "अपनी जानकारी पक्की करें" })}</p>
-        <dl className="mt-2 space-y-2.5 text-[13px]">
+        <dl className="mt-2 space-y-2.5 text-[0.8125rem]">
           {CONFIRM_ROWS.map((r) => (
             <div key={r.label.en} className="flex items-center justify-between gap-3">
               <dt className="font-semibold text-muted">{t.tx(r.label)}</dt>
@@ -146,7 +146,7 @@ export default function Step2SeniorCard({ jid, order }: { jid: string; order: nu
         <p className="eyebrow text-marigold">{t.t("benefitsList")}</p>
         <ul className="mt-2 space-y-2">
           {BENEFITS.map((b) => (
-            <li key={b.en} className="flex items-center gap-2.5 text-[13.5px] font-semibold">
+            <li key={b.en} className="flex items-center gap-2.5 text-[0.84375rem] font-semibold">
               <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-paper text-base">
                 {b.icon}
               </span>

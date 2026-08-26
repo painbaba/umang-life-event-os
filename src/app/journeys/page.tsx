@@ -20,12 +20,12 @@ export default function JourneysPage() {
 
   return (
     <div className="px-4 pt-5 pb-8">
-      <h1 className="text-[24px] font-extrabold leading-tight tracking-tight">{t.t("journeysTitle")}</h1>
+      <h1 className="text-[1.5rem] font-extrabold leading-tight tracking-tight">{t.t("journeysTitle")}</h1>
 
       {noneStarted && (
         <div className="mt-4 rounded-2xl border border-dashed border-line bg-card p-5 text-center shadow-card">
           <p aria-hidden className="text-2xl">🌱</p>
-          <p className="mt-1.5 text-[13px] font-semibold text-muted">
+          <p className="mt-1.5 text-[0.8125rem] font-semibold text-muted">
             {t.tx({ en: "Start a life event from Home.", hi: "होम से कोई जीवन-घटना शुरू करें।" })}
           </p>
         </div>
@@ -61,7 +61,7 @@ export default function JourneysPage() {
                 {j.icon}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[14.5px] font-extrabold tracking-tight">
+                <span className="block truncate text-[0.90625rem] font-extrabold tracking-tight">
                   {t.tx(j.planTitle)}
                 </span>
                 <span className="mt-0.5 block truncate text-xs text-muted">
@@ -76,7 +76,7 @@ export default function JourneysPage() {
                       style={{ transform: `scaleX(${pct / 100})` }}
                     />
                   </span>
-                  <span className="tnum shrink-0 rounded-full border border-line bg-paper px-2 py-0.5 text-[10px] font-bold text-muted">
+                  <span className="tnum shrink-0 rounded-full border border-line bg-paper px-2 py-0.5 text-[0.625rem] font-bold text-muted">
                     {doneCount}/{j.steps.length} ✓
                   </span>
                 </span>
@@ -94,7 +94,7 @@ export default function JourneysPage() {
             <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-card text-lg">
               📋
             </span>
-            <span className="truncate text-[14px] font-extrabold tracking-tight text-indigo">
+            <span className="truncate text-[0.875rem] font-extrabold tracking-tight text-indigo">
               {t.t("statusTitle")}
             </span>
           </span>

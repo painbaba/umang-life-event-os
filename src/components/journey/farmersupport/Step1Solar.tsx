@@ -63,11 +63,11 @@ export default function Step1Solar({ jid, order }: { jid: string; order: number 
           </p>
           <button
             onClick={() => router.push(`/journey/${jid}/step/2`)}
-            className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+            className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
           >
             {t.t("continueLabel")}
           </button>
-          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+          <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
             {nextSvc
               ? t.tx({
                   en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -92,12 +92,12 @@ export default function Step1Solar({ jid, order }: { jid: string; order: number 
 
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">
             {t.tx(SERVICE_BY_ID["solar-pump-subsidy"].name)}
           </h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId="d_mnre" />
-            <span className="tnum text-[11px] font-bold text-muted">
+            <span className="tnum text-[0.6875rem] font-bold text-muted">
               {t.tfmt("estMin", { min: 6 })}
             </span>
           </div>
@@ -129,10 +129,10 @@ export default function Step1Solar({ jid, order }: { jid: string; order: number 
       </div>
 
       <div className="mt-4 rounded-xl border border-line bg-paper px-4 py-3 shadow-card">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-muted">
+        <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">
           {t.tx({ en: "Land record (confirmed)", hi: "भू-अभिलेख (पुष्ट)" })}
         </p>
-        <p className="tnum mt-0.5 text-[15px] font-bold">
+        <p className="tnum mt-0.5 text-[0.9375rem] font-bold">
           {t.tx({ en: "Khasra **214 · 2.4 hectare · Satna", hi: "खसरा **214 · 2.4 हेक्टेयर · सतना" })}
         </p>
       </div>
@@ -148,7 +148,7 @@ export default function Step1Solar({ jid, order }: { jid: string; order: number 
                 role="radio"
                 aria-checked={active}
                 onClick={() => setPump(p.id)}
-                className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[13.5px] font-bold shadow-card transition-colors ${
+                className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[0.84375rem] font-bold shadow-card transition-colors ${
                   active ? "border-indigo bg-indigo/5 text-indigo" : "border-line bg-card hover:border-indigo/40"
                 }`}
               >
@@ -169,7 +169,7 @@ export default function Step1Solar({ jid, order }: { jid: string; order: number 
 
       <div className="mt-5 rounded-2xl border border-line bg-card p-4 shadow-card">
         <p className="eyebrow text-marigold">{t.tx({ en: "Central subsidy (PM-KUSUM)", hi: "केंद्रीय सब्सिडी (पीएम-कुसुम)" })}</p>
-        <p className="tnum mt-1 text-[26px] font-black leading-none tracking-tight">
+        <p className="tnum mt-1 text-[1.625rem] font-black leading-none tracking-tight">
           60% · ₹1,80,000 <span className="text-xs font-bold text-muted">{t.t("mockNote")}</span>
         </p>
       </div>

@@ -45,7 +45,7 @@ export default function MovingCitiesComplete() {
             })}
       >
         <p className="eyebrow text-leaf">✅ {t.tx(L.eyebrow)}</p>
-        <h1 className="mt-2 text-[24px] font-extrabold leading-tight tracking-tight">{t.tx(L.title)}</h1>
+        <h1 className="mt-2 text-[1.5rem] font-extrabold leading-tight tracking-tight">{t.tx(L.title)}</h1>
 
         <div className="mt-5 flex items-center justify-center gap-1.5 rounded-2xl border border-line bg-card p-4 shadow-card">
           {dots.map((d, i) => (
@@ -70,21 +70,21 @@ export default function MovingCitiesComplete() {
           <ul className="mt-2 space-y-2">
             <li className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 shadow-card">
               <div className="min-w-0">
-                <p className="truncate text-[13.5px] font-extrabold">{t.tx(L.uidai)}</p>
+                <p className="truncate text-[0.84375rem] font-extrabold">{t.tx(L.uidai)}</p>
                 <p className="tnum mt-0.5 truncate text-xs font-semibold text-muted">UIDAI/ADR/2026/**19 · {t.tx(L.uidaiLine)}</p>
               </div>
               <span aria-hidden className="shrink-0 text-lg text-leaf">✓</span>
             </li>
             <li className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 shadow-card">
               <div className="min-w-0">
-                <p className="truncate text-[13.5px] font-extrabold">{t.tx(L.fcs)}</p>
+                <p className="truncate text-[0.84375rem] font-extrabold">{t.tx(L.fcs)}</p>
                 <p className="tnum mt-0.5 truncate text-xs font-semibold text-muted">RCTRF/2026/MP/**34 · {t.tx(L.fcsLine)}</p>
               </div>
               <span aria-hidden className="shrink-0 text-lg text-leaf">✓</span>
             </li>
             <li className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 shadow-card">
               <div className="min-w-0">
-                <p className="truncate text-[13.5px] font-extrabold">{t.tx(L.urban)}</p>
+                <p className="truncate text-[0.84375rem] font-extrabold">{t.tx(L.urban)}</p>
                 <p className="tnum mt-0.5 truncate text-xs font-semibold text-muted">URB/NEW/2026/**71 · {t.tx(L.urbanLine)}</p>
               </div>
               <span aria-hidden className="shrink-0 text-lg text-amber">⏳</span>
@@ -97,12 +97,12 @@ export default function MovingCitiesComplete() {
         </div>
         <Link
           href="/journey/retiring"
-          className="mt-2 block w-full rounded-2xl bg-ink px-5 py-3.5 text-center text-[15px] font-extrabold text-white shadow-card"
+          className="mt-2 block w-full rounded-2xl bg-ink px-5 py-3.5 text-center text-[0.9375rem] font-extrabold text-white shadow-card"
         >
           {t.tx(L.startRetiring)}
         </Link>
         <div className="mt-5 text-center">
-          <Link href="/" className="text-[13px] font-bold text-muted underline underline-offset-4 hover:text-ink">
+          <Link href="/" className="text-[0.8125rem] font-bold text-muted underline underline-offset-4 hover:text-ink">
             ← {t.t("backHome")}
           </Link>
         </div>
@@ -117,7 +117,7 @@ export default function MovingCitiesComplete() {
             });
             router.push("/journey/moving-cities");
           }}
-          className="mt-2 w-full rounded-2xl border border-line px-5 py-3 text-[13.5px] font-bold text-muted transition-colors hover:bg-paper"
+          className="mt-2 w-full rounded-2xl border border-line px-5 py-3 text-[0.84375rem] font-bold text-muted transition-colors hover:bg-paper"
         >
           ＋ {t.tx({ en: "Start a new run", hi: "नई रन शुरू करें" })}
         </button>

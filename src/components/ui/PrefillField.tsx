@@ -26,15 +26,15 @@ export default function PrefillField({
   if (!editable) {
     return (
       <div className="rounded-xl border border-line bg-paper px-4 py-3">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t.tx(label)}</p>
-        <p className="mt-0.5 text-[15px] font-bold">{value}</p>
+        <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.tx(label)}</p>
+        <p className="mt-0.5 text-[0.9375rem] font-bold">{value}</p>
       </div>
     );
   }
 
   return (
     <label className="block">
-      <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-muted">
+      <span className="mb-1 block text-[0.6875rem] font-bold uppercase tracking-wider text-muted">
         {label[lang]}
       </span>
       <input
@@ -47,7 +47,7 @@ export default function PrefillField({
         onChange={(e) => {
           useApp.getState().setForm(formKey, { [id]: e.target.value });
         }}
-        className="w-full rounded-xl border border-line bg-card px-4 py-3 text-[15px] font-semibold shadow-card outline-none focus:border-indigo"
+        className="w-full rounded-xl border border-line bg-card px-4 py-3 text-[0.9375rem] font-semibold shadow-card outline-none focus:border-indigo"
       />
     </label>
   );
@@ -56,7 +56,7 @@ export default function PrefillField({
 export function PrefillNote() {
   const t = useT();
   return (
-    <p className="mb-3 flex items-start gap-1.5 rounded-lg bg-indigo/5 px-3 py-2 text-[12px] font-semibold text-indigo">
+    <p className="mb-3 flex items-start gap-1.5 rounded-lg bg-indigo/5 px-3 py-2 text-[0.75rem] font-semibold text-indigo">
       <span aria-hidden>✨</span>
       {t.t("prefillNote")}
     </p>

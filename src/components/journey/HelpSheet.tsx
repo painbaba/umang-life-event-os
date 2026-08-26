@@ -51,19 +51,19 @@ export default function HelpSheet() {
           />
         </span>
       </button>
-      <p className="mt-1.5 pl-1 text-[11px] font-medium text-muted">🎙️ {t.t("voiceComing")}</p>
+      <p className="mt-1.5 pl-1 text-[0.6875rem] font-medium text-muted">🎙️ {t.t("voiceComing")}</p>
 
       <ul className="mt-4 space-y-2">
         {help.faqs.map((f, i) => (
           <li key={i} className="rounded-xl border border-line bg-paper px-4 py-3">
             <p className="text-sm font-bold">{show(f.q)}</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-muted">{show(f.a)}</p>
+            <p className="mt-1 text-[0.8125rem] leading-relaxed text-muted">{show(f.a)}</p>
           </li>
         ))}
       </ul>
 
       <div className="mt-4 rounded-xl border border-line bg-card px-4 py-3">
-        <p className="text-[12px] font-semibold leading-relaxed text-muted">☎️ {t.t("helpline")}</p>
+        <p className="text-[0.75rem] font-semibold leading-relaxed text-muted">☎️ {t.t("helpline")}</p>
       </div>
     </Sheet>
   );

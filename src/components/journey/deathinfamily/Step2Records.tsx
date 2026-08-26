@@ -41,23 +41,23 @@ export default function Step2Records({ jid, order }: { jid: string; order: numbe
           >
             ✓
           </span>
-          <h2 className="mt-3 text-[17px] font-extrabold tracking-tight">
+          <h2 className="mt-3 text-[1.0625rem] font-extrabold tracking-tight">
             {t.tx({ en: "Family record updated", hi: "परिवार रिकॉर्ड अपडेट हुआ" })}
           </h2>
-          <p className="tnum mt-2 inline-block rounded-lg bg-paper px-3 py-1.5 text-[13px] font-bold text-muted">
+          <p className="tnum mt-2 inline-block rounded-lg bg-paper px-3 py-1.5 text-[0.8125rem] font-bold text-muted">
             {t.t("refId")}: RCUPD/2026/MP/**42
           </p>
-          <p className="mt-2 text-[10px] font-bold uppercase tracking-widest text-muted">
+          <p className="mt-2 text-[0.625rem] font-bold uppercase tracking-widest text-muted">
             {t.t("mockNote")}
           </p>
         </motion.div>
         <button
           onClick={() => router.push(`/journey/${jid}/step/${order + 1}`)}
-          className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+          className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
         >
           {t.t("continueLabel")} →
         </button>
-        <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+        <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
           {nextSvc
             ? t.tx({
                 en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -74,10 +74,10 @@ export default function Step2Records({ jid, order }: { jid: string; order: numbe
     <div className="pb-8">
       <header className="mb-4 flex items-start justify-between gap-2">
         <div>
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId={svc.deptId} />
-            <span className="tnum text-[11px] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
+            <span className="tnum text-[0.6875rem] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
           </div>
         </div>
         <HelpButton
@@ -115,7 +115,7 @@ export default function Step2Records({ jid, order }: { jid: string; order: numbe
       </div>
 
       <section className="mt-4 rounded-2xl border border-line bg-card p-4 shadow-card">
-        <dl className="space-y-2.5 text-[13px]">
+        <dl className="space-y-2.5 text-[0.8125rem]">
           <div className="flex items-center justify-between gap-3">
             <dt className="font-semibold text-muted">{t.tx({ en: "Ration card", hi: "राशन कार्ड" })}</dt>
             <dd className="tnum min-w-0 truncate font-extrabold">MP/RC/485001/**77</dd>
@@ -131,7 +131,7 @@ export default function Step2Records({ jid, order }: { jid: string; order: numbe
         </dl>
       </section>
 
-      <p className="mt-3 px-1 text-[12.5px] font-semibold leading-relaxed text-muted">
+      <p className="mt-3 px-1 text-[0.78125rem] font-semibold leading-relaxed text-muted">
         {t.tx({
           en: "This keeps the family's food entitlements accurate.",
           hi: "इससे परिवार के राशन के हक सही रहते हैं।",

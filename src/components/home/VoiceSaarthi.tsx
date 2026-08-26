@@ -299,7 +299,7 @@ export default function VoiceSaarthi() {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-bold leading-snug text-ink">{tx(MIC_LABEL)}</span>
-          <span className="mt-0.5 block text-[11px] leading-snug text-muted">
+          <span className="mt-0.5 block text-[0.6875rem] leading-snug text-muted">
             {tx(BETA_NOTE)}
           </span>
         </span>
@@ -310,7 +310,7 @@ export default function VoiceSaarthi() {
           <>
             <div className="flex items-start justify-between gap-3">
               <h2 className="text-base font-extrabold text-ink">{tx(CONSENT_TITLE)}</h2>
-              <span className="shrink-0 rounded-full bg-amber/15 px-2 py-0.5 text-[9px] font-black tracking-wide text-ink">
+              <span className="shrink-0 rounded-full bg-amber/15 px-2 py-0.5 text-[0.5625rem] font-black tracking-wide text-ink">
                 {tx(AI_BADGE)}
               </span>
             </div>

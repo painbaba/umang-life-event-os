@@ -52,7 +52,7 @@ export default function JourneyMap({
     <div className="mx-auto w-full max-w-2xl px-4 pt-5">
       {docsCount === 0 && (
         <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-marigold/50 bg-marigold/10 p-3.5 shadow-card">
-          <p className="min-w-0 text-[12px] font-semibold leading-snug text-ink">
+          <p className="min-w-0 text-[0.75rem] font-semibold leading-snug text-ink">
             {t.tx({
               en: "💡 Tip: pull your documents once — forms pre-fill themselves.",
               hi: "💡 सुझाव: दस्तावेज़ एक बार खींचें — फ़ॉर्म अपने आप भरेंगे।",
@@ -62,7 +62,7 @@ export default function JourneyMap({
             type="button"
             data-testid="map-dl-tip"
             onClick={() => router.push("/digilocker-setup")}
-            className="shrink-0 rounded-xl bg-leaf px-3 py-1.5 text-[11px] font-bold text-white transition-opacity duration-150 hover:opacity-90"
+            className="shrink-0 rounded-xl bg-leaf px-3 py-1.5 text-[0.6875rem] font-bold text-white transition-opacity duration-150 hover:opacity-90"
           >
             {t.tx({ en: "Set up →", hi: "सेट करें →" })}
           </button>
@@ -72,7 +72,7 @@ export default function JourneyMap({
         <div className="flex items-start justify-between gap-2">
           <div>
             <p className="eyebrow text-marigold">{journey.icon} {t.tx(journey.subtitle)}</p>
-            <h1 className="mt-1 text-balance text-[22px] font-extrabold leading-tight tracking-tight">
+            <h1 className="mt-1 text-balance text-[1.375rem] font-extrabold leading-tight tracking-tight">
               {t.tx(journey.planTitle)}
             </h1>
           </div>
@@ -107,7 +107,7 @@ export default function JourneyMap({
           />
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] font-bold text-muted">
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.78125rem] font-bold text-muted">
           <span className="tnum">{t.tfmt("mapMinutes", { min: journey.totalMin })}</span>
           <span aria-hidden className="text-line">•</span>
           <span>{t.tfmt("mapDocsPulled", { n: Math.max(pulledDocs, 0) })}</span>
@@ -199,12 +199,12 @@ export default function JourneyMap({
                 </span>
 
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[14px] font-extrabold tracking-tight">
+                  <span className="block truncate text-[0.875rem] font-extrabold tracking-tight">
                     {t.tx(svc.name)}
                   </span>
                   <span className="mt-1 flex flex-wrap items-center gap-2">
                     <DeptChip deptId={svc.deptId} />
-                    <span className="tnum text-[11px] font-bold text-muted">
+                    <span className="tnum text-[0.6875rem] font-bold text-muted">
                       {t.tfmt("estMin", { min: svc.estMin })}
                     </span>
                   </span>

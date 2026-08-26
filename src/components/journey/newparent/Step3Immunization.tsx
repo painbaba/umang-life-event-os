@@ -52,16 +52,16 @@ export default function Step3Immunization({ jid, order }: { jid: string; order: 
           className="rounded-2xl border border-line bg-card p-5 shadow-card"
         >
           <p className="eyebrow text-indigo">🏥 {t.tx({ en: "Child Health Card", hi: "बाल स्वास्थ्य कार्ड" })}</p>
-          <h2 className="mt-1 break-words text-[20px] font-extrabold tracking-tight">{babyName}</h2>
-          <p className="mt-1 text-[13px] font-semibold text-muted">{t.t("nearestCentre")}: {t.tx(CENTRES[centre].name)}</p>
+          <h2 className="mt-1 break-words text-[1.25rem] font-extrabold tracking-tight">{babyName}</h2>
+          <p className="mt-1 text-[0.8125rem] font-semibold text-muted">{t.t("nearestCentre")}: {t.tx(CENTRES[centre].name)}</p>
         </motion.div>
         <button
           onClick={() => router.push(`/journey/${jid}/step/${order + 1}`)}
-          className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+          className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
         >
           {t.t("continueLabel")} →
         </button>
-        <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+        <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
           {nextSvc
             ? t.tx({
                 en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -80,10 +80,10 @@ export default function Step3Immunization({ jid, order }: { jid: string; order: 
 
       <header className="mb-4 flex items-start justify-between gap-2">
         <div>
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId={svc.deptId} />
-            <span className="tnum text-[11px] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
+            <span className="tnum text-[0.6875rem] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
           </div>
         </div>
         <HelpButton
@@ -112,13 +112,13 @@ export default function Step3Immunization({ jid, order }: { jid: string; order: 
           <ReuseDocChip docLabel={`${t.tx({ en: "Birth Certificate · 12 Aug 2026", hi: "जन्म प्रमाणपत्र · 12 अगस्त 2026" })}`} />
           <button
             onClick={() => useApp.getState().toast(UI.reusedToast)}
-            className="max-w-full truncate rounded-full border border-line bg-paper px-3 py-1 text-[11px] font-bold text-muted transition-colors hover:text-ink"
+            className="max-w-full truncate rounded-full border border-line bg-paper px-3 py-1 text-[0.6875rem] font-bold text-muted transition-colors hover:text-ink"
           >
             👶 {babyName}
           </button>
           <button
             onClick={() => useApp.getState().toast(UI.reusedToast)}
-            className="tnum rounded-full border border-line bg-paper px-3 py-1 text-[11px] font-bold text-muted transition-colors hover:text-ink"
+            className="tnum rounded-full border border-line bg-paper px-3 py-1 text-[0.6875rem] font-bold text-muted transition-colors hover:text-ink"
           >
             DOB 12 Aug 2026
           </button>
@@ -126,7 +126,7 @@ export default function Step3Immunization({ jid, order }: { jid: string; order: 
       </section>
 
       <section className="mt-3">
-        <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted">{t.t("nearestCentre")}</p>
+        <p className="mb-2 text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.t("nearestCentre")}</p>
         <div role="radiogroup" aria-label={t.t("nearestCentre")} className="space-y-2">
           {CENTRES.map((c, i) => (
             <button
@@ -139,13 +139,13 @@ export default function Step3Immunization({ jid, order }: { jid: string; order: 
               }`}
             >
               <span>
-                <span className="block text-[14px] font-extrabold tracking-tight">{t.tx(c.name)}</span>
-                <span className="tnum mt-0.5 block text-[12px] font-bold text-muted">{c.dist}</span>
+                <span className="block text-[0.875rem] font-extrabold tracking-tight">{t.tx(c.name)}</span>
+                <span className="tnum mt-0.5 block text-[0.75rem] font-bold text-muted">{c.dist}</span>
               </span>
               <span
                 aria-hidden
                 className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${
-                  centre === i ? "border-indigo bg-indigo text-[10px] font-black text-white" : "border-line bg-card text-transparent"
+                  centre === i ? "border-indigo bg-indigo text-[0.625rem] font-black text-white" : "border-line bg-card text-transparent"
                 }`}
               >
                 ✓
@@ -156,14 +156,14 @@ export default function Step3Immunization({ jid, order }: { jid: string; order: 
       </section>
 
       <section className="mt-4 rounded-xl border border-line bg-card px-4 shadow-card">
-        <p className="border-b border-line py-3 text-[11px] font-bold uppercase tracking-wider text-muted">
+        <p className="border-b border-line py-3 text-[0.6875rem] font-bold uppercase tracking-wider text-muted">
           💉 {t.t("schedule")}
         </p>
         <ul className="divide-y divide-line">
           {SCHEDULE.map((r) => (
             <li key={r.v} className="flex items-center justify-between gap-3 py-2.5">
-              <span className="text-[13.5px] font-bold">{r.v}</span>
-              <span className="tnum text-[12.5px] font-semibold text-muted">{t.tx(r.due)}</span>
+              <span className="text-[0.84375rem] font-bold">{r.v}</span>
+              <span className="tnum text-[0.78125rem] font-semibold text-muted">{t.tx(r.due)}</span>
             </li>
           ))}
         </ul>

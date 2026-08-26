@@ -50,16 +50,16 @@ export default function Step4Anganwadi({ jid, order }: { jid: string; order: num
           <span aria-hidden className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-leaf text-2xl font-black text-white">
             ✓
           </span>
-          <h2 className="mt-3 text-[17px] font-extrabold tracking-tight">{t.tx({ en: result.titleEn, hi: result.titleHi })}</h2>
-          <p className="tnum mt-2 inline-block rounded-lg bg-paper px-3 py-1.5 text-[13px] font-bold text-muted">{result.ref}</p>
+          <h2 className="mt-3 text-[1.0625rem] font-extrabold tracking-tight">{t.tx({ en: result.titleEn, hi: result.titleHi })}</h2>
+          <p className="tnum mt-2 inline-block rounded-lg bg-paper px-3 py-1.5 text-[0.8125rem] font-bold text-muted">{result.ref}</p>
         </motion.div>
         <button
           onClick={() => router.push(`/journey/${jid}/step/${order + 1}`)}
-          className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+          className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
         >
           {t.t("continueLabel")} →
         </button>
-        <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+        <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
           {nextSvc
             ? t.tx({
                 en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -84,16 +84,16 @@ export default function Step4Anganwadi({ jid, order }: { jid: string; order: num
           <span aria-hidden className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-leaf text-2xl font-black text-white">
             ✓
           </span>
-          <h2 className="mt-3 text-[17px] font-extrabold tracking-tight">{t.tx({ en: "Anganwadi enrolment done", hi: "आंगनवाड़ी नामांकन हुआ" })}</h2>
-          <p className="tnum mt-2 inline-block rounded-lg bg-paper px-3 py-1.5 text-[13px] font-bold text-muted">AWW/047/2026/**08</p>
+          <h2 className="mt-3 text-[1.0625rem] font-extrabold tracking-tight">{t.tx({ en: "Anganwadi enrolment done", hi: "आंगनवाड़ी नामांकन हुआ" })}</h2>
+          <p className="tnum mt-2 inline-block rounded-lg bg-paper px-3 py-1.5 text-[0.8125rem] font-bold text-muted">AWW/047/2026/**08</p>
         </motion.div>
         <button
           onClick={() => router.push(`/journey/${jid}/step/${order + 1}`)}
-          className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+          className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
         >
           {t.t("continueLabel")} →
         </button>
-        <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+        <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
           {nextSvc
             ? t.tx({
                 en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -119,10 +119,10 @@ export default function Step4Anganwadi({ jid, order }: { jid: string; order: num
 
       <header className="mb-4 flex items-start justify-between gap-2">
         <div>
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId={svc.deptId} />
-            <span className="tnum text-[11px] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
+            <span className="tnum text-[0.6875rem] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
           </div>
         </div>
         <HelpButton
@@ -155,10 +155,10 @@ export default function Step4Anganwadi({ jid, order }: { jid: string; order: num
           ].map((r) => (
             <li key={r.k.en} className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t.tx(r.k)}</p>
-                <p className="break-words text-[14.5px] font-bold">{r.v}</p>
+                <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.tx(r.k)}</p>
+                <p className="break-words text-[0.90625rem] font-bold">{r.v}</p>
               </div>
-              <span className="shrink-0 rounded-full bg-leaf/10 px-2 py-0.5 text-[10px] font-bold text-leaf">
+              <span className="shrink-0 rounded-full bg-leaf/10 px-2 py-0.5 text-[0.625rem] font-bold text-leaf">
                 ✓ {t.tx({ en: "from earlier steps", hi: "पिछले चरणों से" })}
               </span>
             </li>
@@ -167,15 +167,15 @@ export default function Step4Anganwadi({ jid, order }: { jid: string; order: num
       </section>
 
       <section className="mt-3 rounded-2xl border border-line bg-card p-4 shadow-card">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t.t("benefitsList")}</p>
+        <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.t("benefitsList")}</p>
         <ul className="mt-2 space-y-2">
           {[
             { en: "Supplementary nutrition", hi: "पूरक पोषण" },
             { en: "Growth tracking", hi: "वृद्धि ट्रैकिंग" },
             { en: "Immunization support", hi: "टीकाकरण सहायता" },
           ].map((b) => (
-            <li key={b.en} className="flex items-center gap-2 text-[13.5px] font-bold">
-              <span aria-hidden className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-leaf/10 text-[11px] text-leaf">
+            <li key={b.en} className="flex items-center gap-2 text-[0.84375rem] font-bold">
+              <span aria-hidden className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-leaf/10 text-[0.6875rem] text-leaf">
                 ✓
               </span>
               {t.tx(b)}
@@ -185,9 +185,9 @@ export default function Step4Anganwadi({ jid, order }: { jid: string; order: num
       </section>
 
       <section className="mt-3 rounded-2xl border border-line bg-card p-4 shadow-card">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t.t("nearestCentre")}</p>
-        <p className="mt-1 text-[15px] font-extrabold tracking-tight">{t.tx({ en: "Anganwadi 047 · Ward 12", hi: "आंगनवाड़ी 047 · वार्ड 12" })}</p>
-        <div className="mt-2 flex items-start gap-1.5 rounded-xl border border-amber/40 bg-amber/10 px-3 py-2 text-[13px] font-bold text-amber">
+        <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.t("nearestCentre")}</p>
+        <p className="mt-1 text-[0.9375rem] font-extrabold tracking-tight">{t.tx({ en: "Anganwadi 047 · Ward 12", hi: "आंगनवाड़ी 047 · वार्ड 12" })}</p>
+        <div className="mt-2 flex items-start gap-1.5 rounded-xl border border-amber/40 bg-amber/10 px-3 py-2 text-[0.8125rem] font-bold text-amber">
           <span aria-hidden>⚠</span> {t.t("capacityFull")}
         </div>
       </section>
@@ -203,7 +203,7 @@ export default function Step4Anganwadi({ jid, order }: { jid: string; order: num
                 onClick={() => setExpanded(true)}
                 className="flex w-full items-center justify-between gap-3 rounded-2xl border border-indigo/40 bg-indigo/5 px-4 py-3.5 text-left shadow-card transition-colors hover:bg-indigo/10"
               >
-                <span className="text-[14px] font-extrabold text-indigo">🔄 {t.tx(rec.label)}</span>
+                <span className="text-[0.875rem] font-extrabold text-indigo">🔄 {t.tx(rec.label)}</span>
                 <span aria-hidden className="text-indigo">→</span>
               </button>
             ) : (
@@ -220,7 +220,7 @@ export default function Step4Anganwadi({ jid, order }: { jid: string; order: num
                 }
                 className="flex w-full items-center justify-between gap-3 rounded-2xl border border-line bg-card px-4 py-3.5 text-left shadow-card transition-colors hover:bg-paper"
               >
-                <span className="text-[14px] font-extrabold">🔔 {t.tx(rec.label)}</span>
+                <span className="text-[0.875rem] font-extrabold">🔔 {t.tx(rec.label)}</span>
                 <span aria-hidden>→</span>
               </button>
             )
@@ -228,7 +228,7 @@ export default function Step4Anganwadi({ jid, order }: { jid: string; order: num
         </div>
       ) : (
         <motion.div initial={false} className="mt-4 space-y-2">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-muted">
+          <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">
             {t.tx({ en: "Nearby centres with capacity", hi: "नज़दीकी केंद्र — क्षमता उपलब्ध" })}
           </p>
           {ALTERNATES.map((c) => (
@@ -246,10 +246,10 @@ export default function Step4Anganwadi({ jid, order }: { jid: string; order: num
               className="flex w-full items-center justify-between gap-3 rounded-xl border border-leaf/40 bg-leaf/5 px-4 py-3 text-left shadow-card transition-colors hover:bg-leaf/10"
             >
               <span>
-                <span className="block text-[14px] font-extrabold tracking-tight">🏠 {t.tx(c.name)}</span>
-                <span className="tnum mt-0.5 block text-[12px] font-bold text-muted">{c.dist}</span>
+                <span className="block text-[0.875rem] font-extrabold tracking-tight">🏠 {t.tx(c.name)}</span>
+                <span className="tnum mt-0.5 block text-[0.75rem] font-bold text-muted">{c.dist}</span>
               </span>
-              <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-leaf text-[12px] font-black text-white">
+              <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-leaf text-[0.75rem] font-black text-white">
                 ✓
               </span>
             </button>

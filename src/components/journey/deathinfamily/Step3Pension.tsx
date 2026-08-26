@@ -45,7 +45,7 @@ export default function Step3Pension({ jid, order }: { jid: string; order: numbe
           >
             ⏳
           </span>
-          <p className="mt-3 text-[15px] font-extrabold tracking-tight">
+          <p className="mt-3 text-[0.9375rem] font-extrabold tracking-tight">
             {t.tx({
               en: "External pending · EPFO verification (typically 30 days)",
               hi: "बाहरी सत्यापन लंबित · ईपीएफओ सत्यापन (आमतौर पर 30 दिन)",
@@ -55,19 +55,19 @@ export default function Step3Pension({ jid, order }: { jid: string; order: numbe
             {t.tx({ en: "We'll remind you in 30 days.", hi: "हम 30 दिन में आपको याद दिलाएँगे।" })}
           </p>
           <div className="mt-2"><ExplainStatus status="external_pending" deptShort="EPFO" slaDays={30} serviceEn="Family Pension Claim Intimation" lang={t.lang} /></div>
-          <p className="tnum mt-2 inline-block rounded-lg bg-paper px-3 py-1.5 text-[13px] font-bold text-muted">
+          <p className="tnum mt-2 inline-block rounded-lg bg-paper px-3 py-1.5 text-[0.8125rem] font-bold text-muted">
             EPF/F20/2026/**95
           </p>
         </motion.article>
 
         <div className="mt-4 rounded-2xl border border-line bg-card p-4 shadow-card">
-          <p className="text-[13px] font-bold leading-relaxed">
+          <p className="text-[0.8125rem] font-bold leading-relaxed">
             {t.tx({
               en: "Prefer offline? Carry these 2 documents to the EPFO office:",
               hi: "ऑफलाइन पसंद है? ईपीएफओ कार्यालय जाएँ तो ये 2 दस्तावेज़ लेकर जाएँ:",
             })}
           </p>
-          <ul className="mt-2 space-y-1.5 pl-1 text-[12.5px] font-semibold text-muted">
+          <ul className="mt-2 space-y-1.5 pl-1 text-[0.78125rem] font-semibold text-muted">
             <li className="flex items-start gap-2">
               <span aria-hidden>📄</span>
               {t.tx({ en: "Death certificate · 10 Aug 2026", hi: "मृत्यु प्रमाणपत्र · 10 अगस्त 2026" })}
@@ -88,11 +88,11 @@ export default function Step3Pension({ jid, order }: { jid: string; order: numbe
           </button>
           <button
             onClick={() => router.push(`/journey/${jid}/complete`)}
-            className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+            className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
           >
             {t.t("continueLabel")}
           </button>
-          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+          <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
             {nextSvc
               ? t.tx({
                   en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -110,10 +110,10 @@ export default function Step3Pension({ jid, order }: { jid: string; order: numbe
     <section className="pb-8 pt-2">
       <header className="mb-4 flex items-start justify-between gap-2">
         <div>
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId={svc.deptId} />
-            <span className="tnum text-[11px] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
+            <span className="tnum text-[0.6875rem] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
           </div>
         </div>
         <HelpButton
@@ -149,7 +149,7 @@ export default function Step3Pension({ jid, order }: { jid: string; order: numbe
       </div>
 
       <section className="mt-4 rounded-2xl border border-line bg-card p-4 shadow-card">
-        <dl className="space-y-2.5 text-[13px]">
+        <dl className="space-y-2.5 text-[0.8125rem]">
           <div className="flex items-center justify-between gap-3">
             <dt className="font-semibold text-muted">{t.tx({ en: "Claimant", hi: "दावेदार" })}</dt>
             <dd className="min-w-0 truncate font-extrabold">Priya Sharma</dd>
@@ -167,7 +167,7 @@ export default function Step3Pension({ jid, order }: { jid: string; order: numbe
                   role="radio"
                   aria-checked={active}
                   onClick={() => setRelation(r.id)}
-                  className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[13.5px] font-bold transition-colors ${
+                  className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[0.84375rem] font-bold transition-colors ${
                     active ? "border-indigo bg-indigo/5 text-indigo" : "border-line bg-card hover:border-indigo/40"
                   }`}
                 >
@@ -188,13 +188,13 @@ export default function Step3Pension({ jid, order }: { jid: string; order: numbe
       </section>
 
       <section className="mt-3 rounded-2xl border border-line bg-card p-4 text-center shadow-card">
-        <p className="tnum mt-1 text-[34px] font-black leading-none tracking-tight">₹9,410</p>
-        <p className="tnum mt-1 text-[12.5px] font-bold text-muted">
+        <p className="tnum mt-1 text-[2.125rem] font-black leading-none tracking-tight">₹9,410</p>
+        <p className="tnum mt-1 text-[0.78125rem] font-bold text-muted">
           {t.tx({ en: "/ month family pension (mock)", hi: "/ माह परिवार पेंशन (मॉक)" })}
         </p>
       </section>
 
-      <p className="tnum mt-3 flex items-center gap-1.5 text-[12px] font-semibold text-muted">
+      <p className="tnum mt-3 flex items-center gap-1.5 text-[0.75rem] font-semibold text-muted">
         <span aria-hidden>⏱️</span>
         {t.tfmt("slaDays", { d: 30 })}
       </p>

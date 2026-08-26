@@ -30,7 +30,7 @@ export default function BottomNav() {
               <Link
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 py-2 text-[10.5px] font-semibold transition-colors ${
+                className={`flex flex-col items-center gap-0.5 py-2 text-[0.65625rem] font-semibold transition-colors ${
                   active ? "text-indigo" : "text-muted hover:text-ink"
                 }`}
               >

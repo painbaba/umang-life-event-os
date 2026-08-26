@@ -121,10 +121,10 @@ export default function LoginPage() {
     <div className="lg:grid lg:min-h-dvh lg:grid-cols-2">
       <div className="hidden bg-ink p-12 text-white lg:flex lg:flex-col lg:justify-center xl:p-16">
         <div className="flex items-center gap-2">
-          <span aria-hidden className="grid h-7 w-7 place-items-center rounded-lg bg-marigold text-[13px] font-black text-ink">
+          <span aria-hidden className="grid h-7 w-7 place-items-center rounded-lg bg-marigold text-[0.8125rem] font-black text-ink">
             LE
           </span>
-          <span className="text-[15px] font-extrabold tracking-tight text-white">
+          <span className="text-[0.9375rem] font-extrabold tracking-tight text-white">
             Life <span className="text-marigold">Event</span> OS
           </span>
         </div>
@@ -167,7 +167,7 @@ export default function LoginPage() {
         <h1 className="mt-1.5 text-balance text-4xl font-extrabold tracking-tight text-ink">
           Life Event OS
         </h1>
-        <h2 className="mt-7 text-balance text-[26px] font-extrabold leading-tight tracking-tight text-ink">
+        <h2 className="mt-7 text-balance text-[1.625rem] font-extrabold leading-tight tracking-tight text-ink">
           {t("loginTitle")}
         </h2>
         <p className="mt-2 break-words text-sm leading-relaxed text-muted">{t("loginSub")}</p>
@@ -221,7 +221,7 @@ export default function LoginPage() {
                   </motion.button>
                   <Link
                     href="/onboard"
-                    className="mt-2 flex min-h-[44px] items-center justify-center break-words text-center text-[11px] font-bold text-muted underline decoration-line underline-offset-2 transition-colors hover:text-ink"
+                    className="mt-2 flex min-h-[44px] items-center justify-center break-words text-center text-[0.6875rem] font-bold text-muted underline decoration-line underline-offset-2 transition-colors hover:text-ink"
                   >
                     {tx(NOT_YOU)}
                   </Link>
@@ -251,7 +251,7 @@ export default function LoginPage() {
 
         <div className="my-6 flex items-center gap-3">
           <span aria-hidden className="h-px flex-1 bg-line" />
-          <span className="text-[11px] font-bold uppercase tracking-widest text-muted">
+          <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted">
             {t("or")}
           </span>
           <span aria-hidden className="h-px flex-1 bg-line" />
@@ -300,7 +300,7 @@ export default function LoginPage() {
             }`}
           />
         </label>
-        <p id="login-phone-hint" className="mt-1 text-[11px] font-bold text-muted">
+        <p id="login-phone-hint" className="mt-1 text-[0.6875rem] font-bold text-muted">
           {tx(PHONE_HINT)}
         </p>
 
@@ -348,12 +348,12 @@ export default function LoginPage() {
         >
           {t("signIn")}
         </motion.button>
-        <p role="status" aria-live="polite" className="mt-2 min-h-4 text-center text-[11px] font-bold text-muted">
+        <p role="status" aria-live="polite" className="mt-2 min-h-4 text-center text-[0.6875rem] font-bold text-muted">
           {manualLoading ? tx(SIGNING_IN) : ""}
         </p>
       </motion.form>
 
-      <p className="mt-6 break-words text-center text-[11px] text-muted">{t("trendingSub")}</p>
+      <p className="mt-6 break-words text-center text-[0.6875rem] text-muted">{t("trendingSub")}</p>
       </div>
     </div>
   );

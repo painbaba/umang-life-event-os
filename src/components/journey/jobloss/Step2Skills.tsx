@@ -56,17 +56,17 @@ export default function Step2Skills({ jid, order }: { jid: string; order: number
           <p className="mt-3 text-base font-extrabold tracking-tight">
             {t.tx({ en: "Enrolled!", hi: "नामांकन हो गया!" })}
           </p>
-          <p className="mt-1 text-[15px] font-bold">
+          <p className="mt-1 text-[0.9375rem] font-bold">
             {course ? t.tx(course) : useApp.getState().selectedCourse}
           </p>
           <p className="tnum mt-1 text-xs font-bold text-muted">ESH/SK/2026/**63</p>
           <button
             onClick={() => router.push(`/journey/${jid}/step/3`)}
-            className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+            className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
           >
             {t.t("continueLabel")}
           </button>
-          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+          <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
             {nextSvc
               ? t.tx({
                   en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -115,12 +115,12 @@ export default function Step2Skills({ jid, order }: { jid: string; order: number
 
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">
             {t.tx(SERVICE_BY_ID["eshram-skills"].name)}
           </h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId="d_eshram" />
-            <span className="tnum text-[11px] font-bold text-muted">
+            <span className="tnum text-[0.6875rem] font-bold text-muted">
               {t.tfmt("estMin", { min: 3 })}
             </span>
           </div>
@@ -146,7 +146,7 @@ export default function Step2Skills({ jid, order }: { jid: string; order: number
         />
       </header>
 
-      <p className="mt-3 rounded-xl border border-line bg-card px-4 py-3 text-[13.5px] font-semibold shadow-card">
+      <p className="mt-3 rounded-xl border border-line bg-card px-4 py-3 text-[0.84375rem] font-semibold shadow-card">
         ✅ {t.tx({ en: "PF settled. What’s next?", hi: "भविष्य निधि निपट गई। आगे क्या?" })}
       </p>
 
@@ -169,10 +169,10 @@ export default function Step2Skills({ jid, order }: { jid: string; order: number
                   {c.icon}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className={`block truncate text-[13.5px] font-extrabold ${active ? "text-indigo" : ""}`}>
+                  <span className={`block truncate text-[0.84375rem] font-extrabold ${active ? "text-indigo" : ""}`}>
                     {t.tx(c)}
                   </span>
-                  <span className="tnum mt-0.5 block truncate text-[11.5px] font-semibold text-muted">
+                  <span className="tnum mt-0.5 block truncate text-[0.71875rem] font-semibold text-muted">
                     {t.tx(SUB)}
                   </span>
                 </span>
@@ -196,7 +196,7 @@ export default function Step2Skills({ jid, order }: { jid: string; order: number
         onClick={submit}
         disabled={busy}
         aria-busy={busy}
-        className="mt-5 w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card disabled:opacity-80"
+        className="mt-5 w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card disabled:opacity-80"
       >
         {busy ? t.t("processing") : t.t("confirmEnrol")}
       </button>

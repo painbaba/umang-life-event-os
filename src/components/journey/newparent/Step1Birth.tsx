@@ -69,17 +69,17 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
             MP
           </div>
           <p className="eyebrow mt-3 text-muted">{t.tx({ en: "Certificate of Birth", hi: "जन्म प्रमाणपत्र" })}</p>
-          <h2 className="mt-1 break-words text-[26px] font-extrabold leading-tight tracking-tight">
+          <h2 className="mt-1 break-words text-[1.625rem] font-extrabold leading-tight tracking-tight">
             {babyName || forms[formKey]?.baby || "Aarav"}
           </h2>
-          <p className="tnum mt-2 text-[13px] font-bold text-muted">
+          <p className="tnum mt-2 text-[0.8125rem] font-bold text-muted">
             {t.tx({ en: "DOB", hi: "जन्म तिथि" })} 12 Aug 2026 · {t.tx({ en: "Reg", hi: "पंजीयन" })}{" "}
             MP/SATNA/2026/0812/0447
           </p>
-          <p className="mt-1 text-[12px] font-semibold text-muted">
+          <p className="mt-1 text-[0.75rem] font-semibold text-muted">
             {t.tx(DEPT_BY_ID["d_registrar"].name)}
           </p>
-          <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-muted">
+          <p className="mt-3 text-[0.625rem] font-bold uppercase tracking-widest text-muted">
             {t.t("mockNote")}
           </p>
         </motion.div>
@@ -94,25 +94,25 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
                   hi: "सेव हुआ · आगे के चरणों में दोबारा उपयोग होगा",
                 });
               }}
-              className="w-full rounded-2xl border border-line bg-card px-5 py-3 text-[14px] font-bold text-ink shadow-card transition-colors hover:bg-paper"
+              className="w-full rounded-2xl border border-line bg-card px-5 py-3 text-[0.875rem] font-bold text-ink shadow-card transition-colors hover:bg-paper"
             >
               📥 {t.t("saveToDigiLocker")}
             </button>
           ) : (
             <button
               disabled
-              className="w-full rounded-2xl border border-leaf/40 bg-leaf/10 px-5 py-3 text-[14px] font-bold text-leaf"
+              className="w-full rounded-2xl border border-leaf/40 bg-leaf/10 px-5 py-3 text-[0.875rem] font-bold text-leaf"
             >
               ✓ Saved
             </button>
           )}
           <button
             onClick={() => router.push(`/journey/${jid}/step/2`)}
-            className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+            className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
           >
             {t.t("continueLabel")} →
           </button>
-          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+          <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
             {nextSvc
               ? t.tx({
                   en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -121,7 +121,7 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
               : t.tx({ en: "Opens your completion summary.", hi: "आपका पूर्णता सारांश खोलता है।" })}
           </p>
         </div>
-        <p className="mt-3 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+        <p className="mt-3 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
           {t.t("neverPhotograph")}
         </p>
         <UpNext jid={jid} order={order} />
@@ -135,10 +135,10 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
 
       <header className="mb-4 flex items-start justify-between gap-2">
         <div>
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId={svc.deptId} />
-            <span className="tnum text-[11px] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
+            <span className="tnum text-[0.6875rem] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
           </div>
         </div>
         <HelpButton
@@ -171,17 +171,17 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
 
       {granted && !manual && <PrefillNote />}
 
-      <div className="rounded-xl border border-leaf/40 bg-leaf/10 px-3 py-2 text-[13px] font-bold text-leaf">
+      <div className="rounded-xl border border-leaf/40 bg-leaf/10 px-3 py-2 text-[0.8125rem] font-bold text-leaf">
         ✓ {t.t("hospitalMatch")}
       </div>
 
       <div className="mt-4 space-y-3">
         <PrefillField id="mother" formKey={formKey} label={{ en: "Mother's name", hi: "माता का नाम" }} initial={snap?.mother ?? (granted && !manual ? citizenName : "")} />
-        {manual && <p className="-mt-2 text-[11px] font-semibold text-muted">{t.t("manualHint")}</p>}
+        {manual && <p className="-mt-2 text-[0.6875rem] font-semibold text-muted">{t.t("manualHint")}</p>}
         <PrefillField id="father" formKey={formKey} label={{ en: "Father's name", hi: "पिता का नाम" }} initial={snap?.father ?? (granted && !manual ? "Rohan Sharma" : "")} />
-        {manual && <p className="-mt-2 text-[11px] font-semibold text-muted">{t.t("manualHint")}</p>}
+        {manual && <p className="-mt-2 text-[0.6875rem] font-semibold text-muted">{t.t("manualHint")}</p>}
         <PrefillField id="baby" formKey={formKey} label={{ en: "Baby's name", hi: "शिशु का नाम" }} initial={granted && !manual ? "Aarav" : ""} />
-        {manual && <p className="-mt-2 text-[11px] font-semibold text-muted">{t.t("manualHint")}</p>}
+        {manual && <p className="-mt-2 text-[0.6875rem] font-semibold text-muted">{t.t("manualHint")}</p>}
         <button
           type="button"
           role="checkbox"
@@ -192,20 +192,20 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
         >
           <span
             aria-hidden
-            className={`grid h-5 w-5 shrink-0 place-items-center rounded-md border text-[12px] font-black transition-colors duration-150 ${
+            className={`grid h-5 w-5 shrink-0 place-items-center rounded-md border text-[0.75rem] font-black transition-colors duration-150 ${
               twins ? "border-leaf bg-leaf text-white" : "border-line bg-paper text-transparent"
             }`}
           >
             ✓
           </span>
-          <span className="text-[13.5px] font-bold">
+          <span className="text-[0.84375rem] font-bold">
             {t.tx({ en: "Twins? Register both", hi: "युगल? दोनों दर्ज करें" })}
           </span>
         </button>
         {twins && (
           <>
             <PrefillField id="babyB" formKey={formKey} label={{ en: "Baby B's name", hi: "बेबी B का नाम" }} initial="Aarav · B" />
-            <p className="-mt-1 px-1 text-[11px] font-semibold leading-relaxed text-muted">
+            <p className="-mt-1 px-1 text-[0.6875rem] font-semibold leading-relaxed text-muted">
               {t.tx({
                 en: "One certificate each — both use the same hospital record. The second takes 2 extra taps at Step 1 only.",
                 hi: "हर एक का अलग प्रमाणपत्र — दोनों एक ही अस्पताल रिकॉर्ड से। दूसरे हेतु केवल चरण 1 में 2 अतिरिक्त टैप।",
@@ -217,18 +217,18 @@ export default function Step1Birth({ jid, order }: { jid: string; order: number 
 
       <div className="mt-3 grid grid-cols-2 gap-3">
         <div className="rounded-xl border border-line bg-paper px-4 py-3">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t.tx({ en: "Date of birth", hi: "जन्म तिथि" })}</p>
-          <p className="tnum mt-0.5 text-[15px] font-bold">{snap?.dob ?? "12 Aug 2026"}</p>
+          <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.tx({ en: "Date of birth", hi: "जन्म तिथि" })}</p>
+          <p className="tnum mt-0.5 text-[0.9375rem] font-bold">{snap?.dob ?? "12 Aug 2026"}</p>
         </div>
         <div className="rounded-xl border border-line bg-paper px-4 py-3">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t.tx({ en: "Place of birth", hi: "जन्म स्थान" })}</p>
-          <p className="mt-0.5 text-[15px] font-bold">{snap?.hosp ?? t.tx({ en: "District Hospital Satna", hi: "ज़िला अस्पताल सतना" })}</p>
+          <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.tx({ en: "Place of birth", hi: "जन्म स्थान" })}</p>
+          <p className="mt-0.5 text-[0.9375rem] font-bold">{snap?.hosp ?? t.tx({ en: "District Hospital Satna", hi: "ज़िला अस्पताल सतना" })}</p>
         </div>
       </div>
 
       {granted && !manual && (
         <div className="mt-4">
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted">{t.t("usingDoc")}</p>
+          <p className="mb-2 text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.t("usingDoc")}</p>
           <div className="flex flex-wrap gap-2">
             <ReuseDocChip docLabel="Aadhaar XXXX XXXX 4321" />
             <ReuseDocChip docLabel={t.tx({ en: "Address proof", hi: "पते का प्रमाण" })} />

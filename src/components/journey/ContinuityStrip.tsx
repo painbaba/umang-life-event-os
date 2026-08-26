@@ -46,10 +46,10 @@ export default function ContinuityStrip({
         role="status"
         className="ticket-edge mb-4 flex items-center justify-between gap-2 rounded-xl border border-line bg-card px-4 py-2 shadow-card"
       >
-        <p className="text-[12.5px] font-extrabold tracking-tight">
+        <p className="text-[0.78125rem] font-extrabold tracking-tight">
           {t.tfmt("stepOf", { x: current, n: total })}
         </p>
-        <p className="truncate text-[11px] font-semibold text-muted">
+        <p className="truncate text-[0.6875rem] font-semibold text-muted">
           {pendingNote ?? `${done}/${total} ✓`}
         </p>
       </div>

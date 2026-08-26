@@ -140,7 +140,7 @@ export default function OnboardPage() {
         <p
           role="status"
           aria-live="polite"
-          className="mt-2 text-[11px] font-bold uppercase tracking-widest text-muted"
+          className="mt-2 text-[0.6875rem] font-bold uppercase tracking-widest text-muted"
         >
           {lang === "en"
             ? `Step ${step} of 3 — ${tx(stepTitle)}`

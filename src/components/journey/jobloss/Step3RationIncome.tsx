@@ -46,14 +46,14 @@ export default function Step3RationIncome({ jid, order }: { jid: string; order: 
           >
             ⏳
           </motion.span>
-          <p className="mt-3 text-[15px] font-extrabold tracking-tight">{t.t("externalPendingNote")}</p>
+          <p className="mt-3 text-[0.9375rem] font-extrabold tracking-tight">{t.t("externalPendingNote")}</p>
           <p className="mt-1 text-xs font-semibold text-muted">{t.t("remindLine")}</p>
           <div className="mt-2"><ExplainStatus status="external_pending" deptShort="MP F&CS" slaDays={7} serviceEn="Ration Card Income Update" lang={t.lang} /></div>
         </motion.article>
 
         <div className="mt-4 rounded-2xl border border-line bg-card p-4 shadow-card">
-          <p className="text-[13px] font-bold leading-relaxed">🏠 {t.t("offlineEscape")}</p>
-          <ul className="mt-2 space-y-1.5 pl-1 text-[12.5px] font-semibold text-muted">
+          <p className="text-[0.8125rem] font-bold leading-relaxed">🏠 {t.t("offlineEscape")}</p>
+          <ul className="mt-2 space-y-1.5 pl-1 text-[0.78125rem] font-semibold text-muted">
             <li className="flex items-start gap-2">
               <span aria-hidden>📄</span>
               {t.tx({ en: "Aadhaar copy", hi: "आधार की प्रति" })}
@@ -74,11 +74,11 @@ export default function Step3RationIncome({ jid, order }: { jid: string; order: 
           </button>
           <button
             onClick={() => router.push(`/journey/${jid}/complete`)}
-            className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+            className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
           >
             {t.t("continueLabel")}
           </button>
-          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+          <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
             {nextSvc
               ? t.tx({
                   en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -105,12 +105,12 @@ export default function Step3RationIncome({ jid, order }: { jid: string; order: 
 
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">
             {t.tx(SERVICE_BY_ID["ration-income-update"].name)}
           </h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId="d_mp_fcs" />
-            <span className="tnum text-[11px] font-bold text-muted">
+            <span className="tnum text-[0.6875rem] font-bold text-muted">
               {t.tfmt("estMin", { min: 4 })}
             </span>
           </div>
@@ -141,7 +141,7 @@ export default function Step3RationIncome({ jid, order }: { jid: string; order: 
       </div>
 
       <div className="mt-4 rounded-2xl border border-line bg-card p-4 shadow-card">
-        <dl className="space-y-2.5 text-[13px]">
+        <dl className="space-y-2.5 text-[0.8125rem]">
           <div className="flex items-center justify-between gap-3">
             <dt className="font-semibold text-muted">{t.tx({ en: "Ration card", hi: "राशन कार्ड" })}</dt>
             <dd className="tnum min-w-0 truncate font-extrabold">MP/RC/485001/**77</dd>
@@ -168,7 +168,7 @@ export default function Step3RationIncome({ jid, order }: { jid: string; order: 
                 role="radio"
                 aria-checked={active}
                 onClick={() => setBand(b.id)}
-                className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[13.5px] font-bold shadow-card transition-colors ${
+                className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[0.84375rem] font-bold shadow-card transition-colors ${
                   active ? "border-indigo bg-indigo/5 text-indigo" : "border-line bg-card hover:border-indigo/40"
                 }`}
               >
@@ -187,7 +187,7 @@ export default function Step3RationIncome({ jid, order }: { jid: string; order: 
         </div>
       </fieldset>
 
-      <p className="tnum mt-3 flex items-center gap-1.5 text-[12px] font-semibold text-muted">
+      <p className="tnum mt-3 flex items-center gap-1.5 text-[0.75rem] font-semibold text-muted">
         <span aria-hidden>⏱️</span>
         {t.tfmt("slaDays", { d: 7 })}
       </p>

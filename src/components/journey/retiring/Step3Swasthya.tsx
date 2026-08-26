@@ -59,16 +59,16 @@ export default function Step3Swasthya({ jid, order }: { jid: string; order: numb
           >
             ⏳
           </motion.span>
-          <p className="mt-3 text-[15px] font-extrabold tracking-tight">{t.tx(PENDING_MSG)}</p>
+          <p className="mt-3 text-[0.9375rem] font-extrabold tracking-tight">{t.tx(PENDING_MSG)}</p>
           <p className="mt-1 text-xs font-semibold text-muted">{t.t("remindLine")}</p>
           <div className="mt-2"><ExplainStatus status="external_pending" deptShort="MoHFW" slaDays={7} serviceEn="Swasthya Health Cover Enrolment" lang={t.lang} /></div>
         </motion.article>
 
         <div className="mt-4 rounded-2xl border border-line bg-card p-4 shadow-card">
-          <p className="text-[13px] font-bold leading-relaxed">
+          <p className="text-[0.8125rem] font-bold leading-relaxed">
             🏢 {t.tx({ en: "Carry these 2 documents to the CSC centre:", hi: "इन 2 दस्तावेज़ों के साथ सीएससी केंद्र जाएँ:" })}
           </p>
-          <ul className="mt-2 space-y-1.5 pl-1 text-[12.5px] font-semibold text-muted">
+          <ul className="mt-2 space-y-1.5 pl-1 text-[0.78125rem] font-semibold text-muted">
             <li className="flex items-start gap-2">
               <span aria-hidden>📄</span>
               {t.tx({ en: "Aadhaar copy", hi: "आधार की प्रति" })}
@@ -89,11 +89,11 @@ export default function Step3Swasthya({ jid, order }: { jid: string; order: numb
           </button>
           <button
             onClick={() => router.push(`/journey/${jid}/complete`)}
-            className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+            className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
           >
             {t.t("continueLabel")}
           </button>
-          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+          <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
             {nextSvc
               ? t.tx({
                   en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -120,10 +120,10 @@ export default function Step3Swasthya({ jid, order }: { jid: string; order: numb
 
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId={svc.deptId} />
-            <span className="tnum text-[11px] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
+            <span className="tnum text-[0.6875rem] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
           </div>
         </div>
         <HelpButton
@@ -155,12 +155,12 @@ export default function Step3Swasthya({ jid, order }: { jid: string; order: numb
       </header>
 
       <section className="mt-4 rounded-2xl border border-line bg-card p-4 shadow-card">
-        <p className="text-center text-[13px] font-extrabold">{t.tx({ en: "Family cover · 3 members", hi: "परिवार कवच · 3 सदस्य" })}</p>
+        <p className="text-center text-[0.8125rem] font-extrabold">{t.tx({ en: "Family cover · 3 members", hi: "परिवार कवच · 3 सदस्य" })}</p>
         <ul aria-label={t.tx({ en: "Covered members", hi: "शामिल सदस्य" })} className="mt-3 flex flex-wrap items-center justify-center gap-2">
           {MEMBERS.map((m) => (
             <li
               key={m.name}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1.5 text-[12.5px] font-bold"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1.5 text-[0.78125rem] font-bold"
             >
               <span aria-hidden>{m.icon}</span> {m.name} ✓
             </li>
@@ -170,7 +170,7 @@ export default function Step3Swasthya({ jid, order }: { jid: string; order: numb
 
       <div className="ticket-edge mt-4 rounded-2xl border border-line bg-card p-4 text-center shadow-card stamp-seal">
         <p className="eyebrow text-marigold">{t.tx({ en: "Coverage", hi: "कवच" })}</p>
-        <p className="tnum mt-1 text-[28px] font-black leading-none tracking-tight">
+        <p className="tnum mt-1 text-[1.75rem] font-black leading-none tracking-tight">
           ₹5,00,000 <span className="text-sm font-bold text-muted">/ {t.tx({ en: "year family cover", hi: "वर्ष परिवार कवच" })}</span>{" "}
           <span className="text-xs font-bold text-muted">{t.t("mockNote")}</span>
         </p>
@@ -187,7 +187,7 @@ export default function Step3Swasthya({ jid, order }: { jid: string; order: numb
                 role="radio"
                 aria-checked={active}
                 onClick={() => setCover(o.id)}
-                className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[13.5px] font-bold shadow-card transition-colors ${
+                className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[0.84375rem] font-bold shadow-card transition-colors ${
                   active ? "border-indigo bg-indigo/5 text-indigo" : "border-line bg-card hover:border-indigo/40"
                 }`}
               >
@@ -206,7 +206,7 @@ export default function Step3Swasthya({ jid, order }: { jid: string; order: numb
         </div>
       </fieldset>
 
-      <p className="tnum mt-3 flex items-center gap-1.5 px-1 text-[12px] font-semibold text-muted">
+      <p className="tnum mt-3 flex items-center gap-1.5 px-1 text-[0.75rem] font-semibold text-muted">
         <span aria-hidden>⏱️</span>
         {t.tfmt("slaDays", { d: svc.slaDays ?? 7 })}
       </p>

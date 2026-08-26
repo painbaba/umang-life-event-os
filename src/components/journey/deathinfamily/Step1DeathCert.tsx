@@ -51,17 +51,17 @@ export default function Step1DeathCert({ jid, order }: { jid: string; order: num
           className="rounded-2xl border border-line bg-card p-5 text-center shadow-card"
         >
           <p className="eyebrow text-muted">{t.tx({ en: "CERTIFICATE OF DEATH", hi: "मृत्यु प्रमाणपत्र" })}</p>
-          <h2 className="mt-1.5 break-words text-[24px] font-extrabold leading-tight tracking-tight">
+          <h2 className="mt-1.5 break-words text-[1.5rem] font-extrabold leading-tight tracking-tight">
             {deceasedName || "Ramesh Sharma"}
           </h2>
-          <p className="tnum mt-2 text-[13px] font-bold text-muted">
+          <p className="tnum mt-2 text-[0.8125rem] font-bold text-muted">
             {t.tx({ en: "Died", hi: "निधन" })} 10 Aug 2026 · {t.tx({ en: "Reg", hi: "पंजीयन" })}{" "}
             MP/SATNA/2026/DC/**09
           </p>
-          <p className="mt-1 text-[12px] font-semibold text-muted">
+          <p className="mt-1 text-[0.75rem] font-semibold text-muted">
             {t.tx(DEPT_BY_ID["d_registrar"].name)}
           </p>
-          <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-muted">
+          <p className="mt-3 text-[0.625rem] font-bold uppercase tracking-widest text-muted">
             {t.t("mockNote")}
           </p>
         </motion.div>
@@ -76,25 +76,25 @@ export default function Step1DeathCert({ jid, order }: { jid: string; order: num
                   hi: "सेव हुआ · आगे के चरणों में दोबारा उपयोग होगा",
                 });
               }}
-              className="w-full rounded-2xl border border-line bg-card px-5 py-3 text-[14px] font-bold text-ink shadow-card transition-colors hover:bg-paper"
+              className="w-full rounded-2xl border border-line bg-card px-5 py-3 text-[0.875rem] font-bold text-ink shadow-card transition-colors hover:bg-paper"
             >
               📥 {t.t("saveToDigiLocker")}
             </button>
           ) : (
             <button
               disabled
-              className="w-full rounded-2xl border border-leaf/40 bg-leaf/10 px-5 py-3 text-[14px] font-bold text-leaf"
+              className="w-full rounded-2xl border border-leaf/40 bg-leaf/10 px-5 py-3 text-[0.875rem] font-bold text-leaf"
             >
               ✓ Saved
             </button>
           )}
           <button
             onClick={() => router.push(`/journey/${jid}/step/2`)}
-            className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+            className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
           >
             {t.t("continueLabel")} →
           </button>
-          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+          <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
             {nextSvc
               ? t.tx({
                   en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -103,7 +103,7 @@ export default function Step1DeathCert({ jid, order }: { jid: string; order: num
               : t.tx({ en: "Opens your completion summary.", hi: "आपका पूर्णता सारांश खोलता है।" })}
           </p>
         </div>
-        <p className="mt-3 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+        <p className="mt-3 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
           {t.tx({
             en: "This certificate now attaches itself to every next step — you won't need photocopies.",
             hi: "यह प्रमाणपत्र अब हर अगले चरण में अपने आप जुड़ जाता है — फोटोकॉपी की ज़रूरत नहीं।",
@@ -120,10 +120,10 @@ export default function Step1DeathCert({ jid, order }: { jid: string; order: num
 
       <header className="mb-4 flex items-start justify-between gap-2">
         <div>
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId={svc.deptId} />
-            <span className="tnum text-[11px] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
+            <span className="tnum text-[0.6875rem] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
           </div>
         </div>
         <HelpButton
@@ -154,7 +154,7 @@ export default function Step1DeathCert({ jid, order }: { jid: string; order: num
         />
       </header>
 
-      <p className="mb-3 text-[13.5px] font-semibold leading-relaxed text-muted">
+      <p className="mb-3 text-[0.84375rem] font-semibold leading-relaxed text-muted">
         {t.tx({
           en: "We're sorry for your loss. This takes about five minutes.",
           hi: "हमारी सहानुभूति है। इसमें लगभग पाँच मिनट लगेंगे।",
@@ -163,7 +163,7 @@ export default function Step1DeathCert({ jid, order }: { jid: string; order: num
 
       {granted && !manual && <PrefillNote />}
 
-      <div className="rounded-xl border border-line bg-paper px-3 py-2 text-[13px] font-bold text-muted">
+      <div className="rounded-xl border border-line bg-paper px-3 py-2 text-[0.8125rem] font-bold text-muted">
         ✓ {t.tx({ en: "Municipal death record matched", hi: "नगर निगम मृत्यु रिकॉर्ड मिला" })}
       </div>
 
@@ -174,17 +174,17 @@ export default function Step1DeathCert({ jid, order }: { jid: string; order: num
           label={{ en: "Name of the deceased", hi: "स्वर्गीय का नाम" }}
           initial={granted && !manual ? "Ramesh Sharma" : ""}
         />
-        {manual && <p className="-mt-2 text-[11px] font-semibold text-muted">{t.t("manualHint")}</p>}
+        {manual && <p className="-mt-2 text-[0.6875rem] font-semibold text-muted">{t.t("manualHint")}</p>}
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-3">
         <div className="rounded-xl border border-line bg-paper px-4 py-3">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t.tx({ en: "Date of death", hi: "मृत्यु तिथि" })}</p>
-          <p className="tnum mt-0.5 text-[15px] font-bold">10 Aug 2026</p>
+          <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.tx({ en: "Date of death", hi: "मृत्यु तिथि" })}</p>
+          <p className="tnum mt-0.5 text-[0.9375rem] font-bold">10 Aug 2026</p>
         </div>
         <div className="rounded-xl border border-line bg-paper px-4 py-3">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t.tx({ en: "Place", hi: "स्थान" })}</p>
-          <p className="mt-0.5 text-[15px] font-bold">{t.tx({ en: "District Hospital Satna", hi: "ज़िला अस्पताल सतना" })}</p>
+          <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.tx({ en: "Place", hi: "स्थान" })}</p>
+          <p className="mt-0.5 text-[0.9375rem] font-bold">{t.tx({ en: "District Hospital Satna", hi: "ज़िला अस्पताल सतना" })}</p>
         </div>
       </div>
 
@@ -199,7 +199,7 @@ export default function Step1DeathCert({ jid, order }: { jid: string; order: num
                 role="radio"
                 aria-checked={active}
                 onClick={() => setRelation(r.id)}
-                className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[13.5px] font-bold shadow-card transition-colors ${
+                className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[0.84375rem] font-bold shadow-card transition-colors ${
                   active ? "border-indigo bg-indigo/5 text-indigo" : "border-line bg-card hover:border-indigo/40"
                 }`}
               >
@@ -220,7 +220,7 @@ export default function Step1DeathCert({ jid, order }: { jid: string; order: num
 
       {granted && !manual && (
         <div className="mt-4">
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted">{t.t("usingDoc")}</p>
+          <p className="mb-2 text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.t("usingDoc")}</p>
           <div className="flex flex-wrap gap-2">
             <ReuseDocChip docLabel="Aadhaar XXXX XXXX 4321" />
             <ReuseDocChip docLabel={t.tx({ en: "Address proof", hi: "पते का प्रमाण" })} />

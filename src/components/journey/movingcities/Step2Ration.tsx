@@ -53,18 +53,18 @@ export default function Step2Ration({ jid, order }: { jid: string; order: number
           >
             ✓
           </span>
-          <h2 className="mt-3 text-[17px] font-extrabold tracking-tight">{t.tx(L.requestSubmitted)}</h2>
-          <p className="tnum mt-2 inline-block rounded-lg bg-paper px-3 py-1.5 text-[13px] font-bold text-muted">
+          <h2 className="mt-3 text-[1.0625rem] font-extrabold tracking-tight">{t.tx(L.requestSubmitted)}</h2>
+          <p className="tnum mt-2 inline-block rounded-lg bg-paper px-3 py-1.5 text-[0.8125rem] font-bold text-muted">
             {t.t("refId")}: RCTRF/2026/MP/**34
           </p>
         </motion.div>
         <button
           onClick={() => router.push(`/journey/${jid}/step/3`)}
-          className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+          className="mt-4 w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
         >
           {t.t("continueLabel")} →
         </button>
-        <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+        <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
           {nextSvc
             ? t.tx({
                 en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -83,10 +83,10 @@ export default function Step2Ration({ jid, order }: { jid: string; order: number
 
       <header className="mb-4 flex items-start justify-between gap-2">
         <div>
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId={svc.deptId} />
-            <span className="tnum text-[11px] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
+            <span className="tnum text-[0.6875rem] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
           </div>
         </div>
         <HelpButton
@@ -122,15 +122,15 @@ export default function Step2Ration({ jid, order }: { jid: string; order: number
       </div>
 
       <section className="mt-4 rounded-2xl border border-line bg-card p-4 shadow-card">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t.tx(L.rationCard)}</p>
-        <p className="tnum mt-1 text-[15px] font-extrabold tracking-tight">MP/RC/485001/**77</p>
+        <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.tx(L.rationCard)}</p>
+        <p className="tnum mt-1 text-[0.9375rem] font-extrabold tracking-tight">MP/RC/485001/**77</p>
         <div className="mt-2 space-y-1">
-          <p className="text-[13px] font-semibold text-muted">👨‍👩‍👧 {t.tx(L.family)}</p>
-          <p className="text-[13px] font-semibold text-muted">🏠 {t.tx(L.moveLine)}</p>
+          <p className="text-[0.8125rem] font-semibold text-muted">👨‍👩‍👧 {t.tx(L.family)}</p>
+          <p className="text-[0.8125rem] font-semibold text-muted">🏠 {t.tx(L.moveLine)}</p>
         </div>
       </section>
 
-      <p className="tnum mt-3 px-1 text-center text-[12px] font-bold text-muted">🗓️ {t.tfmt("slaDays", { d: 15 })}</p>
+      <p className="tnum mt-3 px-1 text-center text-[0.75rem] font-bold text-muted">🗓️ {t.tfmt("slaDays", { d: 15 })}</p>
 
       <div key={shakeKey} className={`mt-4 ${shakeKey > 0 ? "animate-shake" : ""}`}>
         <button
@@ -144,17 +144,17 @@ export default function Step2Ration({ jid, order }: { jid: string; order: number
         >
           <span
             aria-hidden
-            className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 text-[13px] font-black ${
+            className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 text-[0.8125rem] font-black ${
               declared ? "border-indigo bg-indigo text-white" : "border-line bg-card text-transparent"
             }`}
           >
             ✓
           </span>
-          <span className="text-[13px] font-semibold leading-snug">{t.t("declaration")}</span>
+          <span className="text-[0.8125rem] font-semibold leading-snug">{t.t("declaration")}</span>
         </button>
       </div>
       {error && (
-        <p role="alert" className="mt-2 text-[12.5px] font-bold text-berry">
+        <p role="alert" className="mt-2 text-[0.78125rem] font-bold text-berry">
           {t.t("declarationError")}
         </p>
       )}

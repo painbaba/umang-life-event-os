@@ -33,7 +33,7 @@ export default function ProcessingButton({
         }, reduceMotion ? 120 : doneMs);
       }}
       aria-busy={busy}
-      className={`relative w-full overflow-hidden rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card transition-colors hover:bg-ink/90 disabled:opacity-80 ${className}`}
+      className={`relative w-full overflow-hidden rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card transition-colors hover:bg-ink/90 disabled:opacity-80 ${className}`}
     >
       {busy ? (
         <span className="flex items-center justify-center gap-2">
@@ -58,7 +58,7 @@ export function ReuseDocChip({ docLabel, onOpen }: { docLabel: string; onOpen?: 
   return (
     <button
       onClick={onOpen ?? (() => useApp.getState().toast(UI.reusedToast))}
-      className="inline-flex items-center gap-1.5 rounded-full border border-leaf/40 bg-leaf/10 px-3 py-1 text-[11px] font-bold text-leaf transition-colors hover:bg-leaf/20"
+      className="inline-flex items-center gap-1.5 rounded-full border border-leaf/40 bg-leaf/10 px-3 py-1 text-[0.6875rem] font-bold text-leaf transition-colors hover:bg-leaf/20"
     >
       <span aria-hidden>📎</span>
       {docLabel} · {t.t("reuseChip")}

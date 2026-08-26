@@ -11,7 +11,7 @@ export default function DeptChip({ deptId }: { deptId: string }) {
   return (
     <span className="inline-flex items-center gap-1.5">
       <span
-        className={`rounded px-1.5 py-0.5 text-[9.5px] font-black tracking-widest text-white ${
+        className={`rounded px-1.5 py-0.5 text-[0.59375rem] font-black tracking-widest text-white ${
           central ? "bg-indigo" : "bg-leaf"
         }`}
       >

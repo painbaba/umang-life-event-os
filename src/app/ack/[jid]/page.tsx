@@ -105,7 +105,7 @@ export default function AckSlipPage({ params }: { params: { jid: string } }) {
           <p className="text-lg font-extrabold">{t.tx({ en: "Unknown journey", hi: "अज्ञात यात्रा" })}</p>
           <Link
             href="/"
-            className="mt-3 inline-block text-[13px] font-bold text-muted underline underline-offset-4 hover:text-ink"
+            className="mt-3 inline-block text-[0.8125rem] font-bold text-muted underline underline-offset-4 hover:text-ink"
           >
             ← {t.t("backHome")}
           </Link>
@@ -128,7 +128,7 @@ export default function AckSlipPage({ params }: { params: { jid: string } }) {
           </p>
           <Link
             href="/"
-            className="mt-3 inline-block text-[13px] font-bold text-muted underline underline-offset-4 hover:text-ink"
+            className="mt-3 inline-block text-[0.8125rem] font-bold text-muted underline underline-offset-4 hover:text-ink"
           >
             ← {t.t("backHome")}
           </Link>
@@ -148,14 +148,14 @@ export default function AckSlipPage({ params }: { params: { jid: string } }) {
       <div className="no-print mx-auto flex max-w-xl items-center justify-between gap-3 pt-6">
         <button
           onClick={() => router.back()}
-          className="rounded-2xl border border-line px-4 py-2.5 text-[13px] font-bold text-muted transition-colors hover:bg-paper"
+          className="rounded-2xl border border-line px-4 py-2.5 text-[0.8125rem] font-bold text-muted transition-colors hover:bg-paper"
         >
           ← {t.tx({ en: "Back", hi: "वापस" })}
         </button>
         <button
           onClick={() => window.print()}
           data-testid="ack-print"
-          className="rounded-2xl bg-ink px-5 py-2.5 text-[13px] font-extrabold text-white shadow-card"
+          className="rounded-2xl bg-ink px-5 py-2.5 text-[0.8125rem] font-extrabold text-white shadow-card"
         >
           🖨️ {t.tx({ en: "Print / Save as PDF", hi: "प्रिंट / PDF सेव करें" })}
         </button>
@@ -167,26 +167,26 @@ export default function AckSlipPage({ params }: { params: { jid: string } }) {
         className="mx-auto my-8 max-w-xl rounded-2xl border border-line bg-card p-8 shadow-card"
       >
         <div className="flex items-center justify-between">
-          <span className="text-[13px] font-black tracking-tight">{t.t("appName")}</span>
-          <span className="rounded-full border border-line px-2 py-0.5 text-[9.5px] font-black uppercase tracking-wider text-muted">
+          <span className="text-[0.8125rem] font-black tracking-tight">{t.t("appName")}</span>
+          <span className="rounded-full border border-line px-2 py-0.5 text-[0.59375rem] font-black uppercase tracking-wider text-muted">
             {t.tx({ en: "Concept demo", hi: "कॉन्सेप्ट डेमो" })}
           </span>
         </div>
 
-        <h1 className="mt-5 text-[22px] font-extrabold leading-tight tracking-tight">
+        <h1 className="mt-5 text-[1.375rem] font-extrabold leading-tight tracking-tight">
           {t.tx({ en: "Acknowledgement Slip", hi: "पावती पर्ची" })}
         </h1>
-        <p className="text-[13px] font-bold text-muted">{t.tx(journey.planTitle)}</p>
-        <p className="mt-1.5 text-[12px] font-semibold text-muted">
+        <p className="text-[0.8125rem] font-bold text-muted">{t.tx(journey.planTitle)}</p>
+        <p className="mt-1.5 text-[0.75rem] font-semibold text-muted">
           {t.tx({
             en: `${citizenName} · Ward 12, Satna, MP 485001 · ${activeProfile === "fresh" ? "fresh account" : "demo account"}`,
             hi: `${citizenName} · वार्ड 12, सतना, मप्र 485001 · ${activeProfile === "fresh" ? "ताज़ा खाता" : "डेमो खाता"}`,
           })}
         </p>
 
-        <table className="tnum mt-4 w-full border-collapse text-left text-[12.5px]">
+        <table className="tnum mt-4 w-full border-collapse text-left text-[0.78125rem]">
           <thead>
-            <tr className="border-b border-line text-[10.5px] uppercase tracking-wider text-muted">
+            <tr className="border-b border-line text-[0.65625rem] uppercase tracking-wider text-muted">
               <th scope="col" className="py-2 pr-2 font-bold">#</th>
               <th scope="col" className="py-2 pr-2 font-bold">{t.tx({ en: "Service", hi: "सेवा" })}</th>
               <th scope="col" className="py-2 pr-2 font-bold">{t.tx({ en: "Department", hi: "विभाग" })}</th>
@@ -199,21 +199,21 @@ export default function AckSlipPage({ params }: { params: { jid: string } }) {
               <tr key={r.order} className="border-b border-line align-top">
                 <td className="py-2.5 pr-2 font-extrabold">{r.order}</td>
                 <td className="py-2.5 pr-2 font-semibold">{r.service}</td>
-                <td className="py-2.5 pr-2 text-[11.5px] font-semibold text-muted">{r.dept}</td>
+                <td className="py-2.5 pr-2 text-[0.71875rem] font-semibold text-muted">{r.dept}</td>
                 <td className="py-2.5 pr-2">
                   <span
-                    className={`inline-block whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-extrabold ${statusCls(r.status)}`}
+                    className={`inline-block whitespace-nowrap rounded-full px-2 py-0.5 text-[0.6875rem] font-extrabold ${statusCls(r.status)}`}
                   >
                     {t.t(STATUS_KEY[r.status])}
                   </span>
                 </td>
-                <td className="py-2.5 text-[11px] text-muted">{fmtWhen(r.at)}</td>
+                <td className="py-2.5 text-[0.6875rem] text-muted">{fmtWhen(r.at)}</td>
               </tr>
             ))}
           </tbody>
           <tfoot>
             <tr>
-              <td colSpan={5} className="pt-3 text-right text-[12px] font-extrabold">
+              <td colSpan={5} className="pt-3 text-right text-[0.75rem] font-extrabold">
                 {t.tx({
                   en: `${doneCount} done · ${pendingCount} pending`,
                   hi: `${doneCount} पूरे · ${pendingCount} लंबित`,
@@ -224,7 +224,7 @@ export default function AckSlipPage({ params }: { params: { jid: string } }) {
         </table>
 
         <div className="mt-6 flex items-end justify-between gap-6 border-t border-line pt-4">
-          <p className="text-[11.5px] font-semibold leading-relaxed text-muted">
+          <p className="text-[0.71875rem] font-semibold leading-relaxed text-muted">
             {t.tx({ en: "Verify: SHA-256 of ledger JSON", hi: "सत्यापन: लेज़र JSON का SHA-256" })}
             <br />
             <span className="break-all font-black text-ink">
@@ -236,17 +236,17 @@ export default function AckSlipPage({ params }: { params: { jid: string } }) {
           ) : (
             <div
               aria-hidden
-              className="grid h-[180px] w-[180px] shrink-0 place-items-center rounded-xl border border-dashed border-line text-[11px] font-bold text-muted"
+              className="grid h-[180px] w-[180px] shrink-0 place-items-center rounded-xl border border-dashed border-line text-[0.6875rem] font-bold text-muted"
             >
               …
             </div>
           )}
         </div>
 
-        <p className="tnum mt-6 border-t border-line pt-3 text-[11px] font-semibold text-muted">
+        <p className="tnum mt-6 border-t border-line pt-3 text-[0.6875rem] font-semibold text-muted">
           {t.tx({ en: "Generated at", hi: "जारी समय" })}: {new Date(data.generatedAt).toLocaleString(locale)}
         </p>
-        <p className="mt-1 text-[11px] font-semibold text-muted">
+        <p className="mt-1 text-[0.6875rem] font-semibold text-muted">
           {t.tx({
             en: "Concept demo — not an official government product · all data mocked",
             hi: "कॉन्सेप्ट डेमो — कोई आधिकारिक सरकारी उत्पाद नहीं · सभी डेटा मॉक",

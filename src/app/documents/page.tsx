@@ -33,7 +33,7 @@ export default function DocumentsPage() {
   return (
     <div className="px-4 pt-5 pb-8">
       <header>
-        <h1 className="text-[24px] font-extrabold leading-tight tracking-tight">{t.t("docsTitle")}</h1>
+        <h1 className="text-[1.5rem] font-extrabold leading-tight tracking-tight">{t.t("docsTitle")}</h1>
         <p className="mt-1 text-sm text-muted">{t.t("docsSub")}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <span className="tnum rounded-full border border-line bg-card px-3 py-1 text-xs font-bold shadow-card">
@@ -75,7 +75,7 @@ export default function DocumentsPage() {
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="truncate text-[14px] font-extrabold tracking-tight">
+                          <p className="truncate text-[0.875rem] font-extrabold tracking-tight">
                             {t.tx(doc.type)}
                           </p>
                           <p className="tnum mt-0.5 truncate text-xs font-bold text-muted">
@@ -83,19 +83,19 @@ export default function DocumentsPage() {
                           </p>
                         </div>
                         {usedCount > 0 ? (
-                          <span className="tnum shrink-0 rounded-full bg-leaf/10 px-2.5 py-0.5 text-[10px] font-bold text-leaf">
+                          <span className="tnum shrink-0 rounded-full bg-leaf/10 px-2.5 py-0.5 text-[0.625rem] font-bold text-leaf">
                             {t.tfmt("usedInApps", { n: usedCount })}
                           </span>
                         ) : (
-                          <span className="shrink-0 rounded-full bg-paper px-2.5 py-0.5 text-[10px] font-bold text-muted">
+                          <span className="shrink-0 rounded-full bg-paper px-2.5 py-0.5 text-[0.625rem] font-bold text-muted">
                             {t.t("notUsedYet")}
                           </span>
                         )}
                       </div>
-                      <p className="tnum mt-1 text-[11px] font-semibold text-muted">
+                      <p className="tnum mt-1 text-[0.6875rem] font-semibold text-muted">
                         {t.tx({ en: "Issued", hi: "जारी" })}: {fmtDate(doc.issuedOn)}
                       </p>
-                      <p className="mt-1.5 flex items-start gap-1 text-[11px] font-medium leading-relaxed text-muted">
+                      <p className="mt-1.5 flex items-start gap-1 text-[0.6875rem] font-medium leading-relaxed text-muted">
                         <span aria-hidden>🔒</span> {t.tx(doc.sourceNote)}
                       </p>
                       <button
@@ -122,7 +122,7 @@ export default function DocumentsPage() {
       )}
 
       <div className="mt-7 rounded-2xl border border-line bg-card p-4 shadow-card">
-        <p className="flex items-start gap-2 text-[12px] font-semibold leading-relaxed text-muted">
+        <p className="flex items-start gap-2 text-[0.75rem] font-semibold leading-relaxed text-muted">
           <span aria-hidden>☎️</span> {t.t("helpline")}
         </p>
       </div>

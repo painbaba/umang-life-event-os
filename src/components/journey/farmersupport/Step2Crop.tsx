@@ -53,7 +53,7 @@ export default function Step2Crop({ jid, order }: { jid: string; order: number }
           >
             ⏳
           </motion.span>
-          <p className="mt-3 text-[15px] font-extrabold tracking-tight">
+          <p className="mt-3 text-[0.9375rem] font-extrabold tracking-tight">
             {t.tx({
               en: "External pending · PMFBY verification (typically 7 days)",
               hi: "बाहरी सत्यापन लंबित · पीएमएफबीवाई (आमतौर पर 7 दिन)",
@@ -65,14 +65,14 @@ export default function Step2Crop({ jid, order }: { jid: string; order: number }
         </motion.article>
 
         <div className="mt-4 rounded-2xl border border-line bg-card p-4 shadow-card">
-          <p className="text-[13px] font-bold leading-relaxed">
+          <p className="text-[0.8125rem] font-bold leading-relaxed">
             🏠{" "}
             {t.tx({
               en: "Prefer offline? Carry these 2 documents to the CSC:",
               hi: "ऑफलाइन पसंद है? ये 2 दस्तावेज़ लेकर सीएससी जाएँ:",
             })}
           </p>
-          <ul className="mt-2 space-y-1.5 pl-1 text-[12.5px] font-semibold text-muted">
+          <ul className="mt-2 space-y-1.5 pl-1 text-[0.78125rem] font-semibold text-muted">
             <li className="flex items-start gap-2">
               <span aria-hidden>📄</span>
               {t.tx({ en: "Aadhaar copy", hi: "आधार की प्रति" })}
@@ -93,11 +93,11 @@ export default function Step2Crop({ jid, order }: { jid: string; order: number }
           </button>
           <button
             onClick={() => router.push(`/journey/${jid}/complete`)}
-            className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+            className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
           >
             {t.t("continueLabel")}
           </button>
-          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+          <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
             {nextSvc
               ? t.tx({
                   en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -122,12 +122,12 @@ export default function Step2Crop({ jid, order }: { jid: string; order: number }
 
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">
             {t.tx(SERVICE_BY_ID["crop-insurance-enrol"].name)}
           </h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId="d_moafo" />
-            <span className="tnum text-[11px] font-bold text-muted">
+            <span className="tnum text-[0.6875rem] font-bold text-muted">
               {t.tfmt("estMin", { min: 4 })}
             </span>
           </div>
@@ -168,7 +168,7 @@ export default function Step2Crop({ jid, order }: { jid: string; order: number }
                 role="radio"
                 aria-checked={active}
                 onClick={() => setSeason(s.id)}
-                className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-left text-[13px] font-bold shadow-card transition-colors ${
+                className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-left text-[0.8125rem] font-bold shadow-card transition-colors ${
                   active ? "border-indigo bg-indigo/5 text-indigo" : "border-line bg-card hover:border-indigo/40"
                 }`}
               >
@@ -205,7 +205,7 @@ export default function Step2Crop({ jid, order }: { jid: string; order: number }
                 <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-paper text-base">
                   {c.icon}
                 </span>
-                <span className={`min-w-0 flex-1 truncate text-[13px] font-extrabold ${active ? "text-indigo" : ""}`}>
+                <span className={`min-w-0 flex-1 truncate text-[0.8125rem] font-extrabold ${active ? "text-indigo" : ""}`}>
                   {t.tx(c)}
                 </span>
                 <span
@@ -224,10 +224,10 @@ export default function Step2Crop({ jid, order }: { jid: string; order: number }
 
       <div className="mt-5 rounded-2xl border border-line bg-card p-4 shadow-card">
         <p className="eyebrow text-leaf">{t.tx({ en: "Insured value", hi: "बीमित राशि" })}</p>
-        <p className="tnum mt-1 text-[26px] font-black leading-none tracking-tight">
+        <p className="tnum mt-1 text-[1.625rem] font-black leading-none tracking-tight">
           ₹2,00,000 <span className="text-xs font-bold text-muted">{t.t("mockNote")}</span>
         </p>
-        <dl className="tnum mt-3 space-y-1.5 border-t border-dashed border-line pt-3 text-[12.5px] font-semibold text-muted">
+        <dl className="tnum mt-3 space-y-1.5 border-t border-dashed border-line pt-3 text-[0.78125rem] font-semibold text-muted">
           <div className="flex items-center justify-between">
             <dt>{t.tx({ en: "Premium · 2% of sum insured", hi: "प्रीमियम · बीमित राशि का 2%" })}</dt>
             <dd className="font-bold text-ink">₹4,000</dd>

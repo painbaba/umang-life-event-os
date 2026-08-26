@@ -65,33 +65,33 @@ export default function Step3Civic({ jid, order }: { jid: string; order: number 
           <span aria-hidden className="text-3xl">
             ⏳
           </span>
-          <h2 className="mt-2 text-[16px] font-extrabold leading-snug tracking-tight text-amber">{t.tx(L.pendingCard)}</h2>
-          <p className="mt-1 text-[13px] font-bold text-muted">{t.tx(L.remindLine)}</p>
+          <h2 className="mt-2 text-[1rem] font-extrabold leading-snug tracking-tight text-amber">{t.tx(L.pendingCard)}</h2>
+          <p className="mt-1 text-[0.8125rem] font-bold text-muted">{t.tx(L.remindLine)}</p>
           <div className="mt-2"><ExplainStatus status="external_pending" deptShort="MP Urban Admin" slaDays={10} serviceEn="New City — Civic Services Registry" lang={t.lang} /></div>
         </motion.div>
 
         <div className="mt-3 rounded-2xl border border-line bg-card p-4 shadow-card">
-          <p className="text-[13px] font-extrabold">🏢 {t.tx(L.offlineEscape)}</p>
+          <p className="text-[0.8125rem] font-extrabold">🏢 {t.tx(L.offlineEscape)}</p>
           <ul className="mt-2 space-y-1.5 pl-1">
-            <li className="flex items-center gap-2 text-[13px] font-semibold text-muted">📄 {t.tx(L.aadhaarCopy)}</li>
-            <li className="flex items-center gap-2 text-[13px] font-semibold text-muted">📄 {t.tx(L.rationAck)}</li>
+            <li className="flex items-center gap-2 text-[0.8125rem] font-semibold text-muted">📄 {t.tx(L.aadhaarCopy)}</li>
+            <li className="flex items-center gap-2 text-[0.8125rem] font-semibold text-muted">📄 {t.tx(L.rationAck)}</li>
           </ul>
         </div>
 
         <div className="mt-4 space-y-2">
           <button
             onClick={() => router.push("/status")}
-            className="w-full rounded-2xl border border-line bg-card px-5 py-3 text-[14px] font-bold text-ink shadow-card transition-colors hover:bg-paper"
+            className="w-full rounded-2xl border border-line bg-card px-5 py-3 text-[0.875rem] font-bold text-ink shadow-card transition-colors hover:bg-paper"
           >
             {t.tx({ en: "Application timeline →", hi: "आवेदन टाइमलाइन →" })}
           </button>
           <button
             onClick={() => router.push(`/journey/${jid}/complete`)}
-            className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[15px] font-extrabold text-white shadow-card"
+            className="w-full rounded-2xl bg-ink px-5 py-3.5 text-[0.9375rem] font-extrabold text-white shadow-card"
           >
             {t.t("continueLabel")} →
           </button>
-          <p className="mt-2 px-1 text-center text-[11px] font-semibold leading-relaxed text-muted">
+          <p className="mt-2 px-1 text-center text-[0.6875rem] font-semibold leading-relaxed text-muted">
             {nextSvc
               ? t.tx({
                   en: `Opens ${t.tx(nextSvc.name)} — your details travel with you.`,
@@ -111,10 +111,10 @@ export default function Step3Civic({ jid, order }: { jid: string; order: number 
 
       <header className="mb-4 flex items-start justify-between gap-2">
         <div>
-          <h1 className="text-[20px] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
+          <h1 className="text-[1.25rem] font-extrabold leading-tight tracking-tight">{t.tx(svc.name)}</h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <DeptChip deptId={svc.deptId} />
-            <span className="tnum text-[11px] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
+            <span className="tnum text-[0.6875rem] font-bold text-muted">{t.tfmt("estMin", { min: svc.estMin })}</span>
           </div>
         </div>
         <HelpButton
@@ -146,18 +146,18 @@ export default function Step3Civic({ jid, order }: { jid: string; order: number 
       </header>
 
       <section className="rounded-2xl border border-line bg-card p-4 shadow-card">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t.tx(L.applicant)}</p>
-        <p className="mt-1 text-[15px] font-extrabold tracking-tight">Priya Sharma</p>
-        <p className="mt-0.5 break-words text-[13px] font-semibold text-muted">📍 {t.tx(L.newAddress)}: {newAddress}</p>
-        <p className="mt-0.5 text-[13px] font-semibold text-muted">👨‍👩‍👧 {t.tx(L.family)}: 3</p>
+        <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.tx(L.applicant)}</p>
+        <p className="mt-1 text-[0.9375rem] font-extrabold tracking-tight">Priya Sharma</p>
+        <p className="mt-0.5 break-words text-[0.8125rem] font-semibold text-muted">📍 {t.tx(L.newAddress)}: {newAddress}</p>
+        <p className="mt-0.5 text-[0.8125rem] font-semibold text-muted">👨‍👩‍👧 {t.tx(L.family)}: 3</p>
       </section>
 
       <section className="mt-3 rounded-2xl border border-line bg-card p-4 shadow-card">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t.tx(L.services)}</p>
+        <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted">{t.tx(L.services)}</p>
         <ul className="mt-2 space-y-2">
           {[L.water, L.propertyTax, L.wastePickup].map((r) => (
-            <li key={r.en} className="flex items-center gap-2 text-[13.5px] font-bold">
-              <span aria-hidden className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-leaf/10 text-[11px] text-leaf">
+            <li key={r.en} className="flex items-center gap-2 text-[0.84375rem] font-bold">
+              <span aria-hidden className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-leaf/10 text-[0.6875rem] text-leaf">
                 ✓
               </span>
               {t.tx(r)}
