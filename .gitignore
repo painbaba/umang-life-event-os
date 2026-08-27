@@ -37,3 +37,7 @@ next-env.d.ts
 
 .vercel
 build-log*.txt
+
+*.log
+stderr.log
+out.json
